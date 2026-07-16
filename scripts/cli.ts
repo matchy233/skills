@@ -27,9 +27,9 @@ function submoduleConfigured(project: string): boolean {
   const gitmodulesPath = join(root, '.gitmodules')
   if (!existsSync(gitmodulesPath))
     return false
-  return readFileSync(gitmodulesPath, 'utf8').includes(
-    `path = sources/${project}`,
-  )
+  return readFileSync(gitmodulesPath, 'utf8')
+    .split(/\r?\n/)
+    .some(line => line.trim() === `path = sources/${project}`)
 }
 
 function generationPath(project: string): string {
