@@ -19,6 +19,19 @@ function sourcePath(project: string): string {
   return join(root, 'sources', project)
 }
 
+function sourceInitialized(project: string): boolean {
+  return existsSync(join(sourcePath(project), '.git'))
+}
+
+function submoduleConfigured(project: string): boolean {
+  const gitmodulesPath = join(root, '.gitmodules')
+  if (!existsSync(gitmodulesPath))
+    return false
+  return readFileSync(gitmodulesPath, 'utf8').includes(
+    `path = sources/${project}`,
+  )
+}
+
 function generationPath(project: string): string {
   return join(root, 'skills', project, 'GENERATION.md')
 }
@@ -47,9 +60,7 @@ function readReviewedSha(project: string): string | null {
 
 function listSkills(): void {
   for (const project of Object.keys(generated)) {
-    const source = existsSync(join(sourcePath(project), '.git'))
-      ? 'initialized'
-      : 'missing'
+    const source = sourceInitialized(project) ? 'initialized' : 'missing'
     const generation = readReviewedSha(project) ? 'reviewed' : 'pending'
     console.log(
       `generated ${project} source=${source} generation=${generation}`,
@@ -62,10 +73,17 @@ function listSkills(): void {
 
 function initProject(projectArgument: string | undefined): void {
   const [project, meta] = requireGeneratedProject(projectArgument)
-  if (existsSync(sourcePath(project)))
-    throw new Error(`Source directory already exists: sources/${project}`)
+  if (sourceInitialized(project))
+    throw new Error(`Generated source is already initialized: sources/${project}`)
 
-  runGit(['submodule', 'add', meta.source, `sources/${project}`])
+  if (submoduleConfigured(project)) {
+    runGit(['submodule', 'update', '--init', '--recursive', `sources/${project}`])
+  }
+  else {
+    if (existsSync(sourcePath(project)))
+      throw new Error(`Source directory already exists: sources/${project}`)
+    runGit(['submodule', 'add', meta.source, `sources/${project}`])
+  }
   console.log(`Initialized generated source: ${project}`)
   console.log(`Documentation: sources/${project}/${meta.docsPath}`)
 }
@@ -73,7 +91,7 @@ function initProject(projectArgument: string | undefined): void {
 function checkProject(projectArgument: string | undefined): void {
   const [project, meta] = requireGeneratedProject(projectArgument)
   const source = sourcePath(project)
-  if (!existsSync(source))
+  if (!sourceInitialized(project))
     throw new Error(
       `Generated source is not initialized: sources/${project}. Run: pnpm start init ${project}`,
     )
@@ -103,12 +121,15 @@ function checkProject(projectArgument: string | undefined): void {
 
 function updateProject(projectArgument: string | undefined): void {
   const [project] = requireGeneratedProject(projectArgument)
-  if (!existsSync(sourcePath(project)))
-    throw new Error(
-      `Generated source is not initialized: sources/${project}. Run: pnpm start init ${project}`,
-    )
 
-  runGit(['submodule', 'update', '--remote', '--merge', `sources/${project}`])
+  runGit([
+    'submodule',
+    'update',
+    '--init',
+    '--remote',
+    '--merge',
+    `sources/${project}`,
+  ])
   checkProject(project)
 }
 

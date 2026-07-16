@@ -8,8 +8,17 @@ registered in `meta.ts`.
 
 ## Installation
 
+Requires Node.js 22 or newer and pnpm 10.
+
 ```bash
 pnpm install
+```
+
+Initialize a generated project's official source before checking or updating
+it:
+
+```bash
+pnpm start init <project>
 ```
 
 ## CLI
@@ -24,7 +33,7 @@ pnpm start update <project>
 `list` reports every generated and manual skill, including whether each
 generated source is initialized and whether its generation has been reviewed.
 
-`init <project>` adds the configured official repository as a source submodule.
+`init <project>` adds or initializes the configured official source submodule.
 `check <project>` compares the source checkout with the reviewed Git SHA and
 reports documentation changes. `update <project>` updates the source submodule
 and then runs the same check. Updating a source never rewrites skill content or
