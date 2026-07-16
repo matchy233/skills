@@ -36,16 +36,12 @@ They do not require a generated source checkout or `GENERATION.md`.
 │   └── {project}.md                # Optional project-specific generation instructions
 ├── sources/
 │   └── {project}/                  # Checked-out source for a generated project
-├── skills/
+└── skills/
 │   └── {skill-name}/
 │       ├── SKILL.md                # Concise skill entry point
 │       ├── GENERATION.md           # Source revision for a generated skill
 │       └── references/
 │           └── *.md                # Task-oriented supporting material
-└── worklogs/
-    ├── design/                     # Design decisions and contracts
-    ├── changelog/                  # Changes, omissions, and uncertain material
-    └── plans/                      # Execution-ready plans
 ```
 
 Before resolving any generated project path, read `meta.ts`. Do not infer the
