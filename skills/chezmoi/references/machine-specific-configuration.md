@@ -41,7 +41,9 @@ conditional scripts. Prefer stable built-in facts over repeated ad hoc probes.
 7. Make container/bootstrap config templates non-interactive and set
    `sourceDir` from `.chezmoi.sourceDir` when the platform supplies a cloned
    repository at a non-default location.
-8. Test each branch:
+8. Compute hardware classifications once in config data when multiple
+   templates need laptop/desktop or CPU topology decisions.
+9. Test each branch:
 
    ```sh
    chezmoi execute-template '{{ .chezmoi.os }}/{{ .chezmoi.arch }}'
@@ -132,6 +134,91 @@ email = {{ promptStringOnce . "email" "Email address" | quote }}
 {{- end }}
 ```
 
+Classify laptop versus desktop across macOS, Linux, and Windows:
+
+```gotemplate
+{{- $chassisType := "desktop" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   if contains "MacBook" (output "system_profiler" "SPHardwareDataType") -}}
+{{-     $chassisType = "laptop" -}}
+{{-   end -}}
+{{- else if eq .chezmoi.os "linux" -}}
+{{-   $chassisType = (output "hostnamectl" "--json=short" | mustFromJson).Chassis -}}
+{{- else if eq .chezmoi.os "windows" -}}
+{{-   $chassisType = (output "pwsh.exe" "-NoProfile" "-NonInteractive"
+      "-Command"
+      "if ((Get-CimInstance -Class Win32_Battery | Measure-Object).Count -gt 0) { Write-Output 'laptop' } else { Write-Output 'desktop' }"
+      ) | trim -}}
+{{- end -}}
+```
+
+Compute physical CPU cores and logical threads:
+
+```gotemplate
+{{- $cpuCores := 1 -}}
+{{- $cpuThreads := 1 -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $cpuCores = output "sysctl" "-n" "hw.physicalcpu_max" | trim | atoi -}}
+{{-   $cpuThreads = output "sysctl" "-n" "hw.logicalcpu_max" | trim | atoi -}}
+{{- else if eq .chezmoi.os "linux" -}}
+{{-   $cpuCores = output "sh" "-c"
+      "lscpu --online --parse | grep --invert-match '^#' | sort --field-separator=',' --key='2,4' --unique | wc --lines"
+      | trim | atoi -}}
+{{-   $cpuThreads = output "sh" "-c"
+      "lscpu --online --parse | grep --invert-match '^#' | wc --lines"
+      | trim | atoi -}}
+{{- else if eq .chezmoi.os "windows" -}}
+{{-   $cpuCores = output "pwsh.exe" "-NoProfile" "-NonInteractive"
+      "-Command" "(Get-CimInstance -ClassName 'Win32_Processor').NumberOfCores"
+      | trim | atoi -}}
+{{-   $cpuThreads = output "pwsh.exe" "-NoProfile" "-NonInteractive"
+      "-Command" "(Get-CimInstance -ClassName 'Win32_Processor').NumberOfLogicalProcessors"
+      | trim | atoi -}}
+{{- end -}}
+```
+
+Persist these values from `.chezmoi.toml.tmpl`:
+
+```gotemplate
+[data.machine]
+chassis = {{ $chassisType | quote }}
+cpuCores = {{ $cpuCores }}
+cpuThreads = {{ $cpuThreads }}
+```
+
+Run a macOS maintenance script again after the OS build changes:
+
+```gotemplate title="run_onchange_after_macos-update.sh.tmpl"
+{{- if eq .chezmoi.os "darwin" }}
+#!/bin/sh
+# macOS build version: {{ output "sw_vers" "--buildVersion" }}
+
+# Idempotent post-update actions go here.
+{{- end }}
+```
+
+Because the rendered comment changes with the build version, the
+`run_onchange_` script becomes eligible after a macOS update. Preview it and
+obtain confirmation before executing system-changing actions.
+
+Prepare a repository for a Codespaces-style non-interactive bootstrap:
+
+```sh
+chezmoi generate install.sh > install.sh
+chmod a+x install.sh
+echo install.sh >> .chezmoiignore
+git add install.sh .chezmoiignore
+git commit -m "Add install.sh"
+```
+
+The platform clones the dotfiles repository itself, so the generated installer
+initializes from that existing checkout with the supplied `--source` location
+and applies the source state. Keep `.chezmoi.$FORMAT.tmpl` non-interactive in
+this branch, retain `sourceDir = {{ .chezmoi.sourceDir | quote }}`, and ignore
+the repository-level `install.sh` so it does not become a home-directory
+target. Confirm before running the bootstrap because it installs chezmoi and
+applies changes.
+
 ## Important Details
 
 - Go template boolean functions evaluate their arguments eagerly. Nest
@@ -146,6 +233,10 @@ email = {{ promptStringOnce . "email" "Email address" | quote }}
 - Hardware detection through `output` runs during template execution. Compute
   it once in the config template when many targets use it, and keep commands
   fast.
+- The cross-platform hardware examples use `system_profiler` on macOS,
+  `hostnamectl` and `lscpu` on Linux, and PowerShell CIM queries on Windows.
+  Windows examples use `pwsh.exe`; use `powershell.exe` if PowerShell Core is
+  unavailable.
 - A macOS `run_onchange_` script can embed a `Brewfile`; changing the rendered
   script contents causes it to run again. Preview scripts before execution.
 - Elevated Windows scripts must wait for the elevated process to finish before
@@ -153,8 +244,8 @@ email = {{ promptStringOnce . "email" "Email address" | quote }}
 - Windows symlink creation requires suitable system privileges, commonly
   developer mode or the symbolic-link privilege.
 - Codespaces-style setups clone the repository themselves and require a
-  non-interactive install path. Do not prompt when the environment cannot
-  answer.
+  non-interactive install path. The `CODESPACES=true` environment variable can
+  select that branch. Do not prompt when the environment cannot answer.
 - Use conditionals inside one template for mostly shared files. Use
   `include`/shared templates for substantially different files. Use ignores
   for whole-target presence decisions.

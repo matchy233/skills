@@ -27,19 +27,22 @@ appear only where relevant.
    chezmoi doctor
    ```
 
-2. Choose a task family:
+2. Choose a task family and route detailed work to the task-oriented reference:
 
-   | Task | Commands |
-   | --- | --- |
-   | Initialize | `init` |
-   | Capture destination changes | `add`, `re-add` |
-   | Edit source state | `edit`, `cd` |
-   | Inspect computed state | `data`, `cat`, `status`, `diff` |
-   | Update destination | `apply` |
-   | Pull then apply | `update` |
-   | Inspect management | `managed`, `unmanaged`, `ignored` |
-   | Test templates | `execute-template` |
-   | Diagnose | `doctor`, command-specific `--help` |
+   | Task | Commands or mechanism | Detailed reference |
+   | --- | --- | --- |
+   | Initialize, add, edit, or enter source state | `init`, `add`, `edit`, `cd`, `git` | `setup-and-daily-workflows.md` |
+   | Compare, apply, pull, or merge changes | `cat`, `status`, `diff`, `apply`, `update`, `re-add`, `merge` | `update-and-reconciliation.md` |
+   | Inspect or change management and attributes | `managed`, `unmanaged`, `ignored`, `chattr`, `forget`, `destroy` | `managed-files-and-attributes.md` |
+   | Create and test templates | `execute-template`, `.tmpl`, `.chezmoitemplates/` | `templates-basics.md` |
+   | Inspect data or initialize machine values | `data`, `.chezmoidata*`, `prompt*` | `template-data-and-prompts.md` |
+   | Select a template helper | General, Sprig, and GitHub functions | `templates-functions.md` |
+   | Inspect or edit configuration | `cat-config`, `dump-config`, `edit-config*` | `configuration.md` |
+   | Run scripts or hooks | `run_` entries, `.chezmoiscripts/`, hooks | `scripts-and-hooks.md` |
+   | Include remote material | `.chezmoiexternal*`, `archive`, `import` | `externals.md` |
+   | Protect secret material | `encrypt`, `decrypt`, `edit-encrypted`, `secret` | `encryption.md` or `password-managers.md` |
+   | Diagnose common failures | `doctor` and focused inspection | `troubleshooting.md` |
+   | Inspect plugins or internal state | `dump`, `state`, `purge`, plugins | `advanced-behavior.md` |
 
 3. Inspect before mutation:
 
@@ -69,6 +72,12 @@ appear only where relevant.
    chezmoi apply --dry-run --verbose --exclude=scripts
    ```
 
+7. After inspection, ask the user for confirmation before:
+
+   - running `chezmoi apply` or `chezmoi update`
+   - deleting a managed file, including with `forget` or `destroy`
+   - running a script that installs software or otherwise changes system state
+
 ## Examples
 
 Daily source-first editing:
@@ -80,7 +89,7 @@ chezmoi diff ~/.zshrc
 ```
 
 `chezmoi edit --apply ~/.zshrc` combines editing and applying. Because it
-changes the destination, use it only when that immediate update is intended.
+changes the destination, show the preview and obtain confirmation first.
 
 Initialize without immediately changing the home directory:
 
@@ -128,6 +137,9 @@ chezmoi --refresh-externals=never diff
   particular command. Use `chezmoi COMMAND --help` for that command's contract.
 - `update` pulls remote changes and applies them; it is not equivalent to the
   read-only `diff`.
+- Dry-run success is evidence for the preview, not permission to make the
+  change. Obtain explicit user confirmation before `apply`, `update`, managed
+  deletion, or state-changing scripts.
 
 <!--
 Official source references:
