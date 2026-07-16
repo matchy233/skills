@@ -3,8 +3,8 @@
 This repository contains personal agent skills, including skills generated from
 official documentation and skills maintained manually.
 
-Generated skills use official documentation only. The first generated skill is
-for [chezmoi](https://www.chezmoi.io/).
+Generated skills use official documentation only. Generated projects are
+registered in `meta.ts`.
 
 ## Installation
 
@@ -16,9 +16,9 @@ pnpm install
 
 ```bash
 pnpm start list
-pnpm start init chezmoi
-pnpm start check chezmoi
-pnpm start update chezmoi
+pnpm start init <project>
+pnpm start check <project>
+pnpm start update <project>
 ```
 
 `list` reports every generated and manual skill, including whether each
@@ -33,8 +33,8 @@ and then runs the same check. Updating a source never rewrites skill content or
 ## Agent prompts
 
 ```text
-Generate skill for chezmoi
-Update skill for chezmoi
+Generate skill for <project>
+Update skill for <project>
 ```
 
 ## Skill types
