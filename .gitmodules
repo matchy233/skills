@@ -1,0 +1,3 @@
+[submodule "sources/chezmoi"]
+	path = sources/chezmoi
+	url = https://github.com/twpayne/chezmoi
