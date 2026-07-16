@@ -75,6 +75,9 @@ appear only where relevant.
 7. After inspection, ask the user for confirmation before:
 
    - running `chezmoi apply` or `chezmoi update`
+   - running `chezmoi purge`; it removes chezmoi's config file, persistent
+     state, and source directory, so never run it without explicit user
+     confirmation
    - deleting a managed file, including with `forget` or `destroy`
    - running a script that installs software or otherwise changes system state
 
@@ -137,9 +140,11 @@ chezmoi --refresh-externals=never diff
   particular command. Use `chezmoi COMMAND --help` for that command's contract.
 - `update` pulls remote changes and applies them; it is not equivalent to the
   read-only `diff`.
+- `purge` removes chezmoi's config file, persistent state, and source
+  directory. Never run it without explicit user confirmation.
 - Dry-run success is evidence for the preview, not permission to make the
-  change. Obtain explicit user confirmation before `apply`, `update`, managed
-  deletion, or state-changing scripts.
+  change. Obtain explicit user confirmation before `apply`, `update`, `purge`,
+  managed deletion, or state-changing scripts.
 
 <!--
 Official source references:

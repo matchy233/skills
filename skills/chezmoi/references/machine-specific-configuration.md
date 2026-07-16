@@ -189,7 +189,7 @@ cpuThreads = {{ $cpuThreads }}
 Run a macOS maintenance script again after the OS build changes:
 
 ```gotemplate title="run_onchange_after_macos-update.sh.tmpl"
-{{- if eq .chezmoi.os "darwin" }}
+{{- if eq .chezmoi.os "darwin" -}}
 #!/bin/sh
 # macOS build version: {{ output "sw_vers" "--buildVersion" }}
 
