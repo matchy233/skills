@@ -1,136 +1,204 @@
-# Skills Collection
+# Skills Generator
 
-Generate and maintain agent skills from official project documentation, along
-with skills written directly for this collection.
+Generate [Agent Skills](https://agentskills.io/home) from project
+documentation.
 
-> Adapted from
-> [antfu/skills](https://github.com/antfu/skills/blob/main/AGENTS.md).
+PLEASE STRICTLY FOLLOW THE BEST PRACTICES FOR SKILL:
+https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+
+- Use only official project documentation and repositories.
+- Focus on agent capabilities and practical usage patterns.
+- Ignore user-facing introductions, getting-started guides, installation
+  guides, and material that does not help an agent complete a task.
+- Ignore content that LLM agents are already confident about from their
+  training data.
+- Make each skill as concise as possible and avoid creating too many
+  references.
 
 ## Skill Source Types
 
-The canonical project lists are exported from `meta.ts`.
+There are two types of skill sources. The canonical project lists are defined
+in `meta.ts`.
 
-### Type 1: Generated Skills
+### Type 1: Generated Skills (`sources/`)
 
-Generated skills are derived from official documentation. Each entry in
-`generated` defines the upstream repository URL and the documentation path
-within the checked-out source.
+For OSS projects whose official documentation should be turned into a skill.
+The official repository is added as a submodule and the skill is generated
+from its configured documentation path.
 
-- Resolve project names, source URLs, and documentation paths from `meta.ts`.
-- Generate practical agent instructions from the official documentation.
-- Track the source revision and generation date in `GENERATION.md`.
-- Treat owner review as part of generation, not as an optional follow-up.
+- **Workflow:** Read official docs → Understand → Generate skills
+- **Source:** `sources/{project}/{docsPath}`
+- **Config:** Each entry in `generated` defines `source` and `docsPath`
 
 ### Type 2: Hand-Written Skills
 
-Hand-written skills are listed in `manual` in `meta.ts`. They are maintained
-directly from the owner's experience, preferences, and intended workflows.
-They do not require a generated source checkout or `GENERATION.md`.
+For skills written directly from the owner's preferences, experience, and
+best practices.
+
+You don't need to do anything about them unless being asked.
 
 ## Repository Structure
 
 ```text
 .
-├── meta.ts                         # Generated project metadata and manual skill names
-├── instructions/
-│   └── {project}.md                # Optional project-specific generation instructions
-├── sources/
-│   └── {project}/                  # Checked-out source for a generated project
-└── skills/
-│   └── {skill-name}/
-│       ├── SKILL.md                # Concise skill entry point
-│       ├── GENERATION.md           # Source revision for a generated skill
-│       └── references/
-│           └── *.md                # Task-oriented supporting material
+├── meta.ts                     # Project metadata (repositories and docs paths)
+├── instructions/               # Project-specific generation instructions
+│   └── {project}.md            # Instructions for generating one project
+│
+├── sources/                    # Official repositories used for generation
+│   └── {project}/              # Git submodule
+│       └── {docsPath}/         # Documentation root configured in meta.ts
+│
+└── skills/                     # Generated and hand-written skills
+    └── {skill-name}/
+        ├── SKILL.md            # Skill index
+        ├── GENERATION.md       # Tracking metadata for generated skills
+        └── references/
+            └── *.md            # Individual skill references
 ```
 
-Before resolving any generated project path, read `meta.ts`. Do not infer the
-source location or assume that every project uses the same documentation path.
+**Important:** For generated skills, the `skills/{project}/` name must match
+`sources/{project}/`. Always read `meta.ts` to resolve the repository and
+documentation path instead of assuming every project uses `docs/`.
 
 ## Workflows
 
-### Adding a Generated Project
+### For Generated Skills (Type 1)
 
-1. Add the project to `generated` in `meta.ts` with its official source URL and
-   repository-relative `docsPath`.
-2. Initialize the source checkout with the repository CLI.
-3. Confirm that the resolved documentation directory matches `docsPath`.
-4. Read `instructions/{project}.md` when it exists.
-5. Continue with the generated-skill workflow below.
+#### Adding a New Project
 
-Never add vendor workflows.
+1. **Add an entry to `meta.ts`** in the `generated` object:
 
-### Creating a Generated Skill
+   ```ts
+   export const generated: Record<string, GeneratedSkillMeta> = {
+     // ... existing entries
+     'new-project': {
+       source: 'https://github.com/org/repo',
+       docsPath: 'docs',
+     },
+   }
+   ```
 
-1. Read `meta.ts` and resolve `sources/{project}` plus the configured
-   `docsPath`.
-2. Inventory the entire official documentation tree. Read the entire official
-   documentation inventory before choosing reference boundaries.
-3. Read `instructions/{project}.md` when it exists and apply its
-   project-specific constraints.
-4. Decide which material gives agents practical capabilities. Record omitted
-   or uncertain official material in a project-specific worklog such as
-   `worklogs/changelog/chezmoi-initial-generation.md`.
-5. Rewrite for agent use; do not copy documentation verbatim. Focus on
-   practical capabilities, decision points, examples, and verification.
-6. Keep `SKILL.md` concise and put detail in task-oriented references under
-   `skills/{project}/references/`.
-7. Put the exact local submodule paths and corresponding official web URLs in
-   HTML comments at the end of each reference.
-8. Draft `GENERATION.md` with the official source location, source git SHA, and
-   generation date.
-9. Present generated content for owner review before writing the final
-   `GENERATION.md` revision.
+2. **Run the init command** to add or initialize the submodule:
 
-### Updating a Generated Skill
+   ```bash
+   pnpm start init new-project
+   ```
 
-1. Read `meta.ts`, the existing `SKILL.md`, and `GENERATION.md`.
-2. Compare the source checkout with the git SHA recorded in `GENERATION.md`,
-   limited to the configured official documentation path.
-3. Re-inventory the official documentation when files were added, removed,
-   renamed, or reorganized. Read `instructions/{project}.md` when it exists.
-4. Update affected task-oriented references and the concise `SKILL.md` index.
-   Preserve the rewrite, source-comment, examples, decision-points, and
-   verification requirements used for initial generation.
-5. Record omissions and uncertain official material in the project's worklog.
-6. Present generated content for owner review before writing the final
-   `GENERATION.md` revision with the new source git SHA and date.
+   This checks out the repository at `sources/new-project/`.
 
-### Creating and Updating a Hand-Written Skill
+3. **Follow the generation guide** below to create the skill.
 
-1. Confirm the skill is listed in `manual` in `meta.ts`, adding it when a new
-   hand-written skill is approved.
-2. Write or update `skills/{skill-name}/SKILL.md` as the concise entry point.
-3. Add task-oriented references only when their detail would make
-   `SKILL.md` harder to scan.
-4. Base the content on the owner's intended workflow. Clearly identify any
-   external official sources used and follow the same source-comment format in
-   references.
-5. Present substantive changes for owner review.
+#### General Instructions for Generation
 
-### Owner Review
+- Use only the official repository and its official documentation.
+- Focus on agent capabilities and practical usage patterns. Skip user-facing
+  introductions, getting-started material, installation guides, and common
+  knowledge that does not improve an agent's ability to complete tasks.
+- Inventory and understand the complete configured documentation tree before
+  deciding what belongs in the skill.
+- Categorize references into `core`, `features`, `best-practices`, `advanced`,
+  or other useful categories. Prefix reference filenames with their category
+  when it improves navigation.
+- Rewrite the documentation for agents. Do not copy it verbatim.
 
-Owner review confirms the selected scope, practical usefulness, examples,
-omissions, and interpretation of uncertain official material. For generated
-skills, do not finalize the new source revision in `GENERATION.md` until the
-owner has reviewed the generated content. Apply requested changes first, then
-write the final revision metadata.
+#### Creating New Skills
+
+- **Read** `meta.ts` to resolve `sources/{project}/{docsPath}`.
+- **Read** and inventory the official documentation under that path.
+- **Read** `instructions/{project}.md` when project-specific instructions
+  exist.
+- **Understand** the documentation thoroughly.
+- **Create** task-focused files in `skills/{project}/references/`.
+- **Create** `SKILL.md` as a concise index of the available references.
+- **Draft** `GENERATION.md` with the source repository and git revision.
+- **Present** the generated content for owner review before finalizing the
+  generation date and git SHA.
+
+#### Updating Generated Skills
+
+1. **Check** the documentation diff since the SHA recorded in
+   `GENERATION.md`:
+
+   ```bash
+   pnpm start check <project>
+   ```
+
+   For detailed inspection, run the equivalent diff inside the source
+   submodule:
+
+   ```bash
+   cd sources/{project}
+   git diff {old-sha}..HEAD -- {docsPath}/
+   ```
+
+2. **Re-inventory** the documentation when files were added, removed,
+   renamed, or reorganized.
+3. **Update** affected reference files based on the official changes.
+4. **Update** `SKILL.md` with the current project version and reference index.
+5. **Present** the changes for owner review.
+6. **Update** `GENERATION.md` with the reviewed source SHA, project version,
+   and generation date.
+
+To update a configured source submodule before checking it, run:
+
+```bash
+pnpm start update <project>
+```
+
+### For Hand-Written Skills (Type 2)
+
+- Add the skill name to `manual` in `meta.ts`.
+- Write `skills/{skill-name}/SKILL.md` from the owner's intended workflow.
+- Add references only when the detail would make `SKILL.md` difficult to scan.
+- Do not add `GENERATION.md` unless the skill is generated from documentation.
+- Do not modify a hand-written skill unless being asked.
 
 ## File Formats
 
-### SKILL.md
+### `SKILL.md`
 
-`SKILL.md` is the concise entry point for one skill. Use `kebab-case` for its
-frontmatter `name`, give the `description` enough detail for an agent to decide
-when to load it, and link to task-oriented references rather than duplicating
-their content.
+Index file listing the available references with brief descriptions. The name
+must be in `kebab-case`.
 
-For generated skills, identify the official project and relevant version or
-source revision without turning the file into a documentation index.
+The version should be the date of the last reviewed generation or update. Also
+record the version of the tool or project used to generate the skill.
 
-### GENERATION.md
+```markdown
+---
+name: {name}
+description: {description}
+metadata:
+  author: Matchy
+  version: "2026.1.1"
+  source: Generated from {source-url}, scripts located at https://github.com/matchy233/skills
+---
 
-Generated skills use `GENERATION.md` to record reproducible source metadata:
+> The skill is based on {project} v{version}, generated at {date}.
+
+// Concise summary or essential working rules for the project
+
+## Core References
+
+| Topic | Description | Reference |
+|-------|-------------|-----------|
+| Core Concept | What an agent can do with this concept | [core-concept](references/core-concept.md) |
+| Core Workflow | When and how to use the workflow | [core-workflow](references/core-workflow.md) |
+
+## Features
+
+### Feature a
+
+| Topic | Description | Reference |
+|-------|-------------|-----------|
+| Feature A | Practical capability provided by feature A | [feature-a](references/feature-a.md) |
+
+// ...
+```
+
+### `GENERATION.md`
+
+Tracking metadata for generated skills:
 
 ```markdown
 # Generation Info
@@ -143,59 +211,60 @@ Generated skills use `GENERATION.md` to record reproducible source metadata:
 - **Generated:** 2026-01-15
 ```
 
-Only write the final git SHA and date after owner review of the generated
-content.
+Only finalize the git SHA and generation date after owner review.
 
-### references/*.md
+### `references/*.md`
 
-Each reference should support a coherent agent task or decision. Include
-practical examples and verification where useful, and avoid restating broad
-introductory documentation.
-
-End every generated reference with both the exact source file in the local
-submodule and the corresponding official web URL:
+Individual skill references. Keep one coherent concept, task, or decision area
+per file.
 
 ```markdown
+---
+name: {name}
+description: {description}
+---
+
+# {Concept Name}
+
+Brief description of what this reference covers.
+
+## Usage
+
+Complete examples and practical patterns.
+
+## Key Points
+
+- Important detail 1
+- Important detail 2
+
 <!--
 Official source references:
-- Local: `sources/project/docs/topic.md`
-  Web: https://example.com/docs/topic/
+- Local: `sources/{project}/{docsPath}/topic.md`
+  Web: https://official.example.com/topic/
 -->
 ```
 
+At the end of every generated reference, include the exact local submodule
+paths and corresponding official web URLs used to produce it.
+
 ## Writing Guidelines
 
-1. Rewrite for agent use; do not copy documentation verbatim.
-2. Focus on practical capabilities, decision points, examples, and
-   verification.
-3. Keep `SKILL.md` concise and put detail in task-oriented references.
-4. Prefer direct instructions over introductions, marketing language, or
-   background an agent already knows.
-5. Keep examples complete enough to adapt and verification steps specific
-   enough to detect mistakes.
-6. Split references by agent task or decision, not mechanically by the
-   documentation site's navigation.
-7. Explain constraints and when an approach applies, not only the syntax.
+When generating skills:
 
-## Source Policy
+1. **Rewrite for agents** - Don't copy documentation verbatim; synthesize it
+   for LLM consumption.
+2. **Be practical** - Focus on usage patterns and complete code or command
+   examples.
+3. **Be concise** - Remove fluff and keep essential information.
+4. **One concept per file** - Split large topics into focused references.
+5. **Include code** - Provide working examples whenever the topic involves
+   code, configuration, templates, or commands.
+6. **Explain why** - Explain when and why to use an approach, not only its
+   syntax.
+7. **Stay official** - Do not silently fill gaps with blogs, community posts,
+   or other unofficial sources.
 
-Generated skills must use official project documentation and repositories.
-Read the complete official documentation inventory before deciding what to
-include. Follow `instructions/{project}.md` when present, and do not silently
-fill gaps with unofficial material.
+## Supported Projects
 
-Put exact local submodule paths and corresponding official web URLs in HTML
-comments at the end of each generated reference. Record intentional omissions,
-ambiguous guidance, inaccessible pages, and other uncertain official material
-in the project-specific changelog worklog so the owner can review those
-decisions.
-
-## Worklogs
-
-Use `worklogs/design/` for design decisions, `worklogs/changelog/` for what
-changed and why, and `worklogs/plans/` for execution-ready plans. Generated
-projects must have a project-specific changelog entry for initial generation
-and material updates, including omissions and uncertain official material.
-
-Worklogs are local by default. Do not stage or commit them unless the owner
-explicitly asks for a specific worklog to be included.
+See `meta.ts` for the canonical list of generated and hand-written skills and
+their official repository URLs.
