@@ -136,8 +136,10 @@ Generated skills use `GENERATION.md` to record reproducible source metadata:
 # Generation Info
 
 - **Source:** `sources/{project}`
-- **Documentation:** `{docsPath from meta.ts}`
+- **Repository:** `{official repository URL from meta.ts}`
 - **Git SHA:** `abc123def456...`
+- **Project Version:** `{version or revision description}`
+- **Documentation Root:** `{docsPath from meta.ts}`
 - **Generated:** 2026-01-15
 ```
 
