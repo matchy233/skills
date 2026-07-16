@@ -19,7 +19,7 @@ application so each state transition is visible.
 
 ## Workflow
 
-## New Source State
+### New Source State
 
 1. Inspect the environment:
 
@@ -73,7 +73,7 @@ application so each state transition is visible.
    chezmoi git -- commit -m "Add shell configuration"
    ```
 
-## Existing Repository or New Machine
+### Existing Repository or New Machine
 
 Initialize first, then inspect:
 
@@ -93,7 +93,7 @@ Config-template prompts can be preseeded with `--prompt*` flags, forced with
 submodules by default and supports branch, tag, revision, depth, and Git LFS
 selection.
 
-## Daily Source-First Editing
+### Daily Source-First Editing
 
 ```sh
 chezmoi edit ~/.zshrc
@@ -110,7 +110,7 @@ parent shell's directory. `chezmoi git -- ARGS` runs Git there, and flags after
 If the destination was edited directly and that version should become source
 state, use the reconciliation workflow rather than a blind `add`.
 
-## Migration, Testing, and Utilities
+### Migration, Testing, and Utilities
 
 - For symlink-based managers, `add --follow TARGET` stores the referent and a
   later confirmed apply replaces the symlink with managed contents.

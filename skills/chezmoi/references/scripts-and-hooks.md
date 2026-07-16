@@ -58,10 +58,10 @@ state.
 7. Disable a machine-specific template script by rendering only whitespace:
 
    ```gotemplate
-   {{- if eq .chezmoi.os "darwin" }}
+   {{- if eq .chezmoi.os "darwin" -}}
    #!/bin/sh
    brew bundle --file=/dev/stdin <<'EOF'
-   brew ripgrep
+   brew "ripgrep"
    EOF
    {{- end }}
    ```
