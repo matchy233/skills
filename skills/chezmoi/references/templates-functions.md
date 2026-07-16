@@ -199,59 +199,114 @@ linux-only content
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/templates/functions/abortEmpty/
-- https://www.chezmoi.io/reference/templates/functions/comment/
-- https://www.chezmoi.io/reference/templates/functions/completion/
-- https://www.chezmoi.io/reference/templates/functions/decrypt/
-- https://www.chezmoi.io/reference/templates/functions/deleteValueAtPath/
-- https://www.chezmoi.io/reference/templates/functions/encrypt/
-- https://www.chezmoi.io/reference/templates/functions/ensureLinePrefix/
-- https://www.chezmoi.io/reference/templates/functions/eqFold/
-- https://www.chezmoi.io/reference/templates/functions/exec/
-- https://www.chezmoi.io/reference/templates/functions/findExecutable/
-- https://www.chezmoi.io/reference/templates/functions/findOneExecutable/
-- https://www.chezmoi.io/reference/templates/functions/fromIni/
-- https://www.chezmoi.io/reference/templates/functions/fromJson/
-- https://www.chezmoi.io/reference/templates/functions/fromJsonc/
-- https://www.chezmoi.io/reference/templates/functions/fromToml/
-- https://www.chezmoi.io/reference/templates/functions/fromYaml/
-- https://www.chezmoi.io/reference/templates/functions/getRedirectedURL/
-- https://www.chezmoi.io/reference/templates/functions/glob/
-- https://www.chezmoi.io/reference/templates/functions/globCaseInsensitive/
-- https://www.chezmoi.io/reference/templates/functions/hexDecode/
-- https://www.chezmoi.io/reference/templates/functions/hexEncode/
-- https://www.chezmoi.io/reference/templates/functions/include/
-- https://www.chezmoi.io/reference/templates/functions/includeTemplate/
-- https://www.chezmoi.io/reference/templates/functions/
-- https://www.chezmoi.io/reference/templates/functions/ioreg/
-- https://www.chezmoi.io/reference/templates/functions/isExecutable/
-- https://www.chezmoi.io/reference/templates/functions/joinPath/
-- https://www.chezmoi.io/reference/templates/functions/jq/
-- https://www.chezmoi.io/reference/templates/functions/lookPath/
-- https://www.chezmoi.io/reference/templates/functions/lstat/
-- https://www.chezmoi.io/reference/templates/functions/mozillaInstallHash/
-- https://www.chezmoi.io/reference/templates/functions/output/
-- https://www.chezmoi.io/reference/templates/functions/outputList/
-- https://www.chezmoi.io/reference/templates/functions/pruneEmptyDicts/
-- https://www.chezmoi.io/reference/templates/functions/quoteList/
-- https://www.chezmoi.io/reference/templates/functions/replaceAllRegex/
-- https://www.chezmoi.io/reference/templates/functions/setValueAtPath/
-- https://www.chezmoi.io/reference/templates/functions/stat/
-- https://www.chezmoi.io/reference/templates/functions/stdinIsATTY/
-- https://www.chezmoi.io/reference/templates/functions/toIni/
-- https://www.chezmoi.io/reference/templates/functions/toPrettyJson/
-- https://www.chezmoi.io/reference/templates/functions/toString/
-- https://www.chezmoi.io/reference/templates/functions/toStrings/
-- https://www.chezmoi.io/reference/templates/functions/toToml/
-- https://www.chezmoi.io/reference/templates/functions/toYaml/
-- https://www.chezmoi.io/reference/templates/functions/warnf/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubKeys/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestRelease/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestReleaseAssetURL/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestTag/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubRelease/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubReleaseAssetURL/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubReleases/
-- https://www.chezmoi.io/reference/templates/github-functions/gitHubTags/
-- https://www.chezmoi.io/reference/templates/github-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/abortEmpty.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/abortEmpty/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/comment.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/comment/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/completion.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/completion/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/decrypt.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/decrypt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/deleteValueAtPath.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/deleteValueAtPath/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/encrypt.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/encrypt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/ensureLinePrefix.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/ensureLinePrefix/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/eqFold.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/eqFold/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/exec.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/exec/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/findExecutable.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/findExecutable/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/findOneExecutable.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/findOneExecutable/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/fromIni.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/fromIni/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/fromJson.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/fromJson/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/fromJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/fromJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/fromToml.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/fromToml/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/fromYaml.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/fromYaml/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/getRedirectedURL.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/getRedirectedURL/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/glob.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/glob/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/globCaseInsensitive.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/globCaseInsensitive/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/hexDecode.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/hexDecode/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/hexEncode.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/hexEncode/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/include.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/include/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/includeTemplate.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/includeTemplate/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/ioreg.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/ioreg/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/isExecutable.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/isExecutable/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/joinPath.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/joinPath/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/jq.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/jq/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/lookPath.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/lookPath/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/lstat.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/lstat/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/mozillaInstallHash.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/mozillaInstallHash/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/output.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/output/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/outputList.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/outputList/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/pruneEmptyDicts.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/pruneEmptyDicts/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/quoteList.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/quoteList/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/replaceAllRegex.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/replaceAllRegex/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/setValueAtPath.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/setValueAtPath/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/stat.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/stat/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/stdinIsATTY.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/stdinIsATTY/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toIni.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toIni/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toPrettyJson.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toPrettyJson/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toString.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toString/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toStrings.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toStrings/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toToml.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toToml/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toYaml.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toYaml/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/warnf.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/warnf/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubKeys.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubKeys/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubLatestRelease.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestRelease/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubLatestReleaseAssetURL.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestReleaseAssetURL/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubLatestTag.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubLatestTag/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubRelease.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubRelease/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubReleaseAssetURL.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubReleaseAssetURL/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubReleases.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubReleases/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubTags.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubTags/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/github-functions/
 -->

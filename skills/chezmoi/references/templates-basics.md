@@ -126,8 +126,12 @@ Set other file-local behavior:
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/special-directories/chezmoitemplates/
-- https://www.chezmoi.io/reference/templates/directives/
-- https://www.chezmoi.io/reference/templates/
-- https://www.chezmoi.io/user-guide/templating/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/chezmoitemplates.md`
+  Web: https://www.chezmoi.io/reference/special-directories/chezmoitemplates/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/directives.md`
+  Web: https://www.chezmoi.io/reference/templates/directives/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/index.md`
+  Web: https://www.chezmoi.io/reference/templates/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/templating.md`
+  Web: https://www.chezmoi.io/user-guide/templating/
 -->

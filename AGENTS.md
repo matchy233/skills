@@ -75,7 +75,8 @@ Never add vendor workflows.
    practical capabilities, decision points, examples, and verification.
 6. Keep `SKILL.md` concise and put detail in task-oriented references under
    `skills/{project}/references/`.
-7. Put official source URLs in HTML comments at the end of each reference.
+7. Put the exact local submodule paths and corresponding official web URLs in
+   HTML comments at the end of each reference.
 8. Draft `GENERATION.md` with the official source location, source git SHA, and
    generation date.
 9. Present generated content for owner review before writing the final
@@ -149,13 +150,14 @@ Each reference should support a coherent agent task or decision. Include
 practical examples and verification where useful, and avoid restating broad
 introductory documentation.
 
-End every generated reference with official source URLs in an HTML comment:
+End every generated reference with both the exact source file in the local
+submodule and the corresponding official web URL:
 
 ```markdown
 <!--
-Official sources:
-- https://example.com/docs/topic
-- https://github.com/org/project/blob/main/docs/topic.md
+Official source references:
+- Local: `sources/project/docs/topic.md`
+  Web: https://example.com/docs/topic/
 -->
 ```
 
@@ -180,10 +182,11 @@ Read the complete official documentation inventory before deciding what to
 include. Follow `instructions/{project}.md` when present, and do not silently
 fill gaps with unofficial material.
 
-Put official source URLs in HTML comments at the end of each generated
-reference. Record intentional omissions, ambiguous guidance, inaccessible
-pages, and other uncertain official material in the project-specific
-changelog worklog so the owner can review those decisions.
+Put exact local submodule paths and corresponding official web URLs in HTML
+comments at the end of each generated reference. Record intentional omissions,
+ambiguous guidance, inaccessible pages, and other uncertain official material
+in the project-specific changelog worklog so the owner can review those
+decisions.
 
 ## Worklogs
 

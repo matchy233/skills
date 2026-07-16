@@ -105,6 +105,8 @@ chezmoi --source /tmp/source --destination /tmp/home --working-tree /tmp cat ~/.
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/concepts/
-- https://www.chezmoi.io/reference/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/concepts.md`
+  Web: https://www.chezmoi.io/reference/concepts/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/index.md`
+  Web: https://www.chezmoi.io/reference/
 -->

@@ -128,15 +128,26 @@ chezmoi managed --include=encrypted --path-style=source-relative
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/age-keygen/
-- https://www.chezmoi.io/reference/commands/age/
-- https://www.chezmoi.io/reference/commands/decrypt/
-- https://www.chezmoi.io/reference/commands/edit-encrypted/
-- https://www.chezmoi.io/reference/commands/encrypt/
-- https://www.chezmoi.io/user-guide/encryption/age/
-- https://www.chezmoi.io/user-guide/encryption/gpg/
-- https://www.chezmoi.io/user-guide/encryption/
-- https://www.chezmoi.io/user-guide/encryption/rage/
-- https://www.chezmoi.io/user-guide/encryption/transparent/
-- https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/age-keygen.md`
+  Web: https://www.chezmoi.io/reference/commands/age-keygen/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/age.md`
+  Web: https://www.chezmoi.io/reference/commands/age/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/decrypt.md`
+  Web: https://www.chezmoi.io/reference/commands/decrypt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/edit-encrypted.md`
+  Web: https://www.chezmoi.io/reference/commands/edit-encrypted/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/encrypt.md`
+  Web: https://www.chezmoi.io/reference/commands/encrypt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/age.md`
+  Web: https://www.chezmoi.io/user-guide/encryption/age/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/gpg.md`
+  Web: https://www.chezmoi.io/user-guide/encryption/gpg/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/index.md`
+  Web: https://www.chezmoi.io/user-guide/encryption/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/rage.md`
+  Web: https://www.chezmoi.io/user-guide/encryption/rage/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/transparent.md`
+  Web: https://www.chezmoi.io/user-guide/encryption/transparent/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/encryption.md`
+  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/
 -->

@@ -252,10 +252,16 @@ applies changes.
 
 <!--
 Official source references:
-- https://www.chezmoi.io/user-guide/machines/containers-and-vms/
-- https://www.chezmoi.io/user-guide/machines/general/
-- https://www.chezmoi.io/user-guide/machines/linux/
-- https://www.chezmoi.io/user-guide/machines/macos/
-- https://www.chezmoi.io/user-guide/machines/windows/
-- https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/machines/containers-and-vms.md`
+  Web: https://www.chezmoi.io/user-guide/machines/containers-and-vms/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/machines/general.md`
+  Web: https://www.chezmoi.io/user-guide/machines/general/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/machines/linux.md`
+  Web: https://www.chezmoi.io/user-guide/machines/linux/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/machines/macos.md`
+  Web: https://www.chezmoi.io/user-guide/machines/macos/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/machines/windows.md`
+  Web: https://www.chezmoi.io/user-guide/machines/windows/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/manage-machine-to-machine-differences.md`
+  Web: https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/
 -->

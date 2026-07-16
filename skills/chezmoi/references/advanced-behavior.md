@@ -121,12 +121,20 @@ chezmoi execute-template --init \
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/command-line-flags/developer/
-- https://www.chezmoi.io/reference/commands/dump/
-- https://www.chezmoi.io/reference/commands/execute-template/
-- https://www.chezmoi.io/reference/commands/purge/
-- https://www.chezmoi.io/reference/commands/state/
-- https://www.chezmoi.io/reference/plugins/
-- https://www.chezmoi.io/user-guide/advanced/migrate-away-from-chezmoi/
-- https://www.chezmoi.io/user-guide/frequently-asked-questions/design/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/command-line-flags/developer.md`
+  Web: https://www.chezmoi.io/reference/command-line-flags/developer/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/dump.md`
+  Web: https://www.chezmoi.io/reference/commands/dump/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/execute-template.md`
+  Web: https://www.chezmoi.io/reference/commands/execute-template/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/purge.md`
+  Web: https://www.chezmoi.io/reference/commands/purge/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/state.md`
+  Web: https://www.chezmoi.io/reference/commands/state/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/plugins.md`
+  Web: https://www.chezmoi.io/reference/plugins/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/migrate-away-from-chezmoi.md`
+  Web: https://www.chezmoi.io/user-guide/advanced/migrate-away-from-chezmoi/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/design.md`
+  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/design/
 -->

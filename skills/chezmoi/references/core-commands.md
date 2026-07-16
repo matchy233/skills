@@ -148,8 +148,12 @@ chezmoi --refresh-externals=never diff
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/command-line-flags/common/
-- https://www.chezmoi.io/reference/command-line-flags/global/
-- https://www.chezmoi.io/reference/commands/
-- https://www.chezmoi.io/user-guide/command-overview/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/command-line-flags/common.md`
+  Web: https://www.chezmoi.io/reference/command-line-flags/common/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/command-line-flags/global.md`
+  Web: https://www.chezmoi.io/reference/command-line-flags/global/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/index.md`
+  Web: https://www.chezmoi.io/reference/commands/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/command-overview.md`
+  Web: https://www.chezmoi.io/user-guide/command-overview/
 -->

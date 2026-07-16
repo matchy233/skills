@@ -149,78 +149,152 @@ provider in visible output.
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/secret/
-- https://www.chezmoi.io/reference/templates/1password-functions/
-- https://www.chezmoi.io/reference/templates/1password-functions/onepassword/
-- https://www.chezmoi.io/reference/templates/1password-functions/onepasswordDetailsFields/
-- https://www.chezmoi.io/reference/templates/1password-functions/onepasswordDocument/
-- https://www.chezmoi.io/reference/templates/1password-functions/onepasswordItemFields/
-- https://www.chezmoi.io/reference/templates/1password-functions/onepasswordRead/
-- https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/awsSecretsManager/
-- https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/awsSecretsManagerRaw/
-- https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/
-- https://www.chezmoi.io/reference/templates/azure-key-vault-functions/azureKeyVault/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwarden/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenAttachment/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenAttachmentByRef/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenFields/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenSecrets/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/rbw/
-- https://www.chezmoi.io/reference/templates/bitwarden-functions/rbwFields/
-- https://www.chezmoi.io/reference/templates/dashlane-functions/dashlaneNote/
-- https://www.chezmoi.io/reference/templates/dashlane-functions/dashlanePassword/
-- https://www.chezmoi.io/reference/templates/dashlane-functions/
-- https://www.chezmoi.io/reference/templates/doppler-functions/doppler/
-- https://www.chezmoi.io/reference/templates/doppler-functions/dopplerProjectJson/
-- https://www.chezmoi.io/reference/templates/doppler-functions/
-- https://www.chezmoi.io/reference/templates/ejson-functions/ejsonDecrypt/
-- https://www.chezmoi.io/reference/templates/ejson-functions/ejsonDecryptWithKey/
-- https://www.chezmoi.io/reference/templates/ejson-functions/
-- https://www.chezmoi.io/reference/templates/gopass-functions/gopass/
-- https://www.chezmoi.io/reference/templates/gopass-functions/gopassRaw/
-- https://www.chezmoi.io/reference/templates/gopass-functions/
-- https://www.chezmoi.io/reference/templates/keepassxc-functions/
-- https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxc/
-- https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxcAttachment/
-- https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxcAttribute/
-- https://www.chezmoi.io/reference/templates/keeper-functions/
-- https://www.chezmoi.io/reference/templates/keeper-functions/keeper/
-- https://www.chezmoi.io/reference/templates/keeper-functions/keeperDataFields/
-- https://www.chezmoi.io/reference/templates/keeper-functions/keeperFindPassword/
-- https://www.chezmoi.io/reference/templates/keyring-functions/keyring/
-- https://www.chezmoi.io/reference/templates/lastpass-functions/
-- https://www.chezmoi.io/reference/templates/lastpass-functions/lastpass/
-- https://www.chezmoi.io/reference/templates/lastpass-functions/lastpassRaw/
-- https://www.chezmoi.io/reference/templates/pass-functions/
-- https://www.chezmoi.io/reference/templates/pass-functions/pass/
-- https://www.chezmoi.io/reference/templates/pass-functions/passFields/
-- https://www.chezmoi.io/reference/templates/pass-functions/passRaw/
-- https://www.chezmoi.io/reference/templates/passhole-functions/
-- https://www.chezmoi.io/reference/templates/passhole-functions/passhole/
-- https://www.chezmoi.io/reference/templates/protonpass-functions/
-- https://www.chezmoi.io/reference/templates/protonpass-functions/protonPass/
-- https://www.chezmoi.io/reference/templates/protonpass-functions/protonPassJSON/
-- https://www.chezmoi.io/reference/templates/secret-functions/
-- https://www.chezmoi.io/reference/templates/secret-functions/secret/
-- https://www.chezmoi.io/reference/templates/secret-functions/secretJSON/
-- https://www.chezmoi.io/reference/templates/vault-functions/vault/
-- https://www.chezmoi.io/user-guide/password-managers/1password/
-- https://www.chezmoi.io/user-guide/password-managers/aws-secrets-manager/
-- https://www.chezmoi.io/user-guide/password-managers/azure-key-vault/
-- https://www.chezmoi.io/user-guide/password-managers/bitwarden/
-- https://www.chezmoi.io/user-guide/password-managers/custom/
-- https://www.chezmoi.io/user-guide/password-managers/dashlane/
-- https://www.chezmoi.io/user-guide/password-managers/doppler/
-- https://www.chezmoi.io/user-guide/password-managers/ejson/
-- https://www.chezmoi.io/user-guide/password-managers/gopass/
-- https://www.chezmoi.io/user-guide/password-managers/
-- https://www.chezmoi.io/user-guide/password-managers/keepassxc/
-- https://www.chezmoi.io/user-guide/password-managers/keeper/
-- https://www.chezmoi.io/user-guide/password-managers/keychain-and-windows-credentials-manager/
-- https://www.chezmoi.io/user-guide/password-managers/lastpass/
-- https://www.chezmoi.io/user-guide/password-managers/pass/
-- https://www.chezmoi.io/user-guide/password-managers/passhole/
-- https://www.chezmoi.io/user-guide/password-managers/proton-pass/
-- https://www.chezmoi.io/user-guide/password-managers/vault/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/secret.md`
+  Web: https://www.chezmoi.io/reference/commands/secret/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/onepassword.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/onepassword/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/onepasswordDetailsFields.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/onepasswordDetailsFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/onepasswordDocument.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/onepasswordDocument/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/onepasswordItemFields.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/onepasswordItemFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/onepasswordRead.md`
+  Web: https://www.chezmoi.io/reference/templates/1password-functions/onepasswordRead/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/aws-secrets-manager-functions/awsSecretsManager.md`
+  Web: https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/awsSecretsManager/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/aws-secrets-manager-functions/awsSecretsManagerRaw.md`
+  Web: https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/awsSecretsManagerRaw/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/aws-secrets-manager-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/aws-secrets-manager-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/azure-key-vault-functions/azureKeyVault.md`
+  Web: https://www.chezmoi.io/reference/templates/azure-key-vault-functions/azureKeyVault/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/bitwarden.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwarden/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/bitwardenAttachment.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenAttachment/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/bitwardenAttachmentByRef.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenAttachmentByRef/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/bitwardenFields.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/bitwardenSecrets.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/bitwardenSecrets/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/rbw.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/rbw/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/bitwarden-functions/rbwFields.md`
+  Web: https://www.chezmoi.io/reference/templates/bitwarden-functions/rbwFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/dashlane-functions/dashlaneNote.md`
+  Web: https://www.chezmoi.io/reference/templates/dashlane-functions/dashlaneNote/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/dashlane-functions/dashlanePassword.md`
+  Web: https://www.chezmoi.io/reference/templates/dashlane-functions/dashlanePassword/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/dashlane-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/dashlane-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/doppler-functions/doppler.md`
+  Web: https://www.chezmoi.io/reference/templates/doppler-functions/doppler/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/doppler-functions/dopplerProjectJson.md`
+  Web: https://www.chezmoi.io/reference/templates/doppler-functions/dopplerProjectJson/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/doppler-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/doppler-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/ejson-functions/ejsonDecrypt.md`
+  Web: https://www.chezmoi.io/reference/templates/ejson-functions/ejsonDecrypt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/ejson-functions/ejsonDecryptWithKey.md`
+  Web: https://www.chezmoi.io/reference/templates/ejson-functions/ejsonDecryptWithKey/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/ejson-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/ejson-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/gopass.md`
+  Web: https://www.chezmoi.io/reference/templates/gopass-functions/gopass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/gopassRaw.md`
+  Web: https://www.chezmoi.io/reference/templates/gopass-functions/gopassRaw/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/gopass-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keepassxc-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/keepassxc-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keepassxc-functions/keepassxc.md`
+  Web: https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keepassxc-functions/keepassxcAttachment.md`
+  Web: https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxcAttachment/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keepassxc-functions/keepassxcAttribute.md`
+  Web: https://www.chezmoi.io/reference/templates/keepassxc-functions/keepassxcAttribute/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keeper-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/keeper-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keeper-functions/keeper.md`
+  Web: https://www.chezmoi.io/reference/templates/keeper-functions/keeper/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keeper-functions/keeperDataFields.md`
+  Web: https://www.chezmoi.io/reference/templates/keeper-functions/keeperDataFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keeper-functions/keeperFindPassword.md`
+  Web: https://www.chezmoi.io/reference/templates/keeper-functions/keeperFindPassword/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/keyring-functions/keyring.md`
+  Web: https://www.chezmoi.io/reference/templates/keyring-functions/keyring/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/lastpass-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/lastpass-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/lastpass-functions/lastpass.md`
+  Web: https://www.chezmoi.io/reference/templates/lastpass-functions/lastpass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/lastpass-functions/lastpassRaw.md`
+  Web: https://www.chezmoi.io/reference/templates/lastpass-functions/lastpassRaw/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/pass-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/pass-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/pass-functions/pass.md`
+  Web: https://www.chezmoi.io/reference/templates/pass-functions/pass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/pass-functions/passFields.md`
+  Web: https://www.chezmoi.io/reference/templates/pass-functions/passFields/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/pass-functions/passRaw.md`
+  Web: https://www.chezmoi.io/reference/templates/pass-functions/passRaw/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/passhole-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/passhole-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/passhole-functions/passhole.md`
+  Web: https://www.chezmoi.io/reference/templates/passhole-functions/passhole/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/protonpass-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/protonPass.md`
+  Web: https://www.chezmoi.io/reference/templates/protonpass-functions/protonPass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/protonPassJSON.md`
+  Web: https://www.chezmoi.io/reference/templates/protonpass-functions/protonPassJSON/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/secret-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/secret-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/secret-functions/secret.md`
+  Web: https://www.chezmoi.io/reference/templates/secret-functions/secret/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/secret-functions/secretJSON.md`
+  Web: https://www.chezmoi.io/reference/templates/secret-functions/secretJSON/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/vault-functions/vault.md`
+  Web: https://www.chezmoi.io/reference/templates/vault-functions/vault/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/1password.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/1password/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/aws-secrets-manager.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/aws-secrets-manager/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/azure-key-vault.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/azure-key-vault/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/bitwarden.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/bitwarden/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/custom.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/custom/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/dashlane.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/dashlane/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/doppler.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/doppler/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/ejson.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/ejson/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/gopass.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/gopass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/index.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/keepassxc.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/keepassxc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/keeper.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/keeper/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/keychain-and-windows-credentials-manager.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/keychain-and-windows-credentials-manager/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/lastpass.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/lastpass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/pass.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/pass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/passhole.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/passhole/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/proton-pass.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/proton-pass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/password-managers/vault.md`
+  Web: https://www.chezmoi.io/user-guide/password-managers/vault/
 -->

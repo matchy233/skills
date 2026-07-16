@@ -140,21 +140,38 @@ Control init-template output or failure:
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/data/
-- https://www.chezmoi.io/reference/special-directories/chezmoidata/
-- https://www.chezmoi.io/reference/special-files/chezmoidata-format/
-- https://www.chezmoi.io/reference/templates/init-functions/exit/
-- https://www.chezmoi.io/reference/templates/init-functions/
-- https://www.chezmoi.io/reference/templates/init-functions/promptBool/
-- https://www.chezmoi.io/reference/templates/init-functions/promptBoolOnce/
-- https://www.chezmoi.io/reference/templates/init-functions/promptChoice/
-- https://www.chezmoi.io/reference/templates/init-functions/promptChoiceOnce/
-- https://www.chezmoi.io/reference/templates/init-functions/promptInt/
-- https://www.chezmoi.io/reference/templates/init-functions/promptIntOnce/
-- https://www.chezmoi.io/reference/templates/init-functions/promptMultichoice/
-- https://www.chezmoi.io/reference/templates/init-functions/promptMultichoiceOnce/
-- https://www.chezmoi.io/reference/templates/init-functions/promptString/
-- https://www.chezmoi.io/reference/templates/init-functions/promptStringOnce/
-- https://www.chezmoi.io/reference/templates/init-functions/writeToStdout/
-- https://www.chezmoi.io/reference/templates/variables/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/data.md`
+  Web: https://www.chezmoi.io/reference/commands/data/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/chezmoidata.md`
+  Web: https://www.chezmoi.io/reference/special-directories/chezmoidata/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoidata-format.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoidata-format/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/exit.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/exit/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptBool.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptBool/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptBoolOnce.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptBoolOnce/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptChoice.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptChoice/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptChoiceOnce.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptChoiceOnce/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptInt.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptInt/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptIntOnce.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptIntOnce/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptMultichoice.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptMultichoice/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptMultichoiceOnce.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptMultichoiceOnce/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptString.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptString/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/promptStringOnce.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/promptStringOnce/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/writeToStdout.md`
+  Web: https://www.chezmoi.io/reference/templates/init-functions/writeToStdout/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/variables.md`
+  Web: https://www.chezmoi.io/reference/templates/variables/
 -->

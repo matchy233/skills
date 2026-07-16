@@ -161,11 +161,18 @@ chezmoi apply --dry-run --verbose --include=scripts
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/configuration-file/hooks/
-- https://www.chezmoi.io/reference/configuration-file/interpreters/
-- https://www.chezmoi.io/reference/special-directories/chezmoiscripts/
-- https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/
-- https://www.chezmoi.io/user-guide/advanced/install-your-password-manager-on-init/
-- https://www.chezmoi.io/user-guide/advanced/use-chezmoi-with-watchman/
-- https://www.chezmoi.io/user-guide/use-scripts-to-perform-actions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/hooks.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/hooks/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/interpreters.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/interpreters/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/chezmoiscripts.md`
+  Web: https://www.chezmoi.io/reference/special-directories/chezmoiscripts/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/install-packages-declaratively.md`
+  Web: https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/install-your-password-manager-on-init.md`
+  Web: https://www.chezmoi.io/user-guide/advanced/install-your-password-manager-on-init/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/use-chezmoi-with-watchman.md`
+  Web: https://www.chezmoi.io/user-guide/advanced/use-chezmoi-with-watchman/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/use-scripts-to-perform-actions.md`
+  Web: https://www.chezmoi.io/user-guide/use-scripts-to-perform-actions/
 -->

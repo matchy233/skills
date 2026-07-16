@@ -158,22 +158,40 @@ chezmoi diff
 
 <!--
 Official source references:
-- https://www.chezmoi.io/migrating-from-another-dotfile-manager/
-- https://www.chezmoi.io/quick-start/
-- https://www.chezmoi.io/reference/commands/add/
-- https://www.chezmoi.io/reference/commands/cat/
-- https://www.chezmoi.io/reference/commands/cd/
-- https://www.chezmoi.io/reference/commands/completion/
-- https://www.chezmoi.io/reference/commands/docker/
-- https://www.chezmoi.io/reference/commands/edit/
-- https://www.chezmoi.io/reference/commands/generate/
-- https://www.chezmoi.io/reference/commands/git/
-- https://www.chezmoi.io/reference/commands/init/
-- https://www.chezmoi.io/reference/commands/podman/
-- https://www.chezmoi.io/reference/commands/ssh/
-- https://www.chezmoi.io/reference/commands/upgrade/
-- https://www.chezmoi.io/user-guide/advanced/customize-your-source-directory/
-- https://www.chezmoi.io/user-guide/daily-operations/
-- https://www.chezmoi.io/user-guide/setup/
-- https://www.chezmoi.io/user-guide/command-overview/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/migrating-from-another-dotfile-manager.md`
+  Web: https://www.chezmoi.io/migrating-from-another-dotfile-manager/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/quick-start.md`
+  Web: https://www.chezmoi.io/quick-start/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/add.md`
+  Web: https://www.chezmoi.io/reference/commands/add/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/cat.md`
+  Web: https://www.chezmoi.io/reference/commands/cat/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/cd.md`
+  Web: https://www.chezmoi.io/reference/commands/cd/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/completion.md`
+  Web: https://www.chezmoi.io/reference/commands/completion/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/docker.md`
+  Web: https://www.chezmoi.io/reference/commands/docker/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/edit.md`
+  Web: https://www.chezmoi.io/reference/commands/edit/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/generate.md`
+  Web: https://www.chezmoi.io/reference/commands/generate/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/git.md`
+  Web: https://www.chezmoi.io/reference/commands/git/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/init.md`
+  Web: https://www.chezmoi.io/reference/commands/init/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/podman.md`
+  Web: https://www.chezmoi.io/reference/commands/podman/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/ssh.md`
+  Web: https://www.chezmoi.io/reference/commands/ssh/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/upgrade.md`
+  Web: https://www.chezmoi.io/reference/commands/upgrade/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/customize-your-source-directory.md`
+  Web: https://www.chezmoi.io/user-guide/advanced/customize-your-source-directory/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/daily-operations.md`
+  Web: https://www.chezmoi.io/user-guide/daily-operations/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/setup.md`
+  Web: https://www.chezmoi.io/user-guide/setup/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/command-overview.md`
+  Web: https://www.chezmoi.io/user-guide/command-overview/
 -->

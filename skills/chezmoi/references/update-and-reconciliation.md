@@ -144,15 +144,26 @@ chezmoi diff
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/apply/
-- https://www.chezmoi.io/reference/commands/diff/
-- https://www.chezmoi.io/reference/commands/merge-all/
-- https://www.chezmoi.io/reference/commands/merge/
-- https://www.chezmoi.io/reference/commands/re-add/
-- https://www.chezmoi.io/reference/commands/status/
-- https://www.chezmoi.io/reference/commands/update/
-- https://www.chezmoi.io/reference/commands/verify/
-- https://www.chezmoi.io/user-guide/frequently-asked-questions/usage/
-- https://www.chezmoi.io/user-guide/tools/diff/
-- https://www.chezmoi.io/user-guide/tools/merge/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/apply.md`
+  Web: https://www.chezmoi.io/reference/commands/apply/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/diff.md`
+  Web: https://www.chezmoi.io/reference/commands/diff/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/merge-all.md`
+  Web: https://www.chezmoi.io/reference/commands/merge-all/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/merge.md`
+  Web: https://www.chezmoi.io/reference/commands/merge/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/re-add.md`
+  Web: https://www.chezmoi.io/reference/commands/re-add/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/status.md`
+  Web: https://www.chezmoi.io/reference/commands/status/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/update.md`
+  Web: https://www.chezmoi.io/reference/commands/update/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/verify.md`
+  Web: https://www.chezmoi.io/reference/commands/verify/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/usage.md`
+  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/usage/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/diff.md`
+  Web: https://www.chezmoi.io/user-guide/tools/diff/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/merge.md`
+  Web: https://www.chezmoi.io/user-guide/tools/merge/
 -->

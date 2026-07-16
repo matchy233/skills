@@ -153,22 +153,40 @@ Ensure old targets are removed after first previewing:
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/chattr/
-- https://www.chezmoi.io/reference/commands/destroy/
-- https://www.chezmoi.io/reference/commands/forget/
-- https://www.chezmoi.io/reference/commands/ignored/
-- https://www.chezmoi.io/reference/commands/list/
-- https://www.chezmoi.io/reference/commands/manage/
-- https://www.chezmoi.io/reference/commands/managed/
-- https://www.chezmoi.io/reference/commands/remove/
-- https://www.chezmoi.io/reference/commands/rm/
-- https://www.chezmoi.io/reference/commands/source-path/
-- https://www.chezmoi.io/reference/commands/target-path/
-- https://www.chezmoi.io/reference/commands/unmanage/
-- https://www.chezmoi.io/reference/commands/unmanaged/
-- https://www.chezmoi.io/reference/source-state-attributes/
-- https://www.chezmoi.io/reference/special-files/chezmoiignore/
-- https://www.chezmoi.io/reference/special-files/chezmoiremove/
-- https://www.chezmoi.io/reference/target-types/
-- https://www.chezmoi.io/user-guide/manage-different-types-of-file/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/chattr.md`
+  Web: https://www.chezmoi.io/reference/commands/chattr/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/destroy.md`
+  Web: https://www.chezmoi.io/reference/commands/destroy/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/forget.md`
+  Web: https://www.chezmoi.io/reference/commands/forget/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/ignored.md`
+  Web: https://www.chezmoi.io/reference/commands/ignored/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/list.md`
+  Web: https://www.chezmoi.io/reference/commands/list/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/manage.md`
+  Web: https://www.chezmoi.io/reference/commands/manage/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/managed.md`
+  Web: https://www.chezmoi.io/reference/commands/managed/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/remove.md`
+  Web: https://www.chezmoi.io/reference/commands/remove/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/rm.md`
+  Web: https://www.chezmoi.io/reference/commands/rm/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/source-path.md`
+  Web: https://www.chezmoi.io/reference/commands/source-path/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/target-path.md`
+  Web: https://www.chezmoi.io/reference/commands/target-path/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/unmanage.md`
+  Web: https://www.chezmoi.io/reference/commands/unmanage/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/unmanaged.md`
+  Web: https://www.chezmoi.io/reference/commands/unmanaged/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/source-state-attributes.md`
+  Web: https://www.chezmoi.io/reference/source-state-attributes/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoiignore.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoiignore/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoiremove.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoiremove/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/target-types.md`
+  Web: https://www.chezmoi.io/reference/target-types/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/manage-different-types-of-file.md`
+  Web: https://www.chezmoi.io/user-guide/manage-different-types-of-file/
 -->

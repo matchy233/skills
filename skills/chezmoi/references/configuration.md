@@ -127,17 +127,30 @@ chezmoi execute-template --init \
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/cat-config/
-- https://www.chezmoi.io/reference/commands/dump-config/
-- https://www.chezmoi.io/reference/commands/edit-config-template/
-- https://www.chezmoi.io/reference/commands/edit-config/
-- https://www.chezmoi.io/reference/configuration-file/editor/
-- https://www.chezmoi.io/reference/configuration-file/
-- https://www.chezmoi.io/reference/configuration-file/pinentry/
-- https://www.chezmoi.io/reference/configuration-file/textconv/
-- https://www.chezmoi.io/reference/configuration-file/umask/
-- https://www.chezmoi.io/reference/configuration-file/warnings/
-- https://www.chezmoi.io/reference/special-files/chezmoi-format-tmpl/
-- https://www.chezmoi.io/user-guide/tools/editor/
-- https://www.chezmoi.io/user-guide/tools/http-or-socks5-proxy/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/cat-config.md`
+  Web: https://www.chezmoi.io/reference/commands/cat-config/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/dump-config.md`
+  Web: https://www.chezmoi.io/reference/commands/dump-config/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/edit-config-template.md`
+  Web: https://www.chezmoi.io/reference/commands/edit-config-template/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/edit-config.md`
+  Web: https://www.chezmoi.io/reference/commands/edit-config/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/editor.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/editor/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/index.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/pinentry.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/pinentry/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/textconv.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/textconv/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/umask.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/umask/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/configuration-file/warnings.md`
+  Web: https://www.chezmoi.io/reference/configuration-file/warnings/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoi-format-tmpl.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoi-format-tmpl/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/editor.md`
+  Web: https://www.chezmoi.io/user-guide/tools/editor/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/http-or-socks5-proxy.md`
+  Web: https://www.chezmoi.io/user-guide/tools/http-or-socks5-proxy/
 -->

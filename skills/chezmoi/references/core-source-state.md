@@ -117,9 +117,14 @@ The target `.beta` is updated before `alpha`, because ordering uses `.beta` and
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/application-order/
-- https://www.chezmoi.io/reference/special-directories/
-- https://www.chezmoi.io/reference/special-files/chezmoiroot/
-- https://www.chezmoi.io/reference/special-files/chezmoiversion/
-- https://www.chezmoi.io/reference/special-files/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/application-order.md`
+  Web: https://www.chezmoi.io/reference/application-order/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/index.md`
+  Web: https://www.chezmoi.io/reference/special-directories/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoiroot.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoiroot/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoiversion.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoiversion/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/index.md`
+  Web: https://www.chezmoi.io/reference/special-files/
 -->

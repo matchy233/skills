@@ -134,9 +134,14 @@ chezmoi archive | tar tvf -
 
 <!--
 Official source references:
-- https://www.chezmoi.io/reference/commands/archive/
-- https://www.chezmoi.io/reference/commands/import/
-- https://www.chezmoi.io/reference/special-directories/chezmoiexternals/
-- https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/
-- https://www.chezmoi.io/user-guide/include-files-from-elsewhere/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/archive.md`
+  Web: https://www.chezmoi.io/reference/commands/archive/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/import.md`
+  Web: https://www.chezmoi.io/reference/commands/import/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/chezmoiexternals.md`
+  Web: https://www.chezmoi.io/reference/special-directories/chezmoiexternals/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoiexternal-format.md`
+  Web: https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/include-files-from-elsewhere.md`
+  Web: https://www.chezmoi.io/user-guide/include-files-from-elsewhere/
 -->
