@@ -56,3 +56,10 @@ documentation source.
 
 Vendored skills and automated evaluations are outside the scope of this
 repository.
+
+## Credits
+
+`correct`, `reflect`, `reframe` and `sharpen` are adapted from Lauren Tan's
+[pstack](https://github.com/cursor/plugins/tree/main/harness/pstack) and
+[brainmaxxing](https://github.com/poteto/brainmaxxing), both MIT licensed,
+Copyright (c) 2026 Lauren Tan. Each skill names its source in `metadata.source`.
