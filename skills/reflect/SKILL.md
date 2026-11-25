@@ -1,7 +1,6 @@
 ---
 name: reflect
 description: "Review this conversation for lessons that would change what a future agent does, and route each to where it is enforced or read: a check, the shared AGENTS.md, a skill, or the repo brain. Use for /reflect, \"reflect\", or \"remember this\"."
-disable-model-invocation: true
 metadata:
   author: Matchy
   version: "2026.11.25"

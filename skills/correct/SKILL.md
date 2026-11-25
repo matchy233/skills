@@ -1,7 +1,6 @@
 ---
 name: correct
 description: "Find the mistakes agents keep repeating in this repo and make each one impossible: architecture first, then types, then a lint whose error names the fix, then a test, docs last. Prove each check fails on a real past mistake. Use for /correct."
-disable-model-invocation: true
 metadata:
   author: Matchy
   version: "2026.11.25"

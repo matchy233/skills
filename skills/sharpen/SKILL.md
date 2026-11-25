@@ -1,7 +1,6 @@
 ---
 name: sharpen
 description: "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
-disable-model-invocation: true
 metadata:
   author: Matchy
   version: "2026.11.25"

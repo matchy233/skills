@@ -1,7 +1,6 @@
 ---
 name: reframe
 description: "Teach the expert terms for what the user is building, borrow terms from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe."
-disable-model-invocation: true
 metadata:
   author: Matchy
   version: "2026.11.25"
