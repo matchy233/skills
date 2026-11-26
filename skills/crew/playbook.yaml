@@ -1,31 +1,35 @@
 # Crew loop, written in the shape of a paseo-playbooks playbook.
-# The orchestrator (the thread that loaded the `crew` skill) runs it by hand
-# with T3 `delegate_task`; nothing parses this file. SKILL.md says how.
-# Lane, hand-over and review rules borrow from Heyvhuang/copybook-skills `coordinator`.
+# The orchestrator (the thread/agent that loaded the `crew` skill) runs it by hand
+# on T3 Code (`references/t3.md`) or Paseo (`references/paseo.md`); SKILL.md says how.
+# Lane, hand-over, review and Paseo/T3 adapter rules borrow from voxyz-ai/copybook-skills (coordinator, MIT).
 title: Crew loop
 description: >
+  Orchestrator runs on Sonnet 5.5 (discussion threads on Opus hand off here and settle).
   Fable writes the plan and splits it into lanes, Gemini Argon pushes back until both
-  agree (at least two versions), lanes build in parallel worktrees (UI on Opus, business
-  logic on Codex Sol), an integrator rebases them into one branch, GPT Astra + Fable
-  review the exact head, Gemini Argon gives the final review and writes the report.
+  agree, lanes build in parallel worktrees (UI on Opus 5.5, logic/other on Codex Sol),
+  a Codex Sol integrator rebases them into one branch, GPT Astra + Fable review the
+  exact head, Gemini Argon gives the final review and writes the report.
 
 inputs:
   request:     { type: string, required: true, description: What to build or change }
   base_branch: { type: string, default: "(current branch)" }
   gate_after_plan: { type: boolean, default: false, description: Ask the user to approve plan-final.md before building }
 
-# Targets for delegate_task. `claude` = the orchestrator's own Claude provider
-# instance (orchestrator_capabilities.inheritedProviderInstanceId).
+# Targets for T3 `delegate_task` and Paseo `create_agent`.
+# `claude` = the orchestrator's Claude provider instance on T3 (`inheritedProviderInstanceId`),
+# or the matching Claude provider on Paseo (e.g. `claude` or custom `claude-tesla`).
+# On Paseo, matching user profiles (`list_profiles`) win over these defaults.
 agents:
-  planner:        { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
-  plan_critic:    { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
-  lane_ui:        { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }        # UI components, styling, client state
-  lane_logic:     { provider: codex,       model: gpt-6.2-sol,      options: { reasoningEffort: high } } # business logic with a clear spec; never edits UI files
-  lane_other:     { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }        # config, scripts, glue, docs, mixed
-  integrator:     { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }
-  reviewer_astra: { provider: codex,       model: gpt-6.2-astra,    options: { reasoningEffort: high }, optional: true }  # skip when out of quota
-  reviewer_fable: { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
-  final_reviewer: { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
+  orchestrator:   { provider: claude,      model: claude-sonnet-5-5, options: { effort: medium } }
+  planner:        { provider: claude,      model: claude-fable-5-2,  options: { effort: high } }
+  plan_critic:    { provider: antigravity, model: gemini-4-argon,    options: { thought_level: high } }
+  lane_ui:        { provider: claude,      model: claude-opus-5-5,   options: { effort: medium } }        # UI components, styling, client state
+  lane_logic:     { provider: codex,       model: gpt-6.2-sol,       options: { reasoningEffort: high } } # business logic with a clear spec; never edits UI files
+  lane_other:     { provider: codex,       model: gpt-6.2-sol,       options: { reasoningEffort: medium } } # config, scripts, glue, docs, tests; never edits UI files
+  integrator:     { provider: codex,       model: gpt-6.2-sol,       options: { reasoningEffort: medium } }
+  reviewer_astra: { provider: codex,       model: gpt-6.2-astra,     options: { reasoningEffort: high }, optional: true }  # skip when out of quota
+  reviewer_fable: { provider: claude,      model: claude-fable-5-2,  options: { effort: high } }
+  final_reviewer: { provider: antigravity, model: gemini-4-argon,    options: { thought_level: high } }
 
 # Every output ends with one completion line, at the start of a line.
 completion_lines:
@@ -55,7 +59,7 @@ steps:
     writes: ["critique-v{n}.md"]
     outcomes: [agree, revise]
     on:
-      agree:  { goto: settle, only_if: "n >= 2" }   # at least two plan versions
+      agree:  { goto: settle }                 # settle immediately once critic agrees
       revise: { goto: revise }
 
   - id: revise
@@ -88,7 +92,7 @@ steps:
   - id: collect
     by: orchestrator                           # a hand-over is a claim: check head, paths, evidence
     on:
-      out_of_bounds: { goto: build, lane: that_lane, via: t3_thread_send }
+      out_of_bounds: { goto: build, lane: that_lane, via: followup }
 
   - id: integrate
     agent: integrator
@@ -96,7 +100,7 @@ steps:
     branch: "crew/<slug>"                      # lanes rebased on in plan order; linear history
     writes: ["integrate-r{k}.md"]
     on:
-      conflict: { goto: build, lane: conflicting_lane, via: t3_thread_send }
+      conflict: { goto: build, lane: conflicting_lane, via: followup }
 
   - id: review                                 # parallel, read-only, pinned to the integrated head
     parallel:
@@ -108,7 +112,7 @@ steps:
     writes: ["fixes-r{k}.md"]
     outcomes: [clean, changes_requested]
     on:
-      changes_requested: { goto: build, lanes: owners_of_finding_paths, via: t3_thread_send, then: integrate, max_loops: 2 }
+      changes_requested: { goto: build, lanes: owners_of_finding_paths, via: followup, then: integrate, max_loops: 2 }
       clean: { goto: final_review }
     on_max_loops: { goto: final_review }       # leftovers go into the report
 
@@ -123,4 +127,4 @@ steps:
   - id: report
     by: orchestrator
     writes: [report.md]                        # also the final chat message
-    then: close                                # settle child threads, remove lane worktrees
+    then: close                                # settle/archive children, remove lane worktrees

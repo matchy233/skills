@@ -15,7 +15,7 @@ Read first: `{{run_dir}}/lanes/{{lane}}.md` (your brief), `{{run_dir}}/plan-fina
 
 - You may edit only: {{owns}}. Anything else belongs to another lane or to nobody; if you
   need a change there, stop and say what and why in the hand-over instead of making it.
-{{#if logic}}- Never edit UI files (components, styles, templates), even to wire something up.{{/if}}
+{{#if non_ui}}- Never edit UI files (components, styles, templates), even to wire something up.{{/if}}
 - Build against the Interfaces in plan-final.md exactly. If an interface is wrong, keep to
   it, note the problem in the hand-over, and let the orchestrator decide.
 - Follow the repo's own instructions (CLAUDE.md / AGENTS.md / brain notes), including any

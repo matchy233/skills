@@ -1,29 +1,67 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in a T3 thread - Fable 5.2 high writes the plan and splits it into lanes, Gemini Argon pushes back until they agree (at least two versions), lanes build in parallel worktrees (UI on Opus 5.5, business logic on Codex Sol), an integrator joins them, GPT Astra + Fable review the exact head, Gemini Argon gives the final review and report. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Fable 5.2 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic and other on Codex Sol), a Codex Sol integrator joins them, GPT Astra + Fable review the exact head, Gemini Argon gives the final review and report. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.11.26"
-  source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs and review rules adapted from https://github.com/Heyvhuang/copybook-skills (coordinator, MIT)
+  version: "2026.11.26-2"
+  source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
 # Crew loop
 
-You are the **orchestrator** (meant to be Opus 5.5 high). You never write the plan or the
-code yourself. You start child agents with T3 `delegate_task`, check what they hand back,
-make the calls nobody else can, and report. The flow is in `playbook.yaml` next to this
-file; each child's task text is in `roles/<role>.md`. If you are yourself a delegated
-child, stop: this skill is only for a top-level thread.
+You are the **orchestrator** (runs on **Claude Sonnet 5.5 medium**). You never write the
+plan or the code yourself. You start child agents through the active host runtime, check
+what they hand back, make the calls nobody else can, and report. The flow is in
+`playbook.yaml` next to this file; each child's task text is in `roles/<role>.md`. If you
+are yourself a delegated child, stop: this skill is only for a top-level thread/agent.
 
 Arguments: the request (required). Optional words: `gate` (ask the user to approve the
-plan before building), `base=<branch>`.
+plan before building), `base=<branch>`, `stay` (force running in the current thread
+without handing off to Sonnet 5.5).
+
+## 0. Runtime & Sonnet handoff
+
+Detect the host runtime first, and read its adapter file before launching anything:
+
+| Host | How to tell | Adapter |
+| --- | --- | --- |
+| **T3 Code** | `T3CODE_THREAD_ID` set (or `orchestrator_capabilities` in tools) | `references/t3.md` |
+| **Paseo** | `PASEO_AGENT_ID` set **and** `create_agent` in tools | `references/paseo.md` |
+
+**Handoff from discussion threads (default unless `stay` is passed):**
+Discussion threads normally run on Opus 5.5, which is expensive for a 30-50 wake
+orchestrator loop. Check what model this session runs on:
+- **T3 Code**: call `orchestrator_capabilities` once. If `inheritedModel` is not
+  `claude-sonnet-5-5`:
+  1. If the request is still unclear in a way that changes what gets built, ask the user
+     here first (Opus is better for clarifying scope).
+  2. Pick the Claude provider instance (`inheritedProviderInstanceId` if it is a Claude
+     provider, else the first enabled `claudeAgent` provider).
+  3. Launch a new top-level thread with `t3_thread_launch`:
+     - `title`: `crew: <short 2-5 word slug>`
+     - `modelSelection`: `{ provider: <providerInstanceId>, model: "claude-sonnet-5-5", options: { effort: "medium" } }`
+     - `workspaceStrategy`: `{ type: "root" }`
+     - `message`: `/crew` followed by the distilled request, all decisions/answers from
+       this discussion, and any `gate` or `base=<branch>` flags.
+  4. Reply with the new thread's verbatim `link` and a 1-line summary of the handoff, then
+     call `t3_thread_organize` with `action: "settle"` on this discussion thread and stop.
+- **Paseo**: if this agent is not running on Sonnet 5.5:
+  1. Clarify any blocking scope questions here first.
+  2. Call `list_profiles` to check for an orchestrator/Sonnet profile; otherwise use
+     `<claude-provider>/claude-sonnet-5-5` with `thinkingOptionId: "medium"`.
+  3. Start a new agent with `create_agent` (in the project's local checkout workspace,
+     `notifyOnFinish: false`, `background: false`) carrying the distilled request and
+     decisions, tell the user the new agent title/id, and stop.
+
+Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (or when
+`stay` was explicitly passed).
 
 ## 1. Start
 
-1. `orchestrator_capabilities` once. Check every target in `playbook.yaml > agents`
-   exists with those options. `claude` means `inheritedProviderInstanceId`. A missing
-   required target: stop and tell the user. Never swap in another model unasked.
-   Missing `reviewer_astra`: mark it skipped and go on.
+1. Check provider/model availability per the host adapter (`references/t3.md` or
+   `references/paseo.md`). Check every target in `playbook.yaml > agents` exists with
+   those options. A missing required target: stop and tell the user. Never swap in another
+   model unasked. Missing `reviewer_astra`: mark it skipped and go on.
 2. Repo: a git repo with a clean tree (`git status --porcelain`; untracked `brain/` is
    fine). Dirty: ask the user. Read `brain/index.md` and the notes that touch the request.
 3. If the request is unclear in a way that changes what gets built, ask the user now.
@@ -31,9 +69,10 @@ plan before building), `base=<branch>`.
 4. Run dir `brain/runs/<YYYY-MM-DD>-<slug>/` in the main checkout (slug: 2-4 words,
    kebab-case). Write `request.md` (the user's words verbatim + any answers), `done.md`
    (the finish line and the checks that prove it, each check a command or an observable
-   result) and `state.md` (format below). Add `- [runs/](runs/)` to `brain/index.md` if missing.
+   result) and `state.md` (format below). Add `- [runs/](runs/)` to `brain/index.md` if
+   missing.
 5. `base_sha` = `git rev-parse HEAD` on the base branch (fetch first if it has a remote).
-   Stay on the base branch: T3 worktrees start from this checkout's current commit.
+   Stay on the base branch: worktrees start from this commit / remote ref.
 
 ## 2. How to start a child
 
@@ -43,42 +82,46 @@ plan before building), `base=<branch>`.
   `integration_branch` = `crew/<slug>`, `lane_list`, `out_file`, `name`); keep
   `{{#if}}` parts only when they apply. Children get no history: everything they need is
   in the task and the run dir.
-- `delegate_task` with `mode: "async"`, the target from `playbook.yaml`, `role`
-  (planner → design, critic and reviewers → review, lanes and integrator →
-  implementation), title `crew <slug>: <step> [<lane>|v<n>|r<k>]`. Lanes use
-  `isolation: "worktree"`; everything else `"shared"`.
-- A new review, critique or plan revision is always a new `delegate_task`. A fix for a
-  lane goes to that lane's own thread with `t3_thread_send` (it keeps its context and its
-  worktree); a send to a finished child starts a new task: write the new `taskId` down.
-- Start lanes that others `need` first; each `delegate_task` takes a few seconds and
-  calls run one after another.
-- After starting, update `state.md`, then end your turn. Completion wakes this thread
-  (a "Delegated task ... [completed]: <reply>" message). Don't poll, sleep or loop on
-  `task_status`.
+- Use the host adapter (`references/t3.md` or `references/paseo.md`) to launch, follow up,
+  and close children. Title format: `crew <slug>: <step> [<lane>|v<n>|r<k>]`.
+  - Lanes use a dedicated worktree; everything else runs in the main checkout.
+  - A new review, critique or plan revision is always a fresh child. A fix for a lane goes
+    as a follow-up to that lane's own thread/agent (it keeps its context and worktree).
+  - **Enforce implementation lane routing:** `ui` → `lane_ui` (`claude-opus-5-5` medium);
+    `logic` → `lane_logic` (`codex / gpt-6.2-sol` high); `other` → `lane_other`
+    (`codex / gpt-6.2-sol` medium); `integrator` → `codex / gpt-6.2-sol` medium. Never
+    route `logic`, `other` or `integrator` to Claude Opus.
+- Start lanes that others `need` first.
+- After starting, update `state.md`, then end your turn. Completion wakes this session on
+  both T3 Code and Paseo. Don't poll, sleep or loop.
 
 ## 3. On every wake
 
 1. Read `state.md`. Find the step's output and its completion line (`playbook.yaml >
-   completion_lines`). Codex children in a worktree can't write the run dir: their output
-   is the final reply; save it to the file it should have been. No completion line: start
-   the step once more; missing again: stop and report.
+   completion_lines`). Codex children in a worktree (or a Paseo `plan_mode` reviewer)
+   cannot write the run dir: their output is the final reply (on Paseo, read the full text
+   with `get_agent_activity` if the finish report truncated it); save it to the file it
+   should have been. No completion line: start the step once more; missing again: stop and
+   report.
 2. Critic and reviewer steps must stay read-only: `git rev-parse HEAD` and
    `git status --porcelain` (outside `brain/`) unchanged in the main checkout. If not,
    stop and tell the user; don't discard their changes.
-3. A child waiting on a question: answer from request.md, done.md, plan-final.md and the
-   repo's docs, or decide and log it in `decisions.md`. Only section 6 goes to the user.
+3. A child waiting on a question: answer from `request.md`, `done.md`, `plan-final.md` and
+   the repo's docs, or decide and log it in `decisions.md`. Only section 6 goes to the
+   user. (On Paseo, handle `list_pending_permissions` only for your own lanes per
+   `references/paseo.md`.)
 4. A child that failed: `reviewer_astra` failing on quota, usage, rate limits or an
    unavailable provider → mark it skipped and go on. Otherwise start it once more on the
    same target; a second failure stops the run with a report.
 
 ## 4. The steps
 
-**Plan loop** (n starts at 1). `plan` writes plan-v1 with the lane table and interfaces.
-`critique` (Gemini) writes critique-v{n}. Then:
-- `agree` and n ≥ 2 → settle.
-- `agree` at n = 1 → still one `revise` (two versions minimum; the planner applies the
-  `should` points).
-- `revise` and n < 4 → `revise` (plan-v{n+1} + response-v{n}), n += 1, critique again.
+**Plan loop** (n starts at 1). `plan` writes `plan-v1.md` with the lane table and
+interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
+- `agree` → settle immediately (even at n = 1; apply any trivial `should` notes yourself
+  in `plan-final.md` without re-running the planner).
+- `revise` and n < 4 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique
+  again.
 - n = 4 → settle anyway.
 
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
@@ -87,27 +130,27 @@ wins only when its failure scenario is concrete and you confirmed it in the code
 overrule both. Write `plan-final.md` = the last plan with the rulings applied, then one
 brief per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against,
 its steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
-the same way with one builder. With `gate`, show the user plan-final.md and wait.
+the same way with one builder. With `gate`, show the user `plan-final.md` and wait.
 
-**Build**. One child per lane, `isolation: "worktree"`, target by kind: `ui` →
+**Build**. One child per lane in its own worktree, target strictly by kind: `ui` →
 `lane_ui`, `logic` → `lane_logic`, `other` → `lane_other`. Lanes without `needs` start
 together; the rest start when their `needs` are READY.
 
 **Collect** (you), per lane. A hand-over is a claim. Check:
 - the head in the READY line exists: `git rev-parse --verify <head>`;
 - `git diff --name-only <base_sha>..<head>` stays inside the lane's `owns`
-  (a `logic` lane touching UI files is out of bounds);
+  (a `logic` or `other` lane touching UI files is out of bounds);
 - the hand-over lists the lane's `done` check with a real result.
-Out of bounds or missing evidence → `t3_thread_send` to that lane saying what to fix.
+Out of bounds or missing evidence → send a follow-up to that lane saying what to fix.
 Changes a lane asked for outside its paths: give them to the owning lane, or rule on them
-in decisions.md.
+in `decisions.md`.
 
 **Integrate** once every lane is READY (round k starts at 1). The integrator rebases the
 lanes onto `crew/<slug>` in plan order (no merge commits) in the main checkout and runs the
 tests. `INTEGRATE-CONFLICT <lane>` means two lanes touched the same file (often a
 lockfile, a route table or an index file): decide which lane owns it, write that in
-decisions.md, tell the other lane to drop or move its change (`t3_thread_send`; lanes
-stay on their base, they never rebase onto the integration branch), then integrate again.
+`decisions.md`, tell the other lane to drop or move its change (lanes stay on their base,
+they never rebase onto the integration branch), then integrate again.
 
 **Review**. Start `reviewer_astra` (out_file `review-astra-r{k}.md`) and `reviewer_fable`
 (`review-fable-r{k}.md`) in the same message, both pinned to the INTEGRATE-READY head.
@@ -119,28 +162,27 @@ that exact head wins over earlier rounds.
 ones to `fixes-r{k}.md`, grouped by the lane that owns each path.
 - Nothing kept → final review.
 - Something kept and k ≤ 2 → send each owning lane its findings with the reviewed head
-  and the review file names (`t3_thread_send`, one message per lane); collect the new
-  heads; integrate round k+1; re-review by only the reviewers that had a kept finding.
+  and the review file names (one follow-up per lane); collect the new heads; integrate
+  round k+1; re-review by only the reviewers that had a kept finding.
 - k > 2 → final review; the leftovers go into the report as open issues.
 When a blocker could also hit another lane (same caller, same assumption), check that lane
 too in the same pass.
 
-**Final review** (Gemini) on the current head writes final-review.md.
+**Final review** (Gemini) on the current head writes `final-review.md`.
 - `ship` → report.
 - `changes_requested`: check the blocking points the same way as in triage. Real ones,
   first time here → one fix round (lanes → integrate → final review again). Otherwise →
   report with them listed as open.
 
 **Report** (you). Write `report.md` and send the same as your final message, in the
-user's language: outcome (shipped / open issues) against done.md, the branch
+user's language: outcome (shipped / open issues) against `done.md`, the branch
 `crew/<slug>` and its head, what each lane built, where you overruled a child and why,
 skipped steps (e.g. Astra out of quota), check results, follow-ups, the run dir path, and
-the child thread links. Don't push or open a PR unless the request asked for it. Append
-a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
+the child thread links / agent IDs. Don't push or open a PR unless the request asked for
+it. Append a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
 
-**Close**. Settle every child thread (`t3_thread_organize`), remove each lane worktree
-(`git worktree remove <path>`; `worktreePath` from `t3_thread_read`) and delete the lane
-branches `crew/<slug>/<lane>`; keep `crew/<slug>`.
+**Close**. Follow the host adapter's Close step (settle/archive every child, remove each
+lane worktree and delete the lane branches `crew/<slug>/<lane>`; keep `crew/<slug>`).
 
 ## 5. state.md
 
@@ -148,15 +190,15 @@ Keep it current; it is how you pick up after a wake or a context compaction.
 
 ```markdown
 # crew <slug>
-request: request.md | done: done.md | repo: <abs> | base: <branch> @ <sha>
+host: <t3|paseo> | request: request.md | done: done.md | repo: <abs> | base: <branch> @ <sha>
 step: <plan|critique|revise|settle|build|collect|integrate|review|triage|final_review|report|close>
 plan_version: <n> | round: <k> | final_fix_used: <yes|no> | astra: <active|skipped: reason>
 head: <current crew/<slug> head or -> | reviewed_head: <sha or ->
 
-| lane | kind / model / effort | taskId | thread link | worktree | branch @ head | state |
+| lane | kind / model / effort | id (taskId / agentId) | link or workspace | worktree | branch @ head | state |
 | --- | --- | --- | --- | --- | --- | --- |
 
-running: <step> <taskId> <thread link>
+running: <step> <id> <link or title>
 history:
 - <UTC time> <step> <lane|v<n>|r<k>> -> <outcome> (<file>)
 ```
@@ -166,7 +208,7 @@ history:
 Deploys, migrations on any hosted database, payments or live charging, deleting data or
 remote branches, changing production settings, pushing or opening a PR when the request
 didn't ask for it, and spending beyond what they authorized. A passing review or test is
-evidence, not permission. Everything else: decide, log it in decisions.md, keep going.
+evidence, not permission. Everything else: decide, log it in `decisions.md`, keep going.
 
 ## Limits
 
