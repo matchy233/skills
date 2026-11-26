@@ -3,27 +3,34 @@ make it simpler and more correct before anyone builds it. Do not edit code or th
 
 Repository: {{repo}}
 Run dir: {{run_dir}}
-Read: `{{run_dir}}/request.md`, `{{run_dir}}/plan-v{{n}}.md`{{#if response}}, and the
-planner's answers to your last critique in `{{run_dir}}/response-v{{n_prev}}.md`{{/if}}.
+Read: `{{run_dir}}/request.md`, `{{run_dir}}/done.md`, `{{run_dir}}/plan-v{{n}}.md`{{#if response}},
+and the planner's answers to your last critique in `{{run_dir}}/response-v{{n_prev}}.md`{{/if}}.
 Read the code the plan touches so your points rest on what is really there.
 
 Check, in this order:
-1. Does the plan do what the request asks? Anything missing?
+1. Does the plan do what the request asks and reach every item in done.md? Anything missing?
 2. Is it right? Wrong assumptions about the code, broken steps, untestable claims.
 3. Is it over-defensive or over-built? Name each guard, fallback, retry, flag, abstraction,
    compat shim, extra validation or "future-proofing" that has no concrete failure behind
    it, and say to drop it. The planner tends to add these.
-4. Is it in a good order, with steps small enough to check one at a time?
+4. The lane split:
+   - Do two lanes' `owns` paths overlap, or does a lane need to edit a path it doesn't own?
+   - Is every shared type, signature or format written out exactly in Interfaces, so the
+     lanes can build at the same time without guessing?
+   - Is each lane's `kind` right? `ui` = what a user sees; `logic` = business logic with a
+     clear spec, never UI files; `other` = config, scripts, glue.
+   - Would fewer lanes be simpler? A split that forces lots of coordination is worse than one lane.
+   - Does each lane have a `done` check that really proves it works?
+5. Is it in a good order, with steps small enough to check one at a time?
 
 If this is a re-check, look at each rejected point: is the planner's failure scenario real?
 If yes, drop your point. If no, keep it and say why.
 
 Write `{{run_dir}}/critique-v{{n}}.md`: a numbered list, each point with `must` or `should`,
-the plan section it hits, and the change you want. Last line, exactly one of:
+the plan section it hits, and the change you want. `agree` means no `must` points are left
+and you would build this plan as written. The last line, at the start of a line, exactly one of:
 
-    VERDICT: agree
-    VERDICT: revise
-
-`agree` means: no `must` points left; you would build this plan as written.
+    CRITIQUE-READY v{{n}} agree
+    CRITIQUE-READY v{{n}} revise
 
 Write only that file. Final reply: the verdict and the number of must/should points.

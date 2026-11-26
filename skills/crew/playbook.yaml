@@ -1,11 +1,13 @@
 # Crew loop, written in the shape of a paseo-playbooks playbook.
 # The orchestrator (the thread that loaded the `crew` skill) runs it by hand
 # with T3 `delegate_task`; nothing parses this file. SKILL.md says how.
+# Lane, hand-over and review rules borrow from Heyvhuang/copybook-skills `coordinator`.
 title: Crew loop
 description: >
-  Fable writes the plan, Gemini Argon pushes back until both agree (at least two
-  versions), Opus medium builds it, GPT Astra + Fable review, Gemini Argon does the
-  final review and writes the report.
+  Fable writes the plan and splits it into lanes, Gemini Argon pushes back until both
+  agree (at least two versions), lanes build in parallel worktrees (UI on Opus, business
+  logic on Codex Sol), an integrator rebases them into one branch, GPT Astra + Fable
+  review the exact head, Gemini Argon gives the final review and writes the report.
 
 inputs:
   request:     { type: string, required: true, description: What to build or change }
@@ -17,24 +19,40 @@ inputs:
 agents:
   planner:        { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
   plan_critic:    { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
-  implementer:    { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }
+  lane_ui:        { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }        # UI components, styling, client state
+  lane_logic:     { provider: codex,       model: gpt-6.2-sol,      options: { reasoningEffort: high } } # business logic with a clear spec; never edits UI files
+  lane_other:     { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }        # config, scripts, glue, docs, mixed
+  integrator:     { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }
   reviewer_astra: { provider: codex,       model: gpt-6.2-astra,    options: { reasoningEffort: high }, optional: true }  # skip when out of quota
   reviewer_fable: { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
   final_reviewer: { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
 
-# All files live in the run dir: <repo>/brain/runs/<YYYY-MM-DD>-<slug>/
+# Every output ends with one completion line, at the start of a line.
+completion_lines:
+  plan:        "PLAN-READY v<n>"
+  critique:    "CRITIQUE-READY v<n> agree|revise"
+  lane:        "<LANE>-READY <branch> <head>"
+  integrate:   "INTEGRATE-READY <head>  |  INTEGRATE-CONFLICT <lane>"
+  review:      "REVIEW-READY <name> <head> merge|no-merge"
+  final:       "FINAL-READY <head> ship|changes_requested"
+
+# All files live in the run dir: <main checkout>/brain/runs/<YYYY-MM-DD>-<slug>/
+# Codex in a worktree cannot write there (workspace-write sandbox): its hand-over comes
+# back as its final reply and the orchestrator saves it.
 steps:
+  - id: frame
+    by: orchestrator
+    writes: [request.md, done.md, state.md]   # done.md = finish line + the checks that prove it
+
   - id: plan
     agent: planner
     role: roles/planner.md
-    writes: [plan-v1.md]
+    writes: [plan-v1.md]                       # includes the lane table and the interfaces
 
   - id: critique
     agent: plan_critic
     role: roles/plan_critic.md
-    needs: [plan]
-    reads: ["plan-v{n}.md", "response-v{n-1}.md"]
-    writes: ["critique-v{n}.md"]        # last line: VERDICT: agree | revise
+    writes: ["critique-v{n}.md"]
     outcomes: [agree, revise]
     on:
       agree:  { goto: settle, only_if: "n >= 2" }   # at least two plan versions
@@ -42,16 +60,15 @@ steps:
 
   - id: revise
     agent: planner
-    role: roles/planner.md               # revise mode
-    reads: ["plan-v{n}.md", "critique-v{n}.md"]
+    role: roles/planner.md                     # revise mode
     writes: ["plan-v{n+1}.md", "response-v{n}.md"]
     on:
-      done: { goto: critique, max_loops: 3 }        # at most plan-v4
+      done: { goto: critique, max_loops: 3 }   # at most plan-v4
     on_max_loops: { goto: settle }
 
   - id: settle
-    by: orchestrator                     # Opus decides open disputes; Gemini's side by default
-    writes: [plan-final.md, decisions.md]
+    by: orchestrator                           # rules on open disputes; Gemini's side by default
+    writes: [plan-final.md, decisions.md, "lanes/<lane>.md"]   # one brief per lane
 
   - id: approve
     when: inputs.gate_after_plan
@@ -59,45 +76,51 @@ steps:
     on:
       rejected: { goto: revise }
 
-  - id: implement
-    agent: implementer
-    role: roles/implementer.md
-    needs: [settle]
-    reads: [plan-final.md]
-    writes: [impl-report.md]             # plus commits on branch crew/<slug>
+  - id: build                                  # one worktree + branch per lane, in parallel
+    fanout: plan-final.lanes
+    agent: "lane_<kind>"
+    role: roles/lane.md
+    isolation: worktree
+    branch: "crew/<slug>/<lane>"               # from base_sha
+    order: plan-final.lanes.needs              # a lane with `needs` starts once those are READY
+    writes: ["handover-<lane>.md"]
 
-  - id: review                           # both run in parallel, read-only
+  - id: collect
+    by: orchestrator                           # a hand-over is a claim: check head, paths, evidence
+    on:
+      out_of_bounds: { goto: build, lane: that_lane, via: t3_thread_send }
+
+  - id: integrate
+    agent: integrator
+    role: roles/integrator.md
+    branch: "crew/<slug>"                      # lanes rebased on in plan order; linear history
+    writes: ["integrate-r{k}.md"]
+    on:
+      conflict: { goto: build, lane: conflicting_lane, via: t3_thread_send }
+
+  - id: review                                 # parallel, read-only, pinned to the integrated head
     parallel:
-      - { agent: reviewer_astra, role: roles/reviewer.md, writes: [review-astra.md] }
-      - { agent: reviewer_fable, role: roles/reviewer.md, writes: [review-fable.md] }
-    needs: [implement]
+      - { agent: reviewer_astra, role: roles/reviewer.md, writes: ["review-astra-r{k}.md"] }
+      - { agent: reviewer_fable, role: roles/reviewer.md, writes: ["review-fable-r{k}.md"] }
 
   - id: triage
-    by: orchestrator                     # keep only blocking findings
-    writes: [fixes-r{k}.md]
+    by: orchestrator                           # keep blocking findings you can follow in the code
+    writes: ["fixes-r{k}.md"]
     outcomes: [clean, changes_requested]
     on:
-      changes_requested: { goto: fix, max_loops: 2 }
+      changes_requested: { goto: build, lanes: owners_of_finding_paths, via: t3_thread_send, then: integrate, max_loops: 2 }
       clean: { goto: final_review }
-    on_max_loops: { goto: final_review }  # leftovers go into the report
-
-  - id: fix
-    agent: implementer
-    role: roles/implementer.md           # fix mode
-    reads: ["fixes-r{k}.md"]
-    writes: ["fix-report-r{k}.md"]
-    on:
-      done: { goto: review, only: reviewers_with_blocking_findings }
+    on_max_loops: { goto: final_review }       # leftovers go into the report
 
   - id: final_review
     agent: final_reviewer
     role: roles/final_reviewer.md
-    writes: [final-review.md]            # last line: VERDICT: ship | changes_requested
+    writes: [final-review.md]
     outcomes: [ship, changes_requested]
     on:
-      changes_requested: { goto: fix, max_loops: 1, then: final_review }
+      changes_requested: { goto: build, max_loops: 1, then: [integrate, final_review] }
 
   - id: report
     by: orchestrator
-    needs: [final_review]
-    writes: [report.md]                  # also the final chat message to the user
+    writes: [report.md]                        # also the final chat message
+    then: close                                # settle child threads, remove lane worktrees

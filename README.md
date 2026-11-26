@@ -63,3 +63,7 @@ repository.
 [pstack](https://github.com/cursor/plugins/tree/main/harness/pstack) and
 [brainmaxxing](https://github.com/poteto/brainmaxxing), both MIT licensed,
 Copyright (c) 2026 Lauren Tan. Each skill names its source in `metadata.source`.
+
+`crew` takes its lanes, hand-over lines and review rules from the `coordinator`
+skill in [copybook-skills](https://github.com/Heyvhuang/copybook-skills), MIT
+licensed, Copyright (c) 2026 VOXYZ LABS LTD.
