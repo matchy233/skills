@@ -1,0 +1,103 @@
+# Crew loop, written in the shape of a paseo-playbooks playbook.
+# The orchestrator (the thread that loaded the `crew` skill) runs it by hand
+# with T3 `delegate_task`; nothing parses this file. SKILL.md says how.
+title: Crew loop
+description: >
+  Fable writes the plan, Gemini Argon pushes back until both agree (at least two
+  versions), Opus medium builds it, GPT Astra + Fable review, Gemini Argon does the
+  final review and writes the report.
+
+inputs:
+  request:     { type: string, required: true, description: What to build or change }
+  base_branch: { type: string, default: "(current branch)" }
+  gate_after_plan: { type: boolean, default: false, description: Ask the user to approve plan-final.md before building }
+
+# Targets for delegate_task. `claude` = the orchestrator's own Claude provider
+# instance (orchestrator_capabilities.inheritedProviderInstanceId).
+agents:
+  planner:        { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
+  plan_critic:    { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
+  implementer:    { provider: claude,      model: claude-opus-5-5,  options: { effort: medium } }
+  reviewer_astra: { provider: codex,       model: gpt-6.2-astra,    options: { reasoningEffort: high }, optional: true }  # skip when out of quota
+  reviewer_fable: { provider: claude,      model: claude-fable-5-2, options: { effort: high } }
+  final_reviewer: { provider: antigravity, model: gemini-4-argon,   options: { thought_level: high } }
+
+# All files live in the run dir: <repo>/brain/runs/<YYYY-MM-DD>-<slug>/
+steps:
+  - id: plan
+    agent: planner
+    role: roles/planner.md
+    writes: [plan-v1.md]
+
+  - id: critique
+    agent: plan_critic
+    role: roles/plan_critic.md
+    needs: [plan]
+    reads: ["plan-v{n}.md", "response-v{n-1}.md"]
+    writes: ["critique-v{n}.md"]        # last line: VERDICT: agree | revise
+    outcomes: [agree, revise]
+    on:
+      agree:  { goto: settle, only_if: "n >= 2" }   # at least two plan versions
+      revise: { goto: revise }
+
+  - id: revise
+    agent: planner
+    role: roles/planner.md               # revise mode
+    reads: ["plan-v{n}.md", "critique-v{n}.md"]
+    writes: ["plan-v{n+1}.md", "response-v{n}.md"]
+    on:
+      done: { goto: critique, max_loops: 3 }        # at most plan-v4
+    on_max_loops: { goto: settle }
+
+  - id: settle
+    by: orchestrator                     # Opus decides open disputes; Gemini's side by default
+    writes: [plan-final.md, decisions.md]
+
+  - id: approve
+    when: inputs.gate_after_plan
+    gate: { question: "Build plan-final.md?" }
+    on:
+      rejected: { goto: revise }
+
+  - id: implement
+    agent: implementer
+    role: roles/implementer.md
+    needs: [settle]
+    reads: [plan-final.md]
+    writes: [impl-report.md]             # plus commits on branch crew/<slug>
+
+  - id: review                           # both run in parallel, read-only
+    parallel:
+      - { agent: reviewer_astra, role: roles/reviewer.md, writes: [review-astra.md] }
+      - { agent: reviewer_fable, role: roles/reviewer.md, writes: [review-fable.md] }
+    needs: [implement]
+
+  - id: triage
+    by: orchestrator                     # keep only blocking findings
+    writes: [fixes-r{k}.md]
+    outcomes: [clean, changes_requested]
+    on:
+      changes_requested: { goto: fix, max_loops: 2 }
+      clean: { goto: final_review }
+    on_max_loops: { goto: final_review }  # leftovers go into the report
+
+  - id: fix
+    agent: implementer
+    role: roles/implementer.md           # fix mode
+    reads: ["fixes-r{k}.md"]
+    writes: ["fix-report-r{k}.md"]
+    on:
+      done: { goto: review, only: reviewers_with_blocking_findings }
+
+  - id: final_review
+    agent: final_reviewer
+    role: roles/final_reviewer.md
+    writes: [final-review.md]            # last line: VERDICT: ship | changes_requested
+    outcomes: [ship, changes_requested]
+    on:
+      changes_requested: { goto: fix, max_loops: 1, then: final_review }
+
+  - id: report
+    by: orchestrator
+    needs: [final_review]
+    writes: [report.md]                  # also the final chat message to the user

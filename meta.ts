@@ -12,6 +12,7 @@ export const generated: Record<string, GeneratedSkillMeta> = {
 
 export const manual: string[] = [
   'correct',
+  'crew',
   'reflect',
   'reframe',
   'sharpen',
