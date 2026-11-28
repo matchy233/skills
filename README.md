@@ -28,6 +28,7 @@ pnpm start list
 pnpm start init <project>
 pnpm start check <project>
 pnpm start update <project>
+pnpm --silent start report [project]
 ```
 
 `list` reports every generated and manual skill, including whether each
@@ -38,6 +39,25 @@ generated source is initialized and whether its generation has been reviewed.
 reports documentation changes. `update <project>` updates the source submodule
 and then runs the same check. Updating a source never rewrites skill content or
 `GENERATION.md`.
+
+`report [project]` initializes and checks out the latest upstream source for one
+generated project or all of them. It prints JSON with each project's result and
+exits nonzero if any project fails.
+
+## Documentation change checks
+
+The **Check documentation sources** workflow runs weekly and compares the
+upstream docs for each generated project with its reviewed source. It opens or
+updates one `source-update` issue per project with changes, including the
+comparison and the prompt to start a manual skill update. Projects awaiting
+review are listed in the workflow log.
+
+Once the workflow is on the default branch, enable Actions and Issues, then use
+**Actions → Check documentation sources → Run workflow** to trigger it
+manually. The workflow creates the `source-update` label when it first needs it.
+
+Skill updates and review remain manual. The workflow never edits skills or
+`GENERATION.md`, commits changes, opens pull requests, or closes issues.
 
 ## Agent prompts
 

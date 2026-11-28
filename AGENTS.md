@@ -41,6 +41,7 @@ You don't need to do anything about them unless being asked.
 
 ```text
 .
+├── .github/workflows/check-sources.yml  # Weekly documentation change checks
 ├── meta.ts                     # Project metadata (repositories and docs paths)
 ├── instructions/               # Project-specific generation instructions
 │   └── {project}.md            # Instructions for generating one project
@@ -145,6 +146,12 @@ To update a configured source submodule before checking it, run:
 ```bash
 pnpm start update <project>
 ```
+
+The **Check documentation sources** workflow runs `report` across the generated
+projects and opens or updates a `source-update` issue for each project with
+documentation changes. Use the issue's `Update skill for <project>` prompt to
+start the manual workflow above. The scheduled check leaves skill content and
+`GENERATION.md` to the agent and owner.
 
 ### For Hand-Written Skills (Type 2)
 
