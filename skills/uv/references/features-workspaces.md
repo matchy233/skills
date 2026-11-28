@@ -20,7 +20,7 @@ requires-python = ">=3.12"
 dependencies = ["bird-feeder", "tqdm>=4,<5"]
 
 [tool.uv.sources]
-bird-feeder = { workspace = true }     # members must be listed explicitly
+bird-feeder = { workspace = true }     # required source for a workspace dependency
 
 [tool.uv.workspace]
 members = ["packages/*"]
@@ -49,8 +49,8 @@ uv init packages/new-lib      # inside an existing project: becomes a member
 - One `requires-python` for the whole workspace: the intersection of all
   members. All members must be mutually compatible; declare unavoidable
   conflicts under `tool.uv.conflicts` with `package = "member"` keys.
-- A member without a build system is not installed, only its dependencies, unless
-  another member depends on it (then it is built and installed).
+- A member without a build system is virtual by default (only its dependencies
+  install). A member dependency is built and installed unless it sets `tool.uv.package = false`.
 - uv cannot stop one member importing a dependency declared by another.
 - `workspace = "../other"` (path string) sources a dependency from a different
   workspace root.
