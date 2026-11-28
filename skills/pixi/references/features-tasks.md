@@ -16,7 +16,6 @@ configure = { cmd = ["cmake", "-G", "Ninja", "-S", ".", "-B", ".build"], descrip
 build = { cmd = "ninja -C .build", depends-on = ["configure"], inputs = ["src/**/*.cpp"], outputs = [".build/app"] }
 style = ["fmt", "lint"]                         # alias: only depends-on
 test = { cmd = "pytest", default-environment = "test", cwd = "tests", env = { MODE = "ci" } }
-serve = { cmd = "python serve.py", clean-env = true }   # unix only
 _helper = "echo hidden from `pixi task list`"
 ```
 
@@ -82,12 +81,12 @@ or the cache will wrongly skip it.
 
 - Default `cwd` is the workspace root, not the invoking directory. Use
   `$INIT_CWD` (or `pixi.init_cwd`) for the invoking directory.
-- `env` values are expanded by deno_task_shell (`env = { A = "$B" }` works on
-  every OS) and have the highest precedence, above `activation.env`; outside
-  environment variables no longer override `task.env` (use args for that).
+- `deno_task_shell` expands `env` values (`env = { A = "$B" }` works on every
+  OS). See [variable precedence](core-manifest.md#activation). Use task
+  arguments to let callers supply values.
 - `clean-env = true` / `--clean-env`: only the pixi environment plus a small
   set of base variables (HOME, USER, LC_*, TMPDIR, ...); unsupported on Windows.
-- `default-environment` is used when no `-e` is given.
+- For `default-environment`, see [environment selection](features-environments.md#selecting-an-environment).
 
 ## deno_task_shell essentials
 
@@ -105,8 +104,7 @@ or the cache will wrongly skip it.
 ## Authoring advice
 
 - Give tasks a `description`.
-- In `pyproject.toml` write complex tasks as `[tool.pixi.tasks.name]` tables
-  (TOML 1.0), not multiline inline tables.
+- For tasks in `pyproject.toml`, see [manifest syntax](core-manifest.md#choosing-the-format).
 - Per-platform tasks: `[target.win.tasks]` / `[target.unix.tasks]`.
 - Tasks that install software or change system state need user confirmation
   before running them.

@@ -38,14 +38,14 @@ verbosity (`-vv` debug, `-vvv` trace).
 | Environment lacks a platform, "no compatible platform" | Feature platforms are intersected; declared virtual packages (CUDA/glibc) not met by the machine; see [features-platforms](features-platforms.md). Test with `CONDA_OVERRIDE_CUDA=... pixi info`. |
 | GPU environment installed on a CPU machine, or vice versa | `--platform` skips host checks; run `pixi install` to re-select; order platforms most-specific first. |
 | `pixi shell` hangs/warns or does not activate | `.bashrc`/`.zshrc` swallows stdin or `exec`s another shell (wsl.exe, fish). Move that to login files or use `eval "$(pixi shell-hook)"`. |
-| Activation variables missing | Activation scripts run in `bash`/`cmd.exe`, only `.sh`/`.bash`/`.bat`, only exported variables survive; target tables replace top-level scripts. |
-| Env var has an unexpected value | Precedence: `task.env` > `activation.env` > `activation.scripts` > dependency activation scripts > outside environment. Older pixi versions differed. |
-| Task prompts for an environment | Same task name in several environments; pass `-e` or set `default-environment`. |
-| Task with args rejects extra arguments | Use `--` to forward extras; arg names cannot contain `-`. |
+| Activation variables missing | See [activation rules](core-manifest.md#activation). |
+| Env var has an unexpected value | See [variable precedence](core-manifest.md#activation). |
+| Task prompts for an environment | See [environment selection](features-environments.md#selecting-an-environment). |
+| Task rejects extra arguments or an argument name | See [task arguments](features-tasks.md#arguments). |
 | Task cache skips work you expected | `inputs`/`outputs` globs incomplete; check with `pixi run -v`. |
-| Multi-line task continues after an error | Add `set -e` or chain with `&&`. |
+| Multi-line task continues after an error | See [task shell syntax](features-tasks.md#deno_task_shell-essentials). |
 | Template `{{ x }}` printed literally | Ad-hoc CLI commands are not templated; use `--templated` or define a manifest task. |
-| `pyproject.toml` breaks other tools | TOML 1.1 syntax (multiline inline tables) in the file; use dotted headers. |
+| `pyproject.toml` breaks other tools | See [manifest syntax](core-manifest.md#choosing-the-format). |
 | Nothing found at network hosts / mapping fetch fails | Offline or firewall; `conda-pypi-map = false`, a local mapping file, or mirrors (`mirrors` for conda and for both PyPI hosts). |
 | Self-signed or corporate TLS errors | `tls-root-certs = "system"`; `pypi-config.allow-insecure-host` for a host; `tls-no-verify` only for testing. A PyPI index that redirects downloads to another host needs that host trusted too. |
 | 401/403 from a channel or index | Check `pixi auth status`; ensure host matches (wildcard hosts in the auth file); S3 cannot mix AWS credentials and `s3-options`. |
@@ -53,8 +53,8 @@ verbosity (`-vv` debug, `-vvv` trace).
 | Different manifest than expected is used | Discovery order and `PIXI_PROJECT_MANIFEST` inside an active `pixi shell`; pass `--manifest-path`. |
 | Rebuilds of environments are slow or disk is full | Cache dir size via `pixi info --extended`; relocate with `PIXI_CACHE_DIR`; `pixi clean cache` (confirm first). |
 | `pixi global` tool not on PATH | `$PIXI_HOME/bin` not in `PATH`, executable not exposed (`pixi global expose add`), or package name differs from environment name. |
-| Windows `clean-env` task fails | `clean-env` is unsupported on Windows. |
-| `pip` installed through `pixi global` does nothing useful | It lives in its own isolated environment; install packages through a workspace instead. |
+| Windows `clean-env` task fails | See [task environment options](features-tasks.md#environment-cwd-and-variables). |
+| `pip` installed through `pixi global` does nothing useful | See [global tool isolation](features-global-tools.md#core-commands). |
 | Build output unclear | Use `-vv`; inspect `.pixi/build/work/<pkg>--<hash>/debug/recipe.yaml` and rebuild with `rattler-build`. |
 
 ## Safe order of fixes
@@ -88,6 +88,4 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/deployment/authentication/
 - Local: `sources/pixi/docs/build/backends.md`
   Web: https://pixi.prefix.dev/latest/build/backends/
-- Local: `sources/pixi/docs/switching_from/conda.md`
-  Web: https://pixi.prefix.dev/latest/switching_from/conda/
 -->

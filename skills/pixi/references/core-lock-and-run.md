@@ -58,8 +58,8 @@ Details that are easy to get wrong:
 - `pixi run` executes in the cross-platform `deno_task_shell`, not your login
   shell. Plain commands from the environment's `PATH` work too; use
   `pixi run -x cmd` to skip task resolution. `--dry-run` prints the command
-  without running it; `--skip-deps` skips `depends-on`; `--clean-env` isolates
-  the environment (not on Windows).
+  without running it; `--skip-deps` skips `depends-on`. For `--clean-env`,
+  see [task environment options](features-tasks.md#environment-cwd-and-variables).
 - Extra arguments after the task name are appended to its command; with
   typed `args` use `--` for pass-through (see [features-tasks](features-tasks.md)).
 - `pixi shell` starts a fresh shell and injects an activation script; it fails

@@ -106,15 +106,16 @@ ENV_VAR = "%OTHER_VAR%\\win"        # shell syntax differs per OS
 ENV_VAR = "$OTHER_VAR/unix"
 ```
 
-- Activation runs under `bash` (unix) or `cmd.exe` (Windows) before
-  `pixi run`/`pixi shell`. Scripts are executed, not sourced: only environment
-  variables they export survive; functions and aliases do not.
+- Activation runs under `bash` (Unix) or `cmd.exe` (Windows) before
+  `pixi run`/`pixi shell` and supports `.sh`, `.bash`, and `.bat` scripts.
+  Only exported variables survive. Functions and aliases stay in the script.
 - Top-level `[activation]` belongs to the default feature, so it applies to
   every environment unless `no-default-feature = true`. Use
   `[feature.<name>.activation]` for per-environment behavior.
 - CLI: `pixi workspace activation script add|remove|list`, `... env set|remove`.
 - Variable precedence: `task.env` > `activation.env` > `activation.scripts` >
-  activation scripts of dependencies > outside environment.
+  activation scripts of dependencies > outside environment. Older Pixi versions
+  differed.
 
 ## Preview flags and `[dev]`
 
