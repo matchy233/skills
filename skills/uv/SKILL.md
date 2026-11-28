@@ -7,7 +7,7 @@ metadata:
   source: Generated from https://github.com/astral-sh/uv, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on uv v0.13.10-1-g9bf01bef7, generated at pending owner review.
+> The skill is based on uv 0.13.10 (docs at `9bf01bef`), generated at pending owner review.
 
 # uv
 
