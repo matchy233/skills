@@ -24,7 +24,7 @@ python = "3.11.*"
 
 [environments]
 default = ["py311"]                                        # implicit + "default"
-test = { features = ["test"], solve-group = "prod" }
+test = { features = ["py311", "test"], solve-group = "prod" }
 prod = { features = ["py311"], solve-group = "prod" }
 lint = { features = ["lint"], no-default-feature = true }
 ```
@@ -52,10 +52,13 @@ lint = { features = ["lint"], no-default-feature = true }
 | Field | Rule |
 |---|---|
 | dependencies, pypi-dependencies, constraints | Union; requirements for the same package are combined (conflicts fail the solve) |
-| tasks, activation | Union; inline/earlier-listed content takes precedence |
+| tasks, `activation.env` | Merge by key. Inline content wins, then the first listed feature that defines the key |
+| `activation.scripts` | Concatenate in feature order, with inline scripts first |
 | channels | Union; use `{ channel = "x", priority = -1 }` to control order instead of overwriting |
 | platforms | **Intersection** of the features' platforms (a feature defaults to the workspace platforms) |
-| solve-strategy, pypi-options single values | Left-most feature wins / conflicting values error |
+| Virtual packages | For each Conda subdir, the highest declared version of each virtual package wins |
+| `solve-strategy` | The leftmost feature that sets it wins |
+| `pypi-options` single values | Feature values override workspace values. Features may repeat the same value, but conflicting values are an error |
 
 Keep `workspace.platforms` as the superset of everything any environment needs.
 If an environment mysteriously lacks a platform, intersect the feature
@@ -66,17 +69,14 @@ platforms.
 Environments with the same `solve-group` are solved together so shared
 dependencies have identical versions, while each environment keeps only its own
 subset. Typical: `prod` and `test` (prod + test tools), or one environment per
-`pyproject.toml` extra. `index-strategy`, `prerelease-mode` and
-`skip-wheel-filename-check` may be defined only once per environment or
-solve-group.
+`pyproject.toml` extra. Keep single-valued `pypi-options` consistent across features in the solve group.
 
 ## Selecting an environment
 
 - `pixi run -e test cmd`, `pixi shell -e cuda`, `pixi install -e lint`,
   `pixi install --all`.
-- A task defined in several environments (for example in two features of
-  `default`) makes `pixi run` prompt for the environment: pass `-e` to avoid it.
-  Put a `default-environment` on the task to avoid ambiguity.
+- Different definitions of the same task across runnable environments can make `pixi run` prompt. Pass `-e` to choose explicitly.
+  A task in `default` can set `default-environment` to prefer a runnable environment that defines that task.
 - Tasks defined in a feature belong to every environment containing that
   feature; `depends-on` can cross environments (see
   [features-tasks](features-tasks.md)).
@@ -85,10 +85,18 @@ solve-group.
 Official source references:
 - Local: `sources/pixi/docs/workspace/multi_environment.md`
   Web: https://pixi.prefix.dev/latest/workspace/multi_environment/
+- Local: `sources/pixi/docs/workspace/advanced_tasks.md`
+  Web: https://pixi.prefix.dev/latest/workspace/advanced_tasks/#default-environment
 - Local: `sources/pixi/docs/reference/pixi_manifest.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_manifest/
 - Local: `sources/pixi/docs/tutorials/multi_environment.md`
   Web: https://pixi.prefix.dev/latest/tutorials/multi_environment/
 - Local: `sources/pixi/docs/reference/cli/pixi/workspace/environment/add.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/workspace/environment/add/
+- Local: `sources/pixi/crates/pixi_core/src/workspace/environment.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_core/src/workspace/environment.rs
+- Local: `sources/pixi/crates/pixi_core/src/workspace/solve_group.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_core/src/workspace/solve_group.rs
+- Local: `sources/pixi/crates/pixi_task/src/task_environment.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_task/src/task_environment.rs
 -->
