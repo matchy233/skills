@@ -3,7 +3,7 @@ name: crew
 description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Fable 5.2 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic and other on Codex Sol), a Codex Sol integrator joins them, GPT Astra + Fable review the exact head, Gemini Argon gives the final review and report. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.11.26-2"
+  version: "2026.11.28-1"
   source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
@@ -17,7 +17,9 @@ are yourself a delegated child, stop: this skill is only for a top-level thread/
 
 Arguments: the request (required). Optional words: `gate` (ask the user to approve the
 plan before building), `base=<branch>`, `stay` (force running in the current thread
-without handing off to Sonnet 5.5).
+without handing off to Sonnet 5.5), `autopilot` (an unattended run: the user also means
+this when they explicitly ask for an overnight, yolo or keep-going-until-it-works run;
+record it in `request.md`).
 
 ## 0. Runtime & Sonnet handoff
 
@@ -61,7 +63,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 1. Check provider/model availability per the host adapter (`references/t3.md` or
    `references/paseo.md`). Check every target in `playbook.yaml > agents` exists with
    those options. A missing required target: stop and tell the user. Never swap in another
-   model unasked. Missing `reviewer_astra`: mark it skipped and go on.
+   model unasked; `autopilot` is the only standing permission (section 3, item 4).
+   Missing `reviewer_astra`: mark it skipped and go on.
 2. Repo: a git repo with a clean tree (`git status --porcelain`; untracked `brain/` is
    fine). Dirty: ask the user. Read `brain/index.md` and the notes that touch the request.
 3. If the request is unclear in a way that changes what gets built, ask the user now.
@@ -112,7 +115,11 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    `references/paseo.md`.)
 4. A child that failed: `reviewer_astra` failing on quota, usage, rate limits or an
    unavailable provider → mark it skipped and go on. Otherwise start it once more on the
-   same target; a second failure stops the run with a report.
+   same target; a second failure stops the run with a report. Under `autopilot`, a child
+   of any role failing on quota, usage or rate limits is instead restarted on another
+   available target for the same role (a matching Paseo profile or another `playbook.yaml`
+   target), with its branch and run-dir state intact; log the switch in `decisions.md`
+   and list it in the report.
 
 ## 4. The steps
 
