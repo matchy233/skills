@@ -1,3 +1,6 @@
 [submodule "sources/chezmoi"]
 	path = sources/chezmoi
 	url = https://github.com/twpayne/chezmoi
+[submodule "sources/uv"]
+	path = sources/uv
+	url = https://github.com/astral-sh/uv

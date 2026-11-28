@@ -8,6 +8,10 @@ export const generated: Record<string, GeneratedSkillMeta> = {
     source: 'https://github.com/twpayne/chezmoi',
     docsPath: 'assets/chezmoi.io/docs',
   },
+  uv: {
+    source: 'https://github.com/astral-sh/uv',
+    docsPath: 'docs',
+  },
 }
 
 export const manual: string[] = [
