@@ -135,9 +135,8 @@ chezmoi --refresh-externals=never diff
   `externals`, and `templates`; `all` and `none` are also valid.
 - `--override-data` and `--override-data-file` temporarily change template data
   for supported commands. Do not confuse them with persistent config data.
-- `--skip-secrets` skips every template that contains a secret-manager call.
-  Use it to preview or apply unrelated paths on a machine where the provider is
-  unavailable or locked.
+- With `diff`, `status`, and `apply`, `--skip-secrets` skips targets whose templates
+  call password-manager helpers, `secret`/`secretJSON`, or `encrypt`/`decrypt`.
 - `--refresh-externals=always|auto|never` controls external downloads. The
   default without the flag is `auto`.
 - All commands accept global flags, but a flag may have no effect for a
@@ -162,4 +161,10 @@ Official source references:
   Web: https://www.chezmoi.io/reference/commands/push/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/command-overview.md`
   Web: https://www.chezmoi.io/user-guide/command-overview/
+- Local: `sources/chezmoi/internal/cmd/encryptiontemplatefuncs.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/encryptiontemplatefuncs.go
+- Local: `sources/chezmoi/internal/cmd/secrettemplatefuncs.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/secrettemplatefuncs.go
+- Local: `sources/chezmoi/internal/chezmoi/sourcestate.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/chezmoi/sourcestate.go#L859-L868
 -->

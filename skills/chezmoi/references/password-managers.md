@@ -60,8 +60,9 @@ logs, command arguments, or troubleshooting output.
    secret-bearing target where output is visible.
 6. Confirm authentication is available in the actual execution context,
    especially background processes, containers, SSH sessions, and init hooks.
-7. Preview unrelated paths with the secret target excluded. Ask before apply,
-   update, provider installation, login changes, or system-keyring mutation.
+7. Preview unrelated paths with `chezmoi --skip-secrets diff`, then use
+   `chezmoi --skip-secrets apply` after confirmation. Ask before update, provider
+   installation, login changes, or system-keyring mutation.
 
 ## Provider Selection Details
 
@@ -101,6 +102,8 @@ shared machine because session material can be passed through CLI arguments.
   their documented CLI logins.
 - `pass` and `gopass` distinguish first-line, parsed-fields, and raw output.
   Choose the narrowest form to avoid including extra secret material.
+- `gopass.mode = "builtin"` caches the passphrase in plaintext in memory until
+  chezmoi exits.
 - ejson is encrypted-file retrieval, not an interactive password-manager
   session. Keep its decryption key out of source state.
 
@@ -112,8 +115,8 @@ in visible output. FreeBSD official binaries lack this command because they are
 built without cgo.
 
 For an unsupported provider, configure `secret.command` and optional
-`secret.args`. The command must return either a trimmed string for `secret` or
-valid JSON for `secretJSON`. Verify its non-interactive behavior and caching
+`secret.args`. `secret` trims leading and trailing whitespace from the command's
+output. `secretJSON` requires valid JSON. Verify non-interactive behavior and caching
 expectations before use.
 
 ## Examples
@@ -150,6 +153,8 @@ provider in visible output.
 
 <!--
 Official source references:
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/command-line-flags/global.md`
+  Web: https://www.chezmoi.io/reference/command-line-flags/global/#skip-secrets
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/secret.md`
   Web: https://www.chezmoi.io/reference/commands/secret/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/1password-functions/index.md`
