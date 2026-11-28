@@ -1,0 +1,96 @@
+---
+name: core-lock-and-sync
+description: Explains uv.lock and project sync semantics: automatic lock and sync, --locked vs --frozen vs --no-sync, exact vs inexact syncing, extras and group selection, upgrades, partial installs, and lockfile compatibility.
+---
+
+# Locking and Syncing
+
+Locking resolves `pyproject.toml` into `uv.lock` (universal: all platforms and
+Python versions). Syncing installs a subset of the lock into the project
+environment. `uv run`, `uv sync`, `uv tree`, `uv add`, and `uv version` lock
+and sync automatically.
+
+## Flag semantics
+
+| Flag | Lock check | Environment check | Use for |
+| --- | --- | --- | --- |
+| (default) | updates the lock if stale | syncs | local development |
+| `--locked` | error if lock is stale | syncs | CI and deploy: assert the lock matches `pyproject.toml` |
+| `--frozen` | uses lock as-is, no staleness check | syncs | when `pyproject.toml` is not fully available (Docker layer before copying members) |
+| `--no-sync` | as default | skips syncing | commands that must not touch the environment |
+
+- `uv lock --check` is the same as `--locked`.
+- A lock is stale when `pyproject.toml` no longer matches it (new dependency,
+  or a changed constraint that excludes the locked version). New upstream
+  releases never make it stale.
+- Pair `--frozen` with a later `--locked` step once all `pyproject.toml` files
+  are present.
+
+## Upgrades
+
+Existing locked versions (and locked Git commits) are preferred; they change
+only when constraints exclude them.
+
+```sh
+uv lock --upgrade                      # everything, within constraints
+uv lock --upgrade-package httpx        # one package to latest
+uv lock --upgrade-package httpx==0.27.2
+uv sync --upgrade-package httpx        # also update the environment
+```
+
+Upper bounds in `pyproject.toml` still apply. `--upgrade` across the whole lock
+is a large change: ask first.
+
+## Exact vs inexact, selection
+
+- `uv sync` removes packages that are not selected (exact). `--inexact`
+  keeps them. `uv run` keeps them unless `--exact`.
+- The project and workspace members install editable; `--no-editable` for
+  deployments. A project without a build system is not installed.
+- Extras are off by default: `--extra foo`, `--all-extras`.
+- The `dev` group is on by default (`tool.uv.default-groups` changes that).
+  Controls: `--no-dev`, `--only-dev`, `--group x`, `--only-group x`,
+  `--no-group x`, `--all-groups`, `--no-default-groups`.
+  `--only-*` also skips the project itself; `--only-group` also drops default
+  groups. Exclusion beats inclusion (`--no-group foo --group foo` excludes).
+- Partial installs for Docker layers: `--no-install-project`,
+  `--no-install-workspace`, `--no-install-package <name>`. Dependencies of the
+  skipped target are still installed. Misuse can leave a broken environment.
+
+## Other behavior
+
+- `uv.lock` is uv-specific and managed by uv: never hand-edit. It is
+  versioned; a uv that supports an older schema rejects newer lockfiles.
+  Schema bumps only happen in minor uv releases.
+- Index credentials are never written to `uv.lock`; uv needs them at install
+  time (see [features-indexes-and-auth](features-indexes-and-auth.md)).
+- Stable machine-readable data: use `uv workspace metadata` instead of parsing
+  `uv.lock`; `--script path.py` for a PEP 723 script.
+- Malware checking during sync is preview: `audit.malware-check = true` or
+  `UV_MALWARE_CHECK=1`.
+- Pre-commit hooks `uv-lock` and `uv-export` keep the lock and exports current.
+
+## Key Points
+
+- Library CI: also test `--resolution lowest-direct` (or `lowest`) to verify
+  declared lower bounds.
+- Scripts have their own lock: `uv lock --script example.py` writes
+  `example.py.lock`.
+
+<!--
+Official source references:
+- Local: `sources/uv/docs/concepts/projects/sync.md`
+  Web: https://docs.astral.sh/uv/concepts/projects/sync/
+- Local: `sources/uv/docs/concepts/projects/layout.md`
+  Web: https://docs.astral.sh/uv/concepts/projects/layout/
+- Local: `sources/uv/docs/concepts/resolution.md`
+  Web: https://docs.astral.sh/uv/concepts/resolution/
+- Local: `sources/uv/docs/guides/integration/docker.md`
+  Web: https://docs.astral.sh/uv/guides/integration/docker/
+- Local: `sources/uv/docs/guides/integration/pre-commit.md`
+  Web: https://docs.astral.sh/uv/guides/integration/pre-commit/
+- Local: `sources/uv/docs/guides/scripts.md`
+  Web: https://docs.astral.sh/uv/guides/scripts/
+- Local: `sources/uv/docs/reference/internals/metadata.md`
+  Web: https://docs.astral.sh/uv/reference/internals/metadata/
+-->
