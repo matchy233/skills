@@ -31,8 +31,7 @@ re-solve from scratch.
   manifest requirement matched by a locked package, python packages carry
   `purls` when PyPI dependencies exist, editable PyPI hashes match, one entry
   per package. Anything else triggers a re-solve unless `--locked`/`--frozen`.
-- The lock is backward but not forward compatible (an old pixi cannot read a
-  newer format; current format version is 7).
+- Older Pixi releases can fail to read newer lock file formats.
 - Commit `pixi.lock` for applications. For libraries, decide how it is updated
   (Renovate or a scheduled job that deletes it and tests the latest versions).
 - `pixi lock --check` exits non-zero if the lock would change (implies
@@ -84,10 +83,8 @@ Details that are easy to get wrong:
   cache, so environments are read-only in spirit.
 - With config `detached-environments` the envs live in the cache or a given
   absolute path (not for `pixi global`). Discouraged: cleanup becomes manual.
-- Cache dir: `$PIXI_CACHE_DIR` or `$RATTLER_CACHE_DIR`; default is the
-  platform's rattler cache (`~/.cache/rattler`, `~/Library/Caches/rattler`,
-  `%LOCALAPPDATA%\rattler`). Subfolders: `pkgs`, `repodata`, `uv-cache`,
-  `http-cache`.
+- `pixi info` reports the cache directory. Set `PIXI_CACHE_DIR` to override it
+  (`RATTLER_CACHE_DIR` is the fallback override).
 - Variables set by pixi in `run`/`shell`/`shell-hook`: `PIXI_WORKSPACE_ROOT`,
   `PIXI_WORKSPACE_NAME`, `PIXI_WORKSPACE_MANIFEST`, `PIXI_WORKSPACE_VERSION`,
   `PIXI_ENVIRONMENT_NAME`, `PIXI_ENVIRONMENT_PLATFORMS`, `PIXI_PROMPT`,
@@ -113,6 +110,8 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/workspace/lock_file/
 - Local: `sources/pixi/docs/workspace/environment.md`
   Web: https://pixi.prefix.dev/latest/workspace/environment/
+- Local: `sources/pixi/docs/advanced/explain_info_command.md`
+  Web: https://pixi.prefix.dev/latest/advanced/explain_info_command/#cache-dir
 - Local: `sources/pixi/docs/advanced/pixi_shell.md`
   Web: https://pixi.prefix.dev/latest/advanced/pixi_shell/
 - Local: `sources/pixi/docs/reference/environment_variables.md`
