@@ -3,11 +3,11 @@ name: pixi
 description: Manages pixi workspaces, manifests, lock files, tasks, environments, global tools and package builds. Use when a repository has pixi.toml, pixi.lock, a .pixi directory or [tool.pixi] in pyproject.toml, or the user mentions pixi, conda-forge environments managed by pixi, pixi tasks, pixi global tools, pixi build or pixi publish.
 metadata:
   author: Matchy
-  version: "pending owner review"
+  version: "2026.11.28"
   source: Generated from https://github.com/prefix-dev/pixi, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on Pixi v0.85.0-5-g3ca771fd1, generated at pending owner review.
+> The skill is based on Pixi v0.85.0-5-g3ca771fd1, generated at 2026-11-28.
 
 # Pixi
 
