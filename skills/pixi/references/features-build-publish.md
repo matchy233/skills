@@ -88,10 +88,9 @@ pixi publish --target-channel https://prefix.dev/<channel>   # build + upload
 pixi upload prefix --channel <channel> ./output/pkg.conda    # upload a built file
 ```
 
-- `pixi publish` builds every package with `publish = true`, in dependency
-  order; every source dependency of a published package must also opt in or
-  the publish fails. With none opted in it publishes the package in the current
-  directory (`--path` selects others).
+- `pixi publish` builds every package with `publish = true` in dependency order. With none opted in, it selects the current directory's package (`--path` selects others).
+  Every source dependency must be in the publish set. Git, URL, and paths outside the workspace cause publish to fail.
+- With neither target flag, publish defaults to `--target-dir .` and copies the artifacts to the current directory without uploading.
 - `--target-channel` accepts prefix.dev, anaconda.org, `cloudsmith://`,
   `s3://`, `quetz://`, `artifactory://` URLs or an indexed local path.
   `--force` overwrites existing packages; existing ones are skipped by default.
@@ -99,12 +98,10 @@ pixi upload prefix --channel <channel> ./output/pkg.conda    # upload a built fi
   `--variant KEY=VALUES`, `--package-format conda|tar-bz2[:level]`,
   `--generate-attestation` (prefix.dev).
 - `pixi upload` servers: prefix, anaconda, quetz, artifactory, cloudsmith, s3.
-- Credentials: `pixi auth login` or the server-specific `--api-key`; prefix.dev
-  also supports trusted publishing from CI via OIDC (GitHub Actions, GitLab,
-  Google Cloud) so no long-lived token is needed. Never write tokens into
-  manifests or CI files; use CI secrets. See
-  [advanced-config-auth](advanced-config-auth.md).
-- Publishing and uploading need network access (they fail with `--offline`).
+- `pixi upload` can use stored credentials or `--api-key` on supported server subcommands such as `pixi upload prefix`.
+- `pixi publish` uses `pixi auth login`, provider env vars such as `PREFIX_API_KEY` or `CLOUDSMITH_API_KEY`, or prefix.dev OIDC on GitHub Actions, GitLab, or Google Cloud.
+  Use CI secrets and keep tokens out of manifests and CI files. See [advanced-config-auth](advanced-config-auth.md).
+- Offline, `pixi upload` and publishing to remote channels fail. `pixi publish` can target a local directory or an indexed local channel when required build inputs are available.
 
 ## CI, containers and moving environments
 
@@ -155,6 +152,12 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/publish/
 - Local: `sources/pixi/docs/reference/cli/pixi/upload/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/prefix.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/prefix/
+- Local: `sources/pixi/docs/reference/pixi_configuration.md`
+  Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/#offline
+- Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/deployment/prefix.md`
   Web: https://pixi.prefix.dev/latest/deployment/prefix/
 - Local: `sources/pixi/docs/deployment/artifactory.md`

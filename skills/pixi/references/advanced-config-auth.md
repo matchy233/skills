@@ -42,7 +42,7 @@ lower ones key by key. `pixi info -vvv` lists the searched locations.
 | `mirrors` | Map channel URL to ordered mirror list; repeat the original URL to keep it as fallback; hosts and `oci://` registries supported; PyPI needs entries for both the index and the file host |
 | `proxy-config` | `https`, `http`, `non-proxy-hosts`; `https_proxy` env vars win |
 | `tls-no-verify`, `tls-root-certs` | `tls-no-verify` disables verification everywhere (security risk); prefer `pypi-config.allow-insecure-host` for one PyPI host or `tls-root-certs = "system"` for corporate CAs. `SSL_CERT_FILE`/`SSL_CERT_DIR` take precedence |
-| `offline` | Also `--offline`, `PIXI_OFFLINE`. Uses cached data only; solving considers locally available conda packages; PyPI may still need the network; `self-update`, `upload`, `publish` fail |
+| `offline` | Also `--offline`, `PIXI_OFFLINE`. Uses cached data and local channels. Solving considers locally available conda packages. PyPI may still need the network. `self-update`, `upload`, and publishing to remote channels fail. Local publish targets are allowed. |
 | `pypi-config` | `index-url`/`extra-index-urls` only seed new manifests (not global), `keyring-provider`, `allow-insecure-host` |
 | `run-post-link-scripts` | Default off (scripts are arbitrary code); `insecure` opts in |
 | `concurrency` | `solves`, `downloads` |
@@ -101,6 +101,8 @@ pixi auth status    pixi auth logout <host>    pixi auth token <host>
 Official source references:
 - Local: `sources/pixi/docs/reference/pixi_configuration.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/
+- Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/reference/environment_variables.md`
   Web: https://pixi.prefix.dev/latest/reference/environment_variables/
 - Local: `sources/pixi/docs/deployment/authentication.md`
