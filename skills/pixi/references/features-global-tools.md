@@ -7,9 +7,8 @@ description: Manages globally installed tools with pixi global, the global manif
 
 `pixi global` installs tools into isolated environments under `$PIXI_HOME`
 (default `~/.pixi`) and exposes chosen executables on `PATH` (through small
-"trampoline" binaries in `$PIXI_HOME/bin`). It is a pipx-like tool installer,
-not a replacement for conda's `base` environment. Use a workspace instead for
-anything project-specific. **Ask before any `pixi global` command that changes
+"trampoline" binaries in `$PIXI_HOME/bin`). Use a workspace for project-specific
+tools. **Ask before any `pixi global` command that changes
 state** (`install`, `add`, `remove`, `uninstall`, `update`, `sync`, `edit`,
 `expose`, `shortcut`).
 

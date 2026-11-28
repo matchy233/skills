@@ -7,9 +7,7 @@ description: Designs multiple environments in one pixi workspace with features, 
 
 Use more than one environment for: several Python/library versions
 (`py311`, `py312`), small single-purpose tools (`lint`, `docs`), a production
-environment plus a superset for testing, or CPU vs GPU stacks. Only one
-environment is active at a time; environments are user-defined (no automatic
-matrix).
+environment plus a superset for testing, or CPU vs GPU stacks.
 
 ## Defining them
 

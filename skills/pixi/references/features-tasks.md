@@ -103,7 +103,6 @@ or the cache will wrongly skip it.
 
 ## Authoring advice
 
-- Give tasks a `description`.
 - For tasks in `pyproject.toml`, see [manifest syntax](core-manifest.md#choosing-the-format).
 - Per-platform tasks: `[target.win.tasks]` / `[target.unix.tasks]`.
 - Tasks that install software or change system state need user confirmation
