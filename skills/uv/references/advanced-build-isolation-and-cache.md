@@ -86,7 +86,7 @@ scikit-build-core already set `cache-keys`; use `--reinstall` to force.
 - CI: `uv cache prune --ci` at the end keeps source-built wheels and drops
   prebuilt ones.
 - Different uv releases can share a cache; entries may duplicate when the
-  cache version differs.
+  cache bucket version differs. Buckets can change even in patch releases.
 
 <!--
 Official source references:

@@ -28,9 +28,13 @@ every build dependency (experimental). The bundled `uv_build` needs no hash.
 
 ## `uv_build` backend
 
+Pin uv to a specific version in CI and to a version or digest in Docker. Keep
+the `uv_build` upper bound at the next minor version for builds using an
+external backend.
+
 ```toml
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14"]    # keep the upper bound
+requires = ["uv_build>=0.13.10,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -92,4 +96,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/integration/github/
 - Local: `sources/uv/docs/guides/projects.md`
   Web: https://docs.astral.sh/uv/guides/projects/
+- Local: `sources/uv/docs/guides/integration/docker.md`
+  Web: https://docs.astral.sh/uv/guides/integration/docker/
 -->

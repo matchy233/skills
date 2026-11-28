@@ -66,8 +66,6 @@ is a large change: ask first.
   time (see [features-indexes-and-auth](features-indexes-and-auth.md)).
 - Stable machine-readable data: use `uv workspace metadata` instead of parsing
   `uv.lock`; `--script path.py` for a PEP 723 script.
-- Malware checking during sync is preview: `audit.malware-check = true` or
-  `UV_MALWARE_CHECK=1`.
 - Pre-commit hooks `uv-lock` and `uv-export` keep the lock and exports current.
 
 ## Key Points

@@ -35,7 +35,7 @@ index/credentials, or Python discovery.
 | `uvx` uses old version | cached; `uvx tool@latest` |
 | 401/403 from an index | credentials missing: see [features-indexes-and-auth](features-indexes-and-auth.md); some indexes forward anonymous requests, set `authenticate = "always"` |
 | Package from PyPI instead of internal index (or vice versa) | pinning and `first-index` strategy: use `tool.uv.sources = { index = ... }` |
-| Lock works locally but not in CI | credentials or env differ, or Python versions: use `--locked`, pin uv, check `environments` |
+| Lock works locally but not in CI | credentials or env differ, or Python versions: use `--locked`, check `environments`, and verify [uv version pinning](features-build-and-publish.md#uv_build-backend) |
 | `Failed to build ...` | see below |
 | Cache lock waits | another uv process is running (`UV_LOCK_TIMEOUT`) |
 | Python not found / unexpected downloads | `uv python list`, `python-preference`, `--no-python-downloads` |

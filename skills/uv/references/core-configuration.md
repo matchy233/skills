@@ -33,17 +33,14 @@ CLI flag > environment variable > project config > user config > system config.
 
 | Variable | Effect |
 | --- | --- |
-| `UV_PYTHON`, `UV_PYTHON_INSTALL_DIR`, `UV_PYTHON_BIN_DIR`, `UV_PYTHON_ARCH` | interpreter selection and storage |
-| `UV_PROJECT_ENVIRONMENT` | project venv path |
-| `UV_CACHE_DIR`, `UV_NO_CACHE`, `UV_LINK_MODE`, `UV_LOCK_TIMEOUT` | cache location and behavior |
-| `UV_INDEX`, `UV_DEFAULT_INDEX`, `UV_INDEX_STRATEGY`, `UV_INDEX_<NAME>_USERNAME/PASSWORD` | indexes and credentials |
-| `UV_PUBLISH_TOKEN`, `UV_PUBLISH_USERNAME`, `UV_PUBLISH_PASSWORD` | `uv publish` |
-| `UV_SYSTEM_PYTHON`, `UV_NO_DEV`, `UV_COMPILE_BYTECODE`, `UV_EXCLUDE_NEWER` | common behavior toggles |
-| `UV_TOOL_DIR`, `UV_TOOL_BIN_DIR`, `UV_INSTALL_DIR`, `UV_NO_MODIFY_PATH`, `UV_UNMANAGED_INSTALL` | tools and the uv install |
-| `UV_PREVIEW`, `UV_PREVIEW_FEATURES`, `UV_ENV_FILE`, `UV_NO_ENV_FILE`, `UV_KEYRING_PROVIDER`, `UV_SYSTEM_CERTS`, `UV_TORCH_BACKEND` | features |
+| `UV_INDEX_<NAME>_USERNAME`, `UV_INDEX_<NAME>_PASSWORD`, `UV_PUBLISH_TOKEN` | Supply secrets through the environment. See [authentication](features-indexes-and-auth.md) and [publishing](features-build-and-publish.md#publish-outward-facing-confirm-first). |
+| `UV_MALWARE_CHECK=1` | Opt into preview malware checks during project sync (`audit.malware-check = true` in config). |
+| `UV_CACHE_DIR`, `UV_NO_CACHE` | Override the default cache location or use a temporary cache for one invocation. |
+| `UV_PYTHON_DOWNLOADS=0` | Prevent automatic interpreter downloads. |
+| `UV_PREVIEW`, `UV_PREVIEW_FEATURES` | Opt in to preview features with the scope described below. |
 
 For the full list of variables and settings, check `uv help <command>` and the
-official environment and settings references rather than guessing names.
+official environment and settings references for names and defaults.
 
 ## Dotenv
 
@@ -76,12 +73,6 @@ and cannot be enabled there.
 `XDG_*` variables are honored on Unix. Keep the cache on the same filesystem as
 the venvs for fast linking (or set `UV_LINK_MODE=copy` to silence the warning).
 
-## Versioning and stability
-
-Minor uv versions (0.x) may include breaking changes; patch releases do not.
-Lockfile schema and `uv_build` follow this. Pin the uv
-version in CI and Docker, and keep `uv_build` bounded to the current minor.
-
 <!--
 Official source references:
 - Local: `sources/uv/docs/concepts/configuration-files.md`
@@ -90,12 +81,14 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/preview/
 - Local: `sources/uv/docs/reference/storage.md`
   Web: https://docs.astral.sh/uv/reference/storage/
-- Local: `sources/uv/docs/reference/installer.md`
-  Web: https://docs.astral.sh/uv/reference/installer/
-- Local: `sources/uv/docs/reference/policies/versioning.md`
-  Web: https://docs.astral.sh/uv/reference/policies/versioning/
-- Local: `sources/uv/docs/guides/integration/docker.md`
-  Web: https://docs.astral.sh/uv/guides/integration/docker/
 - Local: `sources/uv/docs/concepts/authentication/http.md`
   Web: https://docs.astral.sh/uv/concepts/authentication/http/
+- Local: `sources/uv/docs/concepts/projects/sync.md`
+  Web: https://docs.astral.sh/uv/concepts/projects/sync/
+- Local: `sources/uv/docs/concepts/cache.md`
+  Web: https://docs.astral.sh/uv/concepts/cache/
+- Local: `sources/uv/docs/guides/package.md`
+  Web: https://docs.astral.sh/uv/guides/package/
+- Local: `sources/uv/crates/uv-static/src/env_vars.rs`
+  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-static/src/env_vars.rs
 -->
