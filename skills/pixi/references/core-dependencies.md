@@ -47,7 +47,6 @@ PyPI source forms: `path` (keep relative inside the workspace; set
 
 ## Conda match specs
 
-Version operators: `==1.2.3`, `~=1.2.3`, `>1.2,<=1.4`, `>=1.2.3|<1.0.0`.
 `pixi add` accepts a compact form `"pkg=1.2.*=build*"` and a bracket form
 `"pkg [version='>=1', build='cuda*', channel='conda-forge']"`.
 Table keys: `version`, `build`, `build-number`, `channel`, `sha256`, `md5`,
