@@ -19,6 +19,7 @@ export const generated: Record<string, GeneratedSkillMeta> = {
 }
 
 export const manual: string[] = [
+  'axiomatic-design',
   'correct',
   'crew',
   'reflect',
