@@ -131,7 +131,7 @@ idempotent installer:
 ```gotemplate
 #!/bin/sh
 # packages: {{ .packages | toJson | sha256sum }}
-package-manager install {{ .packages | quoteList }}
+package-manager install {{ .packages | shellQuoteList | join " " }}
 ```
 
 Preview without executing it:

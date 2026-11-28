@@ -100,9 +100,15 @@ linux-only content
 | Serialize | `toIni`, `toPrettyJson`, `toToml`, `toYaml` |
 | Query | `jq` |
 | Convert values | `toString`, `toStrings`, `quoteList` |
+| Quote for shells | `shellQuote`, `shellQuoteList` |
 
 - `jq` returns a list of results and uses a Go implementation whose edge cases
   can differ from the standalone `jq` command.
+- `quoteList` and `shellQuoteList` return a list, not a string; join the result
+  yourself, for example `{{ .args | shellQuoteList | join " " }}`.
+- Use `shellQuote` (POSIX shells) for values interpolated into `sh` scripts;
+  `quote` produces Go-style double-quoted strings that do not protect `$` or
+  backticks.
 - `toIni` accepts a dictionary, but INI has no single universal dialect.
 - `toPrettyJson` accepts an optional indent; the default is two spaces.
 
@@ -167,12 +173,15 @@ linux-only content
 | --- | --- |
 | Remove the entire rendered target | `abortEmpty` |
 | Emit a warning | `warnf` |
+| Emit a debug message | `debugf` |
 | Encrypt or decrypt with configured method | `encrypt`, `decrypt` |
 | Follow an HTTP redirect | `getRedirectedURL` |
 
 - `abortEmpty` stops all rendering and returns an empty string, including when
   called within `includeTemplate`.
 - `warnf` writes a prefixed message to stderr and returns an empty string.
+- `debugf` does the same with a `debug:` prefix, but only when `--verbose` is
+  set; use it for template tracing that should stay quiet by default.
 - `getRedirectedURL` depends on current network and server state.
 
 ### Retrieve GitHub data
@@ -187,7 +196,7 @@ linux-only content
 
 - GitHub calls are cached for `gitHub.refreshPeriod`. Authenticated requests
   use the first available token among `CHEZMOI_GITHUB_ACCESS_TOKEN`,
-  `GITHUB_ACCESS_TOKEN`, and `GITHUB_TOKEN`.
+  `CHEZMOI_GITHUB_TOKEN`, `GITHUB_ACCESS_TOKEN`, and `GITHUB_TOKEN`.
 - Pointer fields in GitHub API structures can be converted with `toString`.
 - `gitHubReleases` and `gitHubTags` return only the first API page. Convert
   their result through `toJson | fromJson` before querying with `jq`.
@@ -269,6 +278,10 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/functions/pruneEmptyDicts/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/quoteList.md`
   Web: https://www.chezmoi.io/reference/templates/functions/quoteList/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/shellQuote.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/shellQuote/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/shellQuoteList.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/shellQuoteList/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/replaceAllRegex.md`
   Web: https://www.chezmoi.io/reference/templates/functions/replaceAllRegex/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/setValueAtPath.md`
@@ -289,6 +302,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/functions/toToml/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toYaml.md`
   Web: https://www.chezmoi.io/reference/templates/functions/toYaml/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/debugf.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/debugf/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/warnf.md`
   Web: https://www.chezmoi.io/reference/templates/functions/warnf/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/gitHubKeys.md`
