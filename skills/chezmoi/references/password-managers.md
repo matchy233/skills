@@ -31,16 +31,16 @@ logs, command arguments, or troubleshooting output.
    | Dashlane | `dashlanePassword` structured; `dashlaneNote` raw note |
    | Doppler | `doppler` one value; `dopplerProjectJson` one project/config map |
    | ejson | `ejsonDecrypt`, `ejsonDecryptWithKey` |
-   | gopass | `gopass` first line; `gopassRaw` complete output |
+   | gopass | `gopass` first line; `gopassRaw` complete output; `gopassCat` binary secrets |
    | KeePassXC | `keepassxc`, `keepassxcAttribute`, `keepassxcAttachment` |
    | Keeper | `keeper`, `keeperDataFields`, `keeperFindPassword` |
    | System keyring | `keyring`; manage with `chezmoi secret keyring` |
    | LastPass | `lastpass` parsed note; `lastpassRaw` unparsed note |
    | pass | `pass`, `passFields`, `passRaw` |
    | Passhole | `passhole` field lookup |
-   | Proton Pass | `protonPass` field; `protonPassJSON` structured item |
+   | Proton Pass | `protonPass` field; `protonPassJSON` structured item; `protonPassAttachment` attachment content by share, item, and attachment ID |
    | Vault | `vault` structured KV response |
-   | Custom CLI | `secret` trimmed string; `secretJSON` structured JSON |
+   | Custom CLI | `secret` trimmed string; `secretJSON` structured JSON (both run the `secret.command` configured for the `secret` command) |
 
 2. Verify that the provider CLI or API authentication works without echoing a
    secret. Prefer a metadata/list/status command. If the only documented test
@@ -95,7 +95,8 @@ shared machine because session material can be passed through CLI arguments.
   uses `BWS_ACCESS_TOKEN` or an explicit access-token argument. Do not store the
   token in source templates.
 - KeePassXC requires a configured database. Non-password databases need
-  `--no-password` and `prompt = false`; YubiKey mode is experimental.
+  `--no-password` and `prompt = false`; YubiKey use needs `keepassxc.mode = "open"`
+  plus the YubiKey arguments in `keepassxc.args`.
 - Keeper needs a persistent Commander login; LastPass and Proton Pass require
   their documented CLI logins.
 - `pass` and `gopass` distinguish first-line, parsed-fields, and raw output.
@@ -207,6 +208,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/ejson-functions/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/gopass.md`
   Web: https://www.chezmoi.io/reference/templates/gopass-functions/gopass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/gopassCat.md`
+  Web: https://www.chezmoi.io/reference/templates/gopass-functions/gopassCat/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/gopassRaw.md`
   Web: https://www.chezmoi.io/reference/templates/gopass-functions/gopassRaw/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/gopass-functions/index.md`
@@ -251,6 +254,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/protonpass-functions/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/protonPass.md`
   Web: https://www.chezmoi.io/reference/templates/protonpass-functions/protonPass/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/protonPassAttachment.md`
+  Web: https://www.chezmoi.io/reference/templates/protonpass-functions/protonPassAttachment/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/protonpass-functions/protonPassJSON.md`
   Web: https://www.chezmoi.io/reference/templates/protonpass-functions/protonPassJSON/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/secret-functions/index.md`
