@@ -63,8 +63,7 @@ metadata:
 | --- | --- |
 | [Dependencies](references/features-dependencies.md) | `project.dependencies`, extras, dependency groups, `tool.uv.sources`, markers, conflicts, virtual dependencies. |
 | [Workspaces](references/features-workspaces.md) | Multi-package repositories, shared lock, `--package`, workspace sources, when to use path dependencies instead. |
-| [Scripts](references/features-scripts.md) | PEP 723 inline metadata, `uv run --with`, `--no-project`, shebangs, script locks. |
-| [Tools](references/features-tools.md) | `uvx` vs `uv tool install` vs `uv run`, versions and caching, upgrades, executables. |
+| [Scripts and tools](references/features-scripts-and-tools.md) | PEP 723 metadata, script locks, `uv run --with`, `--no-project`, `uvx` caching, and tool installs. |
 | [Python versions](references/features-python-versions.md) | Request syntax, `.python-version`, discovery, managed vs system, downloads, installs. |
 | [Indexes and authentication](references/features-indexes-and-auth.md) | Index definitions and pinning, index strategy, credentials, Git auth, TLS. |
 | [Resolution controls](references/features-resolution-controls.md) | Constraints, overrides, exclusions, dependency metadata, environments, strategies, `exclude-newer`. |

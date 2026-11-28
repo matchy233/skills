@@ -14,7 +14,7 @@ Order for project commands: explicit `--python` / `UV_PYTHON` > `.python-version
 (searched upward, stops at the project/workspace boundary, then the user
 config dir) > the first interpreter satisfying `requires-python`.
 `--no-config` disables `.python-version` discovery. See
-[tool interpreter selection](features-tools.md#behavior-that-surprises).
+[tool interpreter selection](features-scripts-and-tools.md#tool-behavior).
 
 Request formats: `3.12`, `3.12.3`, `>=3.12,<3.13`, `3.13t`, `3.13+freethreaded`,
 `3.14+gil`, `3.12+debug`, `cpython@3.12`, `cp312`, `pypy`, `graalpy`,

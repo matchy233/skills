@@ -72,8 +72,7 @@ is a large change: ask first.
 
 - Library CI: also test `--resolution lowest-direct` (or `lowest`) to verify
   declared lower bounds.
-- Scripts have their own lock: `uv lock --script example.py` writes
-  `example.py.lock`.
+- Standalone scripts use [separate lockfiles](features-scripts-and-tools.md#locking-a-script).
 
 <!--
 Official source references:
@@ -89,8 +88,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/integration/docker/
 - Local: `sources/uv/docs/guides/integration/pre-commit.md`
   Web: https://docs.astral.sh/uv/guides/integration/pre-commit/
-- Local: `sources/uv/docs/guides/scripts.md`
-  Web: https://docs.astral.sh/uv/guides/scripts/
 - Local: `sources/uv/docs/reference/internals/metadata.md`
   Web: https://docs.astral.sh/uv/reference/internals/metadata/
 - Local: `sources/uv/crates/uv-cli/src/lib.rs`

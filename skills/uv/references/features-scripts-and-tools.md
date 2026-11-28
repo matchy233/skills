@@ -1,9 +1,9 @@
 ---
-name: features-tools
-description: Runs and installs command-line tools with uvx and uv tool: when to use uvx vs uv tool install vs uv run, version selection and caching, --from and --with, upgrades, Python versions, executables on PATH, and what mutates global state.
+name: features-scripts-and-tools
+description: Runs standalone Python scripts and CLI tools with uv: PEP 723 metadata, script lockfiles, uv run --with, --no-project, uvx isolation and caching, and persistent uv tool installs.
 ---
 
-# Tools
+# Running Scripts and Tools
 
 `uvx <tool>` is exactly `uv tool run <tool>`: it runs a package's command in a
 cached, disposable environment isolated from any project.
@@ -21,7 +21,7 @@ cached, disposable environment isolated from any project.
 always project-isolated, the environment is cached separately, and an already
 installed tool is reused.
 
-## Commands
+## Tool commands
 
 ```sh
 uvx --from httpie http                    # command name differs from package
@@ -40,7 +40,7 @@ uv tool upgrade --all
 uv tool list ; uv tool uninstall black ; uv tool dir ; uv tool update-shell
 ```
 
-## Behavior that surprises
+## Tool behavior
 
 - `uvx tool` uses the newest version only on first use; afterwards the cached
   environment is reused until `@latest`, a different version, a cache refresh
@@ -62,6 +62,70 @@ uv tool list ; uv tool uninstall black ; uv tool dir ; uv tool update-shell
   files apply.
 - Legacy Windows `.ps1/.cmd/.bat` scripts are found without their extension.
 
+## Standalone scripts
+
+Use scripts for standalone files. uv builds a cached, per-script environment on
+demand; do not keep a long-lived environment by hand.
+
+## Choosing how to supply dependencies
+
+| Situation | Command |
+| --- | --- |
+| Script should carry its dependencies | inline metadata (below) |
+| Script lives in a project and needs the project | `uv run example.py` |
+| Script lives in a project but does not need it | `uv run --no-project example.py` (flag goes before the script name) |
+
+Inside a project, `--with` adds packages alongside project dependencies for that
+run and leaves `pyproject.toml` unchanged. Use `--no-project` to skip the project.
+
+## Inline metadata (PEP 723)
+
+```sh
+uv init --script example.py --python 3.12
+uv add --script example.py 'requests<3' rich
+uv add --index "https://example.com/simple" --script example.py 'requests<3'
+```
+
+```python
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "requests<3",
+#   "rich",
+# ]
+# [tool.uv]
+# exclude-newer = "2023-10-16T00:00:00Z"
+# ///
+```
+
+- `dependencies` must be present, even if empty.
+- With inline metadata, `uv run` ignores the surrounding project's
+  dependencies automatically; `--no-project` is not needed.
+- `requires-python` is honored and the interpreter may be downloaded (see
+  [features-python-versions](features-python-versions.md)).
+- `[tool.uv]` in the block supports uv settings: `exclude-newer` for
+  reproducibility, `[[tool.uv.index]]` for indexes, `preview-features`.
+- Script environments are stored in the cache, so `uv cache clean` removes them.
+
+## Locking a script
+
+```sh
+uv lock --script example.py      # writes example.py.lock next to it
+uv run --script example.py       # reuses the lock, updates it if needed
+uv export --script example.py
+uv tree --script example.py
+```
+
+Scripts are never locked automatically. Without a lock file, the same commands
+work but create none.
+
+## Remote scripts and dotenv
+
+- Remote scripts such as a Hugging Face URL get `HF_TOKEN` forwarded to
+  `huggingface.co` automatically; `UV_NO_HF_TOKEN=1` disables it.
+- `uv run --env-file .env` loads dotenv files (see
+  [core-configuration](core-configuration.md)).
+
 <!--
 Official source references:
 - Local: `sources/uv/docs/guides/tools.md`
@@ -72,4 +136,12 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/configuration-files/
 - Local: `sources/uv/docs/reference/storage.md`
   Web: https://docs.astral.sh/uv/reference/storage/
+- Local: `sources/uv/docs/guides/scripts.md`
+  Web: https://docs.astral.sh/uv/guides/scripts/
+- Local: `sources/uv/docs/concepts/projects/run.md`
+  Web: https://docs.astral.sh/uv/concepts/projects/run/
+- Local: `sources/uv/docs/concepts/authentication/third-party.md`
+  Web: https://docs.astral.sh/uv/concepts/authentication/third-party/
+- Local: `sources/uv/docs/concepts/preview.md`
+  Web: https://docs.astral.sh/uv/concepts/preview/
 -->
