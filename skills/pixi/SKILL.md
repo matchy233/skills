@@ -1,6 +1,6 @@
 ---
 name: pixi
-description: Use when a repository has pixi.toml, pixi.lock, a .pixi directory or [tool.pixi] in pyproject.toml, or the user mentions pixi, conda-forge environments managed by pixi, pixi tasks, pixi global tools, pixi build or pixi publish.
+description: Manages pixi workspaces, manifests, lock files, tasks, environments, global tools and package builds. Use when a repository has pixi.toml, pixi.lock, a .pixi directory or [tool.pixi] in pyproject.toml, or the user mentions pixi, conda-forge environments managed by pixi, pixi tasks, pixi global tools, pixi build or pixi publish.
 metadata:
   author: Matchy
   version: "pending owner review"
