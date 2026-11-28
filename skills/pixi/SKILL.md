@@ -26,9 +26,11 @@ metadata:
 - Validate before installing: `pixi lock --dry-run`, `pixi list`, `pixi tree`,
   `pixi task list`, `pixi run --dry-run`. Use `--locked` for CI and
   reproducible builds.
-- Ask for explicit confirmation before: `pixi global install|update|sync|...`,
-  `pixi clean` and `pixi clean cache`, `pixi config set|edit` and any other
-  global config change, `pixi self-update`, `pixi upload`, `pixi publish`,
+- Ask for explicit confirmation before any `pixi global` command that changes
+  state, including `sync`, and before `pixi clean` (including scoped flags and
+  `pixi clean cache`). Describe the scope of environment, exposed tool,
+  completion, cache, or registry removals. Also confirm `pixi config set|edit`
+  and any other global config change, `pixi self-update`, `pixi upload`, `pixi publish`,
   `pixi auth login|logout`, running tasks that install software or change
   system state, and deleting `.pixi/`, `pixi.lock`, or shared environments.
 - Never put tokens, passwords, or API keys in manifests, config files, lock

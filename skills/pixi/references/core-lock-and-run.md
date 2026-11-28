@@ -11,8 +11,8 @@ description: Explains pixi.lock semantics (--locked, --frozen, --no-install, sat
 all check `pixi.lock` against the manifest, re-solve if needed, then install
 the environment. Running `pixi install` first is optional. The lock holds a
 solution for **every environment and platform** in the manifest, regardless of
-the machine, and should not be edited by hand. Delete it to re-solve from
-scratch.
+the machine, and should not be edited by hand. Ask before deleting it to
+re-solve from scratch.
 
 | Flag (env var) | Meaning |
 |---|---|
@@ -97,12 +97,13 @@ Details that are easy to get wrong:
 
 ## Cleaning (ask first)
 
-- `pixi clean [-e env]` deletes `.pixi/envs` content; `--activation-cache`,
-  `--build` limit the scope.
+- Bare `pixi clean` removes workspace and solve-group environments in `.pixi/` and the effective detached location, if configured, plus task, activation, and workspace build caches. It also drops registry entries whose paths are missing.
+- `pixi clean -e env` removes that environment's effective directory and activation cache file. Add `--activation-cache` to remove only that file.
+- Use `--activation-cache`, `--build`, or `--workspaces-registry` without `-e` to target the workspace activation cache, workspace build caches, or stale workspace registry entries, respectively.
 - `pixi clean cache [--pypi|--conda|--mapping|--exec|--repodata|--build ...]`
-  clears shared caches used by every workspace and global tool; add `-y` only
-  when the user has agreed.
-- Everything deleted is re-created on demand, but may require network access.
+  clears the selected shared caches used by workspaces and global tools. Without
+  a cache selector it can clear the entire cache directory. Use `-y` only after
+  confirmation. Recreating environments and caches may require network access.
 
 <!--
 Official source references:
@@ -136,6 +137,10 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/cache.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/cache/
+- Local: `sources/pixi/crates/pixi_cli/src/clean.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/clean.rs
+- Local: `sources/pixi/crates/pixi_core/src/workspace/registry.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_core/src/workspace/registry.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/import.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/import/
 -->

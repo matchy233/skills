@@ -24,7 +24,7 @@ pixi global install -c conda-forge -c bioconda snakemake
 pixi global add -e sci pandas          # adds to an environment, exposes nothing new
 pixi global list [-e env]   pixi global tree -e env   pixi global update [env...]
 pixi global uninstall env   pixi global remove -e env pkg
-pixi global sync            # make installed state match the manifest
+pixi global sync            # apply the manifest and remove unlisted environments
 pixi global edit            # open the manifest
 pixi global expose add|remove ...      pixi global shortcut add|remove ...
 ```
@@ -46,8 +46,9 @@ pixi global expose add|remove ...      pixi global shortcut add|remove ...
 ## The global manifest
 
 `$PIXI_HOME/manifests/pixi-global.toml` (other lookup locations per OS; run
-`pixi info`). It is editable, versionable and shareable; `pixi global sync`
-applies it.
+`pixi info`). It is editable, versionable and shareable.
+`pixi global sync` removes unlisted Conda environments under `$PIXI_HOME/envs` (valid environment names with `conda-meta`), including their exposed binaries and shortcuts.
+It also reconciles exposures for listed environments, removes trampolines with missing or invalid configuration, and on Unix clears regular files and unreadable symlinks from Pixi's Bash, Zsh, and Fish completion directories.
 
 ```toml
 version = 1
@@ -107,6 +108,14 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/
 - Local: `sources/pixi/docs/reference/cli/pixi/global/install.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/install/
+- Local: `sources/pixi/docs/reference/cli/pixi/global/sync.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/sync/
+- Local: `sources/pixi/crates/pixi_cli/src/global/sync.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/global/sync.rs
+- Local: `sources/pixi/crates/pixi_global/src/project/mod.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_global/src/project/mod.rs
+- Local: `sources/pixi/crates/pixi_global/src/completions.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_global/src/completions.rs
 - Local: `sources/pixi/docs/switching_from/conda.md`
   Web: https://pixi.prefix.dev/latest/switching_from/conda/
 -->
