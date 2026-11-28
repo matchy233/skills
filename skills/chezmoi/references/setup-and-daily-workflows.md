@@ -151,9 +151,15 @@ chezmoi diff
 
 - `cat` prints computed target contents. Do not use it on secret-bearing files
   where output can be observed.
-- `chezmoi push` runs `git add`, `git commit`, and `git push` in the source
-  directory in one step. It publishes changes, so inspect `chezmoi git status`
-  and `git diff --cached` first and ask before running it.
+- `chezmoi push` runs `git add .`, `git commit`, and `git push` in the source
+  directory. Check `chezmoi git -- status --untracked-files=all`, then preview
+  staging with `git add --dry-run .` from the source directory. Privately review
+  staged and unstaged changes (`chezmoi git -- diff --cached`, `chezmoi git diff`)
+  and the contents of untracked files that would be added. Ask before publishing
+  with `chezmoi push`.
+- The default commit message summarizes changed files. Override it with
+  `git.commitMessageTemplate` or `git.commitMessageTemplateFile`. A template that
+  calls `promptString` can require interactive input during the commit.
 - Auto-commit and auto-push are optional. Auto-push implies auto-commit and can
   publish accidentally added plaintext secrets immediately.
 - A private repository does not make plaintext secret storage acceptable.
@@ -201,4 +207,8 @@ Official source references:
   Web: https://www.chezmoi.io/user-guide/setup/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/command-overview.md`
   Web: https://www.chezmoi.io/user-guide/command-overview/
+- Local: `sources/chezmoi/internal/cmd/config.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/config.go#L1806-L1896
+- Local: `sources/chezmoi/internal/cmd/pushcmd.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/pushcmd.go#L26-L35
 -->

@@ -26,8 +26,9 @@ metadata:
   `chezmoi diff`, or `chezmoi verify` as appropriate; do not expose secrets
   while validating.
 - Ask for explicit confirmation before `chezmoi apply`, `chezmoi update`,
-  `chezmoi purge`, deleting managed files, directly changing the real home
-  directory, or running scripts that install software or change system state.
+  `chezmoi push` (publishes to the remote), `chezmoi purge`, deleting managed
+  files, directly changing the real home directory, or running scripts that
+  install software or change system state.
 - Never store or expose plaintext passwords, tokens, or private keys in source
   state, output, diffs, or operation logs. Prefer supported password-manager
   functions or chezmoi encryption, and stop when secret handling cannot be

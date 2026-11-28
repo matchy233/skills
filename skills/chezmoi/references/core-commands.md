@@ -31,7 +31,7 @@ appear only where relevant.
 
    | Task | Commands or mechanism | Detailed reference |
    | --- | --- | --- |
-   | Initialize, add, edit, or enter source state | `init`, `add`, `edit`, `cd`, `git` | `setup-and-daily-workflows.md` |
+   | Initialize, add, edit, enter, or publish source state | `init`, `add`, `edit`, `cd`, `git`, `push` | `setup-and-daily-workflows.md` |
    | Compare, apply, pull, or merge changes | `cat`, `status`, `diff`, `apply`, `update`, `re-add`, `merge` | `update-and-reconciliation.md` |
    | Inspect or change management and attributes | `managed`, `unmanaged`, `ignored`, `chattr`, `forget`, `destroy` | `managed-files-and-attributes.md` |
    | Create and test templates | `execute-template`, `.tmpl`, `.chezmoitemplates/` | `templates-basics.md` |
@@ -75,6 +75,7 @@ appear only where relevant.
 7. After inspection, ask the user for confirmation before:
 
    - running `chezmoi apply` or `chezmoi update`
+   - running `chezmoi push` (publishes to the remote)
    - running `chezmoi purge`; it removes chezmoi's config file, persistent
      state, and source directory, so never run it without explicit user
      confirmation
@@ -146,8 +147,8 @@ chezmoi --refresh-externals=never diff
 - `purge` removes chezmoi's config file, persistent state, and source
   directory. Never run it without explicit user confirmation.
 - Dry-run success is evidence for the preview, not permission to make the
-  change. Obtain explicit user confirmation before `apply`, `update`, `purge`,
-  managed deletion, or state-changing scripts.
+  change. Obtain explicit user confirmation before `apply`, `update`, `push`
+  (publishes to the remote), `purge`, managed deletion, or state-changing scripts.
 
 <!--
 Official source references:
@@ -157,6 +158,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/command-line-flags/global/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/index.md`
   Web: https://www.chezmoi.io/reference/commands/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/push.md`
+  Web: https://www.chezmoi.io/reference/commands/push/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/command-overview.md`
   Web: https://www.chezmoi.io/user-guide/command-overview/
 -->

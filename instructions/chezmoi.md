@@ -20,6 +20,7 @@ Ask before:
 
 - `chezmoi apply`
 - `chezmoi update`
+- `chezmoi push` (publishes to the remote)
 - `chezmoi purge`
 - deleting managed files
 - directly changing the real home directory

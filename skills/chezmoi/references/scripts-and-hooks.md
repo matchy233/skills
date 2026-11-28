@@ -91,8 +91,10 @@ script = "post-add.ps1"
 ```
 
 Hooks exist for each command and for `git-auto-commit`, `git-auto-push`, and
-`read-source-state`, each with `.pre` and `.post`. Scripts, hooks, and commands
-receive `CHEZMOI=1`; hooks additionally receive `CHEZMOI_COMMAND`,
+`read-source-state`, each with `.pre` and `.post`. `chezmoi push` also runs the
+`git-auto-commit` and `git-auto-push` hooks when it commits and pushes.
+Scripts, hooks, and commands receive `CHEZMOI=1`. Hooks additionally receive
+`CHEZMOI_COMMAND`,
 `CHEZMOI_COMMAND_DIR`, and `CHEZMOI_ARGS`. Add shared values under `scriptEnv`.
 
 On Windows, `.bat`, `.cmd`, `.com`, and `.exe` run natively. Defaults include
@@ -175,4 +177,8 @@ Official source references:
   Web: https://www.chezmoi.io/user-guide/advanced/use-chezmoi-with-watchman/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/use-scripts-to-perform-actions.md`
   Web: https://www.chezmoi.io/user-guide/use-scripts-to-perform-actions/
+- Local: `sources/chezmoi/internal/cmd/config.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/config.go#L1818-L1896
+- Local: `sources/chezmoi/internal/cmd/pushcmd.go`
+  Web: https://github.com/twpayne/chezmoi/blob/4a3e44ff3d77666926f09a72e6103e762d2ef7cc/internal/cmd/pushcmd.go#L26-L35
 -->
