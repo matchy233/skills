@@ -79,7 +79,7 @@ the venvs for fast linking (or set `UV_LINK_MODE=copy` to silence the warning).
 ## Versioning and stability
 
 Minor uv versions (0.x) may include breaking changes; patch releases do not.
-Lockfile schema, cache bucket versions, and `uv_build` follow this. Pin the uv
+Lockfile schema and `uv_build` follow this. Pin the uv
 version in CI and Docker, and keep `uv_build` bounded to the current minor.
 
 <!--

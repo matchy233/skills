@@ -17,7 +17,7 @@ and sync automatically.
 | (default) | updates the lock if stale | syncs | local development |
 | `--locked` | error if lock is stale | syncs | CI and deploy: assert the lock matches `pyproject.toml` |
 | `--frozen` | uses lock as-is, no staleness check | syncs | when `pyproject.toml` is not fully available (Docker layer before copying members) |
-| `--no-sync` | as default | skips syncing | commands that must not touch the environment |
+| `--no-sync` | `uv run` skips re-locking (CLI help says it implies `--frozen`). `uv add`, `uv remove`, and `uv version` still re-lock. | skips syncing | run with the existing dependencies or edit the project without syncing |
 
 - `uv lock --check` is the same as `--locked`.
 - A lock is stale when `pyproject.toml` no longer matches it (new dependency,
@@ -93,4 +93,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/scripts/
 - Local: `sources/uv/docs/reference/internals/metadata.md`
   Web: https://docs.astral.sh/uv/reference/internals/metadata/
+- Local: `sources/uv/crates/uv-cli/src/lib.rs`
+  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
 -->
