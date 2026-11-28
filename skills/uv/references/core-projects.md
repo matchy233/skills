@@ -17,10 +17,6 @@ uv init --lib lib      # library (always packaged, adds py.typed)
 uv init --no-package x # flat layout, no build system, project itself not installed
 uv init --bare         # only pyproject.toml; add --pin-python, --vcs git, ... to opt in
 uv init --build-backend maturin ext   # extension modules (maturin, scikit-build-core)
-uv run pytest                          # run in the project environment
-uv run --with httpx==0.26.0 python -c "import httpx"   # one-off extra dependency
-uv run --no-project script.py          # skip installing the project
-uv version --short                     # read the version; `uv version --bump minor` edits it
 ```
 
 `uv init` inside an existing project adds the new directory as a workspace
@@ -65,7 +61,6 @@ otherwise. See [features-python-versions](features-python-versions.md).
 
 ## Key Points
 
-- `uv add`/`uv remove` edit `pyproject.toml`, relock, and sync in one step.
 - `uv add -r requirements.txt -c constraints.txt` imports requirements while
   keeping previously locked versions. Use `--dev -r ...` or `--group name -r ...`
   for dev groups; strip `-r` lines from `requirements-dev.in` first.

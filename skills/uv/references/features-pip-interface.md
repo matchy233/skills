@@ -10,23 +10,9 @@ container Python, and tools that expect pip semantics. Inside a uv project,
 prefer `uv add`/`uv sync`/`uv run`; `uv pip install` mutates the environment
 outside the lock.
 
-## Commands
-
-```sh
-uv venv [path] --python 3.11            # default .venv; --seed adds pip (also setuptools and wheel on Python <3.12)
-uv pip install flask 'ruff>=0.2' "flask[dotenv]" -e . -r requirements.txt
-uv pip install -r pyproject.toml --extra foo --all-extras
-uv pip install --group dev               # group from ./pyproject.toml; or path:group
-uv pip compile requirements.in -o requirements.txt
-uv pip compile pyproject.toml --universal -o requirements.txt
-uv pip compile requirements.in --upgrade-package ruff -o requirements.txt
-uv pip sync requirements.txt             # exact: removes anything not listed; also pylock.toml
-uv pip list [--format json] ; uv pip freeze ; uv pip show numpy ; uv pip check
-uv pip uninstall flask
-```
-
 ## Environments
 
+- `uv venv --seed` adds pip, plus setuptools and wheel on Python earlier than 3.12.
 - Target discovery for mutating commands: `VIRTUAL_ENV`, then `CONDA_PREFIX`,
   then `.venv` in the current or a parent directory. If none, uv suggests
   `uv venv`.
@@ -87,8 +73,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/pip/packages/
 - Local: `sources/uv/docs/pip/dependencies.md`
   Web: https://docs.astral.sh/uv/pip/dependencies/
-- Local: `sources/uv/docs/pip/inspection.md`
-  Web: https://docs.astral.sh/uv/pip/inspection/
 - Local: `sources/uv/docs/pip/compatibility.md`
   Web: https://docs.astral.sh/uv/pip/compatibility/
 - Local: `sources/uv/docs/concepts/configuration-files.md`

@@ -21,20 +21,6 @@ Request formats: `3.12`, `3.12.3`, `>=3.12,<3.13`, `3.13t`, `3.13+freethreaded`,
 `cpython-3.12.3-macos-aarch64-none`, an executable path or name. Implementation
 names are case-insensitive.
 
-## Commands
-
-```sh
-uv python list [--only-installed] [--all-versions] [--all-platforms] [3.13]
-uv python find ['>=3.11'] [--system]    # --system ignores virtualenvs
-uv python pin 3.12                       # writes .python-version; --global for user dir
-uv python install 3.12 3.13              # also reads .python-version / .python-versions
-uv python install 3.12 --default         # adds python/python3 executables (experimental)
-uv python upgrade [3.12]                 # managed only, patch releases only
-uv python uninstall 3.12
-uv python dir [--bin] ; uv python update-shell
-uv venv --python 3.11
-```
-
 ## Behavior to know
 
 - uv downloads missing Python automatically (`python-downloads = "automatic"`).

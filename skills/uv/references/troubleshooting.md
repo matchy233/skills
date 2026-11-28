@@ -1,6 +1,6 @@
 ---
 name: troubleshooting
-description: Diagnoses uv problems: wrong environment, stale lock or cache, resolution failures, packages that build from source, missing system build tools, index and credential errors, and what to capture for a report.
+description: Diagnoses uv problems: wrong environment, stale lock or cache, resolution failures, packages that build from source, and index and credential errors.
 ---
 
 # Troubleshoot uv
@@ -59,8 +59,6 @@ install, when no wheel matches the platform.
 
 | Cause | Fix |
 | --- | --- |
-| Missing compiler (`gcc` not found) | install system build tools (`build-essential`); with managed Python, `clang` is often needed |
-| Missing header/library (`graphviz/cgraph.h`, `Python.h`) | install the `-dev` package, not just the runtime package |
 | Import error in the build (module missing, e.g. `pip`) | `no-build-isolation-package`, with build dependencies pre-installed; see [advanced-build-isolation-and-cache](advanced-build-isolation-and-cache.md) |
 | An old version of a package is being built | add a lower-bound constraint |
 | Bad build dependency version | `build-constraint-dependencies = ["setuptools!=72.0.0"]` |
@@ -70,12 +68,7 @@ install, when no wheel matches the platform.
 
 Installing system packages needs the user's approval.
 
-## Reporting
-
-Include the platform, uv version, relevant env vars, `pyproject.toml` and
-`uv.lock`, exact commands, and `-v` logs. Minimize first; Docker or a script
-(with a specific uv image tag) beats prose. Do not include credentials. Index
-URLs may hold secrets: redact them.
+Redact credentials from diagnostic output before sharing it. Check index URLs for embedded secrets.
 
 <!--
 Official source references:
@@ -83,8 +76,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/reference/troubleshooting/build-failures/
 - Local: `sources/uv/docs/reference/troubleshooting/reproducible-examples.md`
   Web: https://docs.astral.sh/uv/reference/troubleshooting/reproducible-examples/
-- Local: `sources/uv/docs/getting-started/help.md`
-  Web: https://docs.astral.sh/uv/getting-started/help/
 - Local: `sources/uv/docs/concepts/projects/sync.md`
   Web: https://docs.astral.sh/uv/concepts/projects/sync/
 - Local: `sources/uv/docs/concepts/projects/run.md`

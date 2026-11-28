@@ -18,21 +18,6 @@ Sources are ignored by other tools. Re-express them for those tools, and run
 `uv build --no-sources` before publishing to prove the package builds without
 them.
 
-## Commands
-
-```sh
-uv add httpx                       # adds "httpx>=X" to project.dependencies
-uv add "httpx>0.1.0"               # change constraint (locked version moves only if needed)
-uv add "httpx>0.1.0" --upgrade-package httpx   # force latest within constraint
-uv add --dev pytest                # group "dev"
-uv add --group lint ruff
-uv add --optional network httpx    # extra
-uv add "jax; sys_platform == 'linux'"
-uv add --editable ../lib
-uv remove httpx                    # also drops its now-unused source entry
-uv add --bounds ...                # change the bound style added (setting add-bounds)
-```
-
 Include a lower bound on every direct dependency; without it the resolver may
 backtrack to ancient versions. uv warns about missing lower bounds.
 
@@ -83,12 +68,6 @@ conflicts = [[{ extra = "cpu" }, { extra = "cu130" }]]          # or { group = "
 ```
 
   Conflicting extras/groups then cannot be installed together.
-
-## Specifier rules
-
-Versions outside markers are unquoted, inside markers quoted:
-`"importlib_metadata>=7.1,<8; python_version < '3.10'"`. `~=1.2` means
-`>=1.2,<2`; `==2.1.*` allowed. Extras: `pandas[excel,plot]==2.2`.
 
 ## Build dependencies
 

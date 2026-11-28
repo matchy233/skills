@@ -77,4 +77,4 @@ metadata:
 | Reference | Use it for |
 | --- | --- |
 | [Build isolation and cache](references/advanced-build-isolation-and-cache.md) | Packages needing special build environments, `cache-keys`, refresh/reinstall/clean semantics, CI caching. |
-| [Troubleshooting](references/troubleshooting.md) | Symptom table, build failures, resolution and credential errors, what to capture for a report. |
+| [Troubleshooting](references/troubleshooting.md) | Symptom table, build failures, resolution and credential errors. |
