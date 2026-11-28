@@ -41,13 +41,10 @@ hatchling = "*"
 rich = "*"
 ```
 
-- Dependency tables: `build-dependencies` (tools that run at build time on the
-  build platform: compilers, cmake, ninja, git), `host-dependencies` (libraries
-  to link/import against on the target platform: python, setuptools, hatchling,
-  shared libs), `run-dependencies` (needed at runtime), `extra-dependencies`
-  (optional groups consumers request with `extras = [...]`), `run-constraints`,
-  and `run-exports`/`pin-compatible`/`pin-subpackage` (version pins; not in
-  `build-dependencies`).
+- Use `build-dependencies` for build tools, `host-dependencies` for target build inputs, and `run-dependencies` for runtime requirements.
+  Consumers select optional `extra-dependencies` groups with `extras = [...]`.
+  Pixi also supports `run-constraints` and `run-exports`. Use
+  `pin-compatible` and `pin-subpackage` outside `build-dependencies`.
 - Backends do not read manifest dependencies to decide behavior; they use
   `[package.build.config]`, project files (`pyproject.toml`, `Cargo.toml`), and
   the file system.
@@ -118,11 +115,6 @@ pixi upload prefix --channel <channel> ./output/pkg.conda    # upload a built fi
   linux-64 pixi.toml` creates `environment.tar`; `pixi-unpack` recreates the
   environment and an `activate.sh`. Run with `pixi exec pixi-pack` if not
   installed globally.
-- Channels: S3 (`s3://bucket/channel`) uses AWS credentials from the usual
-  locations **or** pixi's `s3-options` + stored credentials (mutually
-  exclusive); Artifactory needs `pixi auth login --token` for the host.
-  Strict channel priority means an internal channel listed first overrides
-  public packages of the same name.
 
 <!--
 Official source references:
@@ -160,8 +152,6 @@ Official source references:
   Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/deployment/prefix.md`
   Web: https://pixi.prefix.dev/latest/deployment/prefix/
-- Local: `sources/pixi/docs/deployment/artifactory.md`
-  Web: https://pixi.prefix.dev/latest/deployment/artifactory/
 - Local: `sources/pixi/docs/deployment/s3.md`
   Web: https://pixi.prefix.dev/latest/deployment/s3/
 - Local: `sources/pixi/docs/deployment/container.md`

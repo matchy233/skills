@@ -88,6 +88,7 @@ pixi auth status    pixi auth logout <host>    pixi auth token <host>
   is also checked.
 - S3: either standard AWS credentials/config (`AWS_*`), or `s3-options` plus
   pixi-stored credentials; not both.
+- Artifactory: use `pixi auth login --token <identity-token> https://<host>`.
 - PyPI indexes: keyring (`pixi global install keyring [--with
   keyrings.<backend>]`, put the username in the URL
   `https://user@host/simple`, run with `--pypi-keyring-provider subprocess` or
@@ -111,6 +112,8 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/deployment/authentication/
 - Local: `sources/pixi/docs/deployment/s3.md`
   Web: https://pixi.prefix.dev/latest/deployment/s3/
+- Local: `sources/pixi/docs/deployment/artifactory.md`
+  Web: https://pixi.prefix.dev/latest/deployment/artifactory/
 - Local: `sources/pixi/docs/reference/telemetry.md`
   Web: https://pixi.prefix.dev/latest/reference/telemetry/
 - Local: `sources/pixi/docs/reference/cli/pixi/config/index.md`
