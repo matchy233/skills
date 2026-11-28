@@ -59,8 +59,8 @@ by default, applies.
    chezmoi diff ~/.zshrc
    ```
 
-   `re-add` preserves `encrypted_`, ignores non-files, recurses by default, and
-   refuses to overwrite templates. `--re-encrypt` replaces encrypted source
+   `re-add` preserves `encrypted_`, ignores externals and non-files, recurses by
+   default, and refuses to overwrite templates. `--re-encrypt` replaces encrypted source
    ciphertext and requires the encryption workflow.
 4. To reconcile both versions:
 

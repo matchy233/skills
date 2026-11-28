@@ -134,6 +134,9 @@ chezmoi --refresh-externals=never diff
   `externals`, and `templates`; `all` and `none` are also valid.
 - `--override-data` and `--override-data-file` temporarily change template data
   for supported commands. Do not confuse them with persistent config data.
+- `--skip-secrets` skips every template that contains a secret-manager call.
+  Use it to preview or apply unrelated paths on a machine where the provider is
+  unavailable or locked.
 - `--refresh-externals=always|auto|never` controls external downloads. The
   default without the flag is `auto`.
 - All commands accept global flags, but a flag may have no effect for a

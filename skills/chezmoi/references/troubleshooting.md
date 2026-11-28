@@ -27,7 +27,8 @@ or an external command before changing anything.
    ```
 
    `doctor` reports `ok`, feature-specific `warning`, or definite `error`. Use
-   `doctor --no-network` when network checks are inappropriate.
+   `doctor --no-network` when network checks are inappropriate and
+   `doctor --check REGEXP` to run only checks whose names match.
 2. Inspect effective configuration:
 
    ```sh

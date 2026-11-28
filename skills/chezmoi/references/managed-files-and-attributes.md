@@ -144,7 +144,7 @@ Ensure old targets are removed after first previewing:
 - `destroy` permanently removes the target from source state, destination
   state, and persistent state. Use it only with separate backups and explicit
   confirmation.
-- The old `remove` and `rm` commands no longer exist; use `forget` or `destroy`
+- There is no `remove` or `rm` command; use `forget`/`unmanage` or `destroy`
   according to intent.
 - `list` is an alias for `managed`.
 - `stat`-style permissions differ across platforms. Prefer encoded
@@ -167,10 +167,6 @@ Official source references:
   Web: https://www.chezmoi.io/reference/commands/manage/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/managed.md`
   Web: https://www.chezmoi.io/reference/commands/managed/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/remove.md`
-  Web: https://www.chezmoi.io/reference/commands/remove/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/rm.md`
-  Web: https://www.chezmoi.io/reference/commands/rm/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/source-path.md`
   Web: https://www.chezmoi.io/reference/commands/source-path/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/target-path.md`

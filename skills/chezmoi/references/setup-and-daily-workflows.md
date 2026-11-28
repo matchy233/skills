@@ -118,15 +118,17 @@ state, use the reconciliation workflow rather than a blind `add`.
   make the parent exact and schedule sibling removals. Establish the parent in
   source state first and inspect the result.
 - `docker` and `podman` commands install chezmoi and run `init --apply` inside a
-  container; they are experimental/state-changing and need confirmation.
+  container; they change external state and need confirmation.
 - `ssh` runs chezmoi on a remote host. Treat remote initialization/application
-  as an external state change and confirm host and arguments.
+  as a potentially destructive external state change and confirm host and
+  arguments.
 - `generate install.sh` and `generate install-init-shell.sh` produce scripts;
   inspect them before running. `generate git-commit-message` only produces text.
 - `completion SHELL` writes completion code; inspect the output path before
   replacing an existing file.
 - `upgrade` replaces the chezmoi binary. Inspect the current version and release
-  channel, then ask before upgrading.
+  channel, then ask before upgrading. `upgrade -v` prints the versions before
+  and after.
 
 ## Examples
 
@@ -149,6 +151,9 @@ chezmoi diff
 
 - `cat` prints computed target contents. Do not use it on secret-bearing files
   where output can be observed.
+- `chezmoi push` runs `git add`, `git commit`, and `git push` in the source
+  directory in one step. It publishes changes, so inspect `chezmoi git status`
+  and `git diff --cached` first and ask before running it.
 - Auto-commit and auto-push are optional. Auto-push implies auto-commit and can
   publish accidentally added plaintext secrets immediately.
 - A private repository does not make plaintext secret storage acceptable.
@@ -182,6 +187,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/commands/init/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/podman.md`
   Web: https://www.chezmoi.io/reference/commands/podman/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/push.md`
+  Web: https://www.chezmoi.io/reference/commands/push/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/ssh.md`
   Web: https://www.chezmoi.io/reference/commands/ssh/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/upgrade.md`
