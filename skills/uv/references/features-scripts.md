@@ -18,8 +18,8 @@ demand; do not keep a long-lived environment by hand.
 | Script lives in a project and needs the project | `uv run example.py` |
 | Script lives in a project but does not need it | `uv run --no-project example.py` (flag goes before the script name) |
 
-`--with` inside a project adds to the project's dependencies; use
-`--no-project` to drop the project.
+Inside a project, `--with` adds packages alongside project dependencies for that
+run and leaves `pyproject.toml` unchanged. Use `--no-project` to skip the project.
 
 ## Inline metadata (PEP 723)
 

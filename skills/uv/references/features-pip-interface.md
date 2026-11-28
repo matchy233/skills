@@ -13,7 +13,7 @@ outside the lock.
 ## Commands
 
 ```sh
-uv venv [path] --python 3.11            # default .venv; --seed adds pip/setuptools
+uv venv [path] --python 3.11            # default .venv; --seed adds pip (also setuptools and wheel on Python <3.12)
 uv pip install flask 'ruff>=0.2' "flask[dotenv]" -e . -r requirements.txt
 uv pip install -r pyproject.toml --extra foo --all-extras
 uv pip install --group dev               # group from ./pyproject.toml; or path:group
@@ -34,8 +34,8 @@ uv pip uninstall flask
   or `--python /path/to/python`. `--system` ignores interpreters inside
   virtualenvs. Appropriate in CI and containers; otherwise it can break the
   OS Python, so ask first.
-- `uv pip sync` and `uv pip compile` against an environment that is not a throwaway
-  venv deserves the same care as `uv sync`: sync removes unlisted packages.
+- Ask before running `uv pip sync` against a non-project or system environment.
+  Sync removes unlisted packages. `uv pip compile` leaves the environment unchanged.
 
 ## compile and sync semantics
 
@@ -43,8 +43,8 @@ uv pip uninstall flask
   preferred; use `--upgrade-package` / `--upgrade` to move them.
 - Defaults differ from pip-tools: no output file unless `-o`, extras stripped
   (`--no-strip-extras` to keep), no index URLs emitted (`--emit-index-url`).
-- `--python-platform` / `--python-version` target another platform (the version
-  is exact, not a lower bound). `--universal` outputs markers instead.
+- Use `--python-platform` and `--python-version` to target a platform and Python
+  version. `--universal` emits markers. See `uv help pip compile` for version handling.
 - `install` leaves unrelated packages; `sync` makes the environment match the
   file exactly.
 - Dependencies come from `pyproject.toml`, `requirements.in`, `setup.py`, or
@@ -93,4 +93,8 @@ Official source references:
   Web: https://docs.astral.sh/uv/pip/compatibility/
 - Local: `sources/uv/docs/concepts/configuration-files.md`
   Web: https://docs.astral.sh/uv/concepts/configuration-files/
+- Local: `sources/uv/docs/concepts/resolution.md`
+  Web: https://docs.astral.sh/uv/concepts/resolution/
+- Local: `sources/uv/crates/uv-cli/src/lib.rs`
+  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
 -->
