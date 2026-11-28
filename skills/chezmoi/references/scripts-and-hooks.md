@@ -52,7 +52,7 @@ state.
    ```gotemplate
    #!/bin/sh
    # input: {{ include "dconf.ini" | sha256sum }}
-   dconf load / < {{ joinPath .chezmoi.sourceDir "dconf.ini" | quote }}
+   dconf load / < {{ joinPath .chezmoi.sourceDir "dconf.ini" | shellQuote }}
    ```
 
 7. Disable a machine-specific template script by rendering only whitespace:
@@ -169,6 +169,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/configuration-file/interpreters/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-directories/chezmoiscripts.md`
   Web: https://www.chezmoi.io/reference/special-directories/chezmoiscripts/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/shellQuote.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/shellQuote/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/install-packages-declaratively.md`
   Web: https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/install-your-password-manager-on-init.md`

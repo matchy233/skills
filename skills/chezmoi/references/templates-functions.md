@@ -69,7 +69,7 @@ Select the first executable expected after apply:
       (list "nvim" "vim" "vi")
       (list ".local/bin" "bin" "go/bin" ".cargo/bin")
 -}}
-export EDITOR={{ $editor | quote }}
+export EDITOR={{ $editor | shellQuote }}
 ```
 
 Generate a release asset URL for the current platform:
@@ -106,9 +106,7 @@ linux-only content
   can differ from the standalone `jq` command.
 - `quoteList` and `shellQuoteList` return a list, not a string; join the result
   yourself, for example `{{ .args | shellQuoteList | join " " }}`.
-- Use `shellQuote` (POSIX shells) for values interpolated into `sh` scripts;
-  `quote` produces Go-style double-quoted strings that do not protect `$` or
-  backticks.
+- Use `shellQuote` for values interpolated into POSIX shell scripts.
 - `toIni` accepts a dictionary, but INI has no single universal dialect.
 - `toPrettyJson` accepts an optional indent; the default is two spaces.
 

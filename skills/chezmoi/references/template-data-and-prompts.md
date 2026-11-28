@@ -66,7 +66,7 @@ common = ["git", "curl"]
 ```
 
 ```gotemplate
-export EDITOR={{ .shell.editor | quote }}
+export EDITOR={{ .shell.editor | shellQuote }}
 ```
 
 Prompt once and persist typed machine data:
@@ -146,6 +146,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/special-directories/chezmoidata/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/special-files/chezmoidata-format.md`
   Web: https://www.chezmoi.io/reference/special-files/chezmoidata-format/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/shellQuote.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/shellQuote/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/exit.md`
   Web: https://www.chezmoi.io/reference/templates/init-functions/exit/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/init-functions/index.md`
