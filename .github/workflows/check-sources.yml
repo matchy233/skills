@@ -1,0 +1,85 @@
+name: Check documentation sources
+
+on:
+  schedule:
+    - cron: '23 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-documentation-issues
+  cancel-in-progress: false
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061 # v4.2.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+      - name: Check upstream documentation
+        id: report
+        run: node scripts/cli.ts report > "$RUNNER_TEMP/source-report.json"
+
+      - name: Publish source update issues
+        if: ${{ !cancelled() && (steps.report.outcome == 'success' || steps.report.outcome == 'failure') }}
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const { readFileSync } = require('node:fs')
+            const reports = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/source-report.json', 'utf8'))
+            for (const { project, status, message } of reports) {
+              if (status === 'error')
+                core.error(`${project}: ${message}`)
+              else if (status === 'pending')
+                core.info(`${project}: not yet reviewed`)
+              else if (status === 'unchanged')
+                core.info(`${project}: no documentation changes`)
+            }
+
+            const changed = reports.filter(report => report.status === 'changed')
+            if (!changed.length)
+              return
+
+            const repo = context.repo
+            const { issues } = github.rest
+            const label = 'source-update'
+            try {
+              await issues.getLabel({ ...repo, name: label })
+            }
+            catch (error) {
+              if (error.status !== 404)
+                throw error
+              await issues.createLabel({ ...repo, name: label, color: '0366d6' })
+            }
+
+            const openIssues = await github.paginate(issues.listForRepo, {
+              ...repo, state: 'open', per_page: 100,
+            })
+            for (const { project, title, body } of changed) {
+              try {
+                const issue = openIssues.find(issue => !issue.pull_request && issue.title === title)
+                if (!issue) {
+                  await issues.create({ ...repo, title, body, labels: [label] })
+                  continue
+                }
+
+                const existing = { ...repo, issue_number: issue.number }
+                if (issue.body !== body)
+                  await issues.update({ ...existing, body })
+                if (!issue.labels.some(current => current === label || current.name === label))
+                  await issues.addLabels({ ...existing, labels: [label] })
+              }
+              catch (error) {
+                core.setFailed(`${project}: ${error.message}`)
+              }
+            }
