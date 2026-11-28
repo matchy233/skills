@@ -41,7 +41,7 @@ pixi global expose add|remove ...      pixi global shortcut add|remove ...
   skip). Completions land in `$PIXI_HOME/completions/<shell>`; they are
   installed only when the executable is exposed under the same name; sourcing
   them in a shell rc is up to the user.
-- `PIXI_BASE_PATH` can pin the base `PATH` the trampolines see.
+- `PIXI_BASE_PATH` can pin the base `PATH` the trampolines see. In a POSIX shell startup script, use `export PIXI_BASE_PATH=$PATH` at the point you want to capture it.
 
 ## The global manifest
 

@@ -26,7 +26,9 @@ lower ones key by key. `pixi info -vvv` lists the searched locations.
   workspace `.pixi/config.toml` still applies). `--config-file PATH` /
   `PIXI_CONFIG_FILE` replaces them with one file. Use in CI and tests.
 - Edit with `pixi config set|unset|append|prepend|list|edit` (`--global`,
-  `--local` for the workspace, `--shared`). Tables are given as JSON:
+  `--local` for the workspace, `--system`, `--shared`).
+  Without a scope or path flag, `pixi config set` writes the workspace's `.pixi/config.toml` if a workspace is found, or the user config otherwise.
+  Tables are given as JSON:
   `pixi config set exclude-newer '{"cutoff":"7d"}'`; nested keys work
   (`concurrency.solves 1`). Changing global config needs user confirmation.
 - Keys are kebab-case; old snake_case spellings of a few keys still work.
@@ -113,6 +115,10 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/telemetry/
 - Local: `sources/pixi/docs/reference/cli/pixi/config/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/
+- Local: `sources/pixi/docs/reference/cli/pixi/config/set.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/set/
+- Local: `sources/pixi/crates/pixi_cli/src/config.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/config.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/auth/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/auth/
 -->

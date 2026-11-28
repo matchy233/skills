@@ -69,6 +69,8 @@ Details that are easy to get wrong:
 - `pixi update` only re-solves within manifest bounds and writes `pixi.lock`;
   `pixi upgrade` edits the manifest bounds. `pixi add pkg` on an existing
   dependency also bumps it.
+- `pixi upgrade` covers all features by default since v0.56. Naming a Conda package explicitly clears its exact build, build-number and hash pins before solving, while retaining build patterns, `channel`, `file_name`, `url`, and `subdir`.
+- In `pyproject.toml`, `pixi remove --pypi` also edits native `project.dependencies`, or the matching `project.optional-dependencies` and `dependency-groups` with a named `--feature`, alongside applicable Pixi tables.
 - `pixi install --skip pkg` (soft: dependencies still install),
   `--skip-with-deps`, `--only pkg` for partial installs.
 - `pixi run --platform NAME` / `pixi install --platform NAME` pick a declared
@@ -133,6 +135,12 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/update/
 - Local: `sources/pixi/docs/reference/cli/pixi/upgrade.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upgrade/
+- Local: `sources/pixi/crates/pixi_cli/src/upgrade.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/upgrade.rs
+- Local: `sources/pixi/docs/reference/cli/pixi/remove.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/remove/
+- Local: `sources/pixi/crates/pixi_manifest/src/manifests/document.rs`
+  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_manifest/src/manifests/document.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/cache.md`
