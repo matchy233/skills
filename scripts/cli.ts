@@ -7,6 +7,17 @@ import { generated, manual, type GeneratedSkillMeta } from '../meta.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
+interface ReviewedGeneration {
+  sha: string
+  version: string | undefined
+}
+
+type SourceReport = { project: string } & (
+  | { status: 'pending' | 'unchanged', currentSha: string }
+  | { status: 'changed', currentSha: string, title: string, body: string }
+  | { status: 'error', message: string }
+)
+
 function runGit(args: string[], cwd = root): string {
   return execFileSync('git', args, {
     cwd,
@@ -48,7 +59,7 @@ function requireGeneratedProject(
   return [project, generated[project]]
 }
 
-function readReviewedSha(project: string): string | null {
+function readReviewedGeneration(project: string): ReviewedGeneration | null {
   const path = generationPath(project)
   if (!existsSync(path))
     return null
@@ -56,13 +67,17 @@ function readReviewedSha(project: string): string | null {
   const date = generation.match(/^- \*\*Generated:\*\* (\d{4}-\d{2}-\d{2})$/m)?.[1]
   if (!date || new Date(date).toJSON()?.slice(0, 10) !== date)
     return null
-  return generation.match(/^- \*\*Git SHA:\*\* `([^`]+)`$/m)?.[1].trim() || null
+  const sha = generation.match(/^- \*\*Git SHA:\*\* `([^`\r\n]+)`$/m)?.[1].trim()
+  if (!sha)
+    return null
+  const version = generation.match(/^- \*\*Project Version:\*\* `([^`\r\n]+)`$/m)?.[1]
+  return { sha, version }
 }
 
 function listSkills(): void {
   for (const project of Object.keys(generated)) {
     const source = sourceInitialized(project) ? 'initialized' : 'missing'
-    const generation = readReviewedSha(project) ? 'reviewed' : 'pending'
+    const generation = readReviewedGeneration(project) ? 'reviewed' : 'pending'
     console.log(
       `generated ${project} source=${source} generation=${generation}`,
     )
@@ -72,21 +87,39 @@ function listSkills(): void {
     console.log(`manual ${skill}`)
 }
 
-function initProject(projectArgument: string | undefined): void {
-  const [project, meta] = requireGeneratedProject(projectArgument)
+function initializeSource(project: string, meta: GeneratedSkillMeta): void {
   if (sourceInitialized(project))
     throw new Error(`Generated source is already initialized: sources/${project}`)
 
   if (submoduleConfigured(project)) {
-    runGit(['submodule', 'update', '--init', '--recursive', `sources/${project}`])
+    runGit(['submodule', 'update', '--init', '--recursive', '--checkout', `sources/${project}`])
   }
   else {
     if (existsSync(sourcePath(project)))
       throw new Error(`Source directory already exists: sources/${project}`)
     runGit(['submodule', 'add', meta.source, `sources/${project}`])
   }
+}
+
+function initProject(projectArgument: string | undefined): void {
+  const [project, meta] = requireGeneratedProject(projectArgument)
+  initializeSource(project, meta)
   console.log(`Initialized generated source: ${project}`)
   console.log(`Documentation: sources/${project}/${meta.docsPath}`)
+}
+
+function documentationDiff(
+  source: string,
+  docsPath: string,
+  reviewedSha: string,
+  currentSha: string,
+  options: string[],
+): string {
+  const baseline = runGit(['rev-parse', '--verify', '--end-of-options', `${reviewedSha}^{commit}`], source)
+  return runGit([
+    '--literal-pathspecs', 'diff', '--no-color', '--find-renames', ...options,
+    `${baseline}..${currentSha}`, '--', `${docsPath}/`,
+  ], source)
 }
 
 function checkProject(projectArgument: string | undefined): void {
@@ -98,7 +131,7 @@ function checkProject(projectArgument: string | undefined): void {
     )
 
   const currentSha = runGit(['rev-parse', 'HEAD'], source)
-  const reviewedSha = readReviewedSha(project)
+  const reviewedSha = readReviewedGeneration(project)?.sha
   if (!reviewedSha) {
     console.log(`Initial generation pending for ${project}.`)
     console.log(`Current SHA: ${currentSha}`)
@@ -110,28 +143,93 @@ function checkProject(projectArgument: string | undefined): void {
     return
   }
 
-  const diffStat = runGit(
-    ['diff', '--stat', `${reviewedSha}..HEAD`, '--', `${meta.docsPath}/`],
-    source,
-  )
+  const diffStat = documentationDiff(source, meta.docsPath, reviewedSha, currentSha, ['--stat'])
   console.log(`Reviewed SHA: ${reviewedSha}`)
   console.log(`Current SHA: ${currentSha}`)
   console.log('Documentation diff stat:')
   console.log(diffStat || '(no documentation changes)')
 }
 
-function updateProject(projectArgument: string | undefined): void {
-  const [project] = requireGeneratedProject(projectArgument)
-
+function updateSource(project: string, mode: '--merge' | '--checkout'): void {
   runGit([
     'submodule',
     'update',
     '--init',
     '--remote',
-    '--merge',
+    mode,
     `sources/${project}`,
   ])
+}
+
+function updateProject(projectArgument: string | undefined): void {
+  const [project] = requireGeneratedProject(projectArgument)
+  updateSource(project, '--merge')
   checkProject(project)
+}
+
+function markdownCodeBlock(value: string): string {
+  return value.split('\n').map(line => `    ${line}`).join('\n')
+}
+
+function reportProject(project: string, meta: GeneratedSkillMeta): SourceReport {
+  if (!sourceInitialized(project))
+    initializeSource(project, meta)
+  updateSource(project, '--checkout')
+
+  const source = sourcePath(project)
+  const currentSha = runGit(['rev-parse', 'HEAD'], source)
+  const reviewed = readReviewedGeneration(project)
+  if (!reviewed)
+    return { project, status: 'pending', currentSha }
+
+  const diffStat = documentationDiff(source, meta.docsPath, reviewed.sha, currentSha, ['--stat'])
+  if (!diffStat)
+    return { project, status: 'unchanged', currentSha }
+
+  const changedFiles = documentationDiff(source, meta.docsPath, reviewed.sha, currentSha, [
+    '--name-status', '--diff-filter=ADR',
+  ])
+  const currentVersion = runGit(['describe', '--tags', '--always', currentSha], source)
+  const reviewedVersion = reviewed.version ?? runGit([
+    'describe', '--tags', '--always', '--end-of-options', reviewed.sha,
+  ], source)
+  const body = [
+    `Project: \`${project}\``,
+    '',
+    markdownCodeBlock([
+      `Reviewed SHA: ${reviewed.sha}`,
+      `Reviewed version: ${reviewedVersion}`,
+      `Current SHA: ${currentSha}`,
+      `Current version: ${currentVersion}`,
+    ].join('\n')),
+    '',
+    '### Documentation diff stat',
+    '',
+    markdownCodeBlock(diffStat),
+    '',
+    '### Added, removed, and renamed documentation files',
+    '',
+    changedFiles ? markdownCodeBlock(changedFiles) : 'None.',
+    '',
+    '### Agent prompt',
+    '',
+    markdownCodeBlock(`Update skill for ${project}`),
+  ].join('\n')
+  return { project, status: 'changed', currentSha, title: `Source update available: ${project}`, body }
+}
+
+function reportSources(projectArgument: string | undefined): void {
+  const projects = projectArgument ? [requireGeneratedProject(projectArgument)] : Object.entries(generated)
+  const reports = projects.map(([project, meta]): SourceReport => {
+    try {
+      return reportProject(project, meta)
+    }
+    catch (error) {
+      process.exitCode = 1
+      return { project, status: 'error', message: error instanceof Error ? error.message : String(error) }
+    }
+  })
+  console.log(JSON.stringify(reports, null, 2))
 }
 
 function printUsage(): void {
@@ -139,7 +237,8 @@ function printUsage(): void {
   pnpm start list
   pnpm start init <project>
   pnpm start check <project>
-  pnpm start update <project>`)
+  pnpm start update <project>
+  pnpm --silent start report [project]`)
 }
 
 function main(): void {
@@ -149,7 +248,7 @@ function main(): void {
     !command
     || extraArguments.length > 0
     || (command === 'list' && project)
-    || !['list', 'init', 'check', 'update'].includes(command)
+    || !['list', 'init', 'check', 'update', 'report'].includes(command)
   ) {
     printUsage()
     process.exitCode = 1
@@ -162,6 +261,8 @@ function main(): void {
     initProject(project)
   else if (command === 'check')
     checkProject(project)
+  else if (command === 'report')
+    reportSources(project)
   else
     updateProject(project)
 }
