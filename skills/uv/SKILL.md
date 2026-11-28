@@ -1,10 +1,13 @@
 ---
 name: uv
-description: Use when the user mentions uv or uvx, or when Python work involves pyproject.toml with [tool.uv], uv.lock, uv.toml, PEP 723 inline script metadata, dependency groups, workspaces, Python version pinning, private package indexes, or building and publishing Python packages with uv.
+description: Manages Python projects, scripts, tools, Python versions, lockfiles, indexes and package builds with uv. Use when the user mentions uv or uvx, or when Python work involves pyproject.toml with [tool.uv], uv.lock, uv.toml, PEP 723 inline script metadata, dependency groups, workspaces, Python version pinning, private package indexes, or building and publishing Python packages with uv.
 metadata:
   author: Matchy
+  version: "pending owner review"
   source: Generated from https://github.com/astral-sh/uv, scripts located at https://github.com/matchy233/skills
 ---
+
+> The skill is based on uv v0.13.10-1-g9bf01bef7, generated at pending owner review.
 
 # uv
 
