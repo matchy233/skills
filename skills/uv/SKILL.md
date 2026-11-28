@@ -36,7 +36,8 @@ metadata:
   `uv pip check`, `uv python list`.
 - Explain why the chosen interface fits and what state the command changes.
 - Check `uv help <command>` for flags this skill does not list; CLI and settings
-  references are not covered here.
+  references are not covered here. For topics this skill does not cover, start
+  from the official docs index at `https://docs.astral.sh/uv/llms.txt`.
 - Ask for explicit confirmation before: installing or removing Python versions
   (also automatic downloads you can avoid with `--no-python-downloads`),
   `uv tool install/upgrade/uninstall`, `uv python install --default`,
