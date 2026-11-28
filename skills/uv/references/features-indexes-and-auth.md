@@ -91,9 +91,11 @@ forwarded to `huggingface.co` automatically.
 
 ## Index behavior options
 
-- 401/403 on an index stops the `first-index` search; 404 always continues.
+- 401/403 stops the `first-index` search by default, except for 403 from the
+  PyTorch index. A 404 always continues.
   `ignore-error-codes` marks the failing version unavailable instead of aborting.
-- `hash-algorithm` (preview `index-hash-algorithm`) forces one hash algorithm.
+- `hash-algorithm` (preview `index-hash-algorithm`) makes uv fail if a locked
+  distribution from that index does not advertise the required algorithm.
 - Index-level `exclude-newer` / `exclude-newer-package` override the global
   cutoff for that index (needed for indexes lacking `upload-time`).
 

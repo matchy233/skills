@@ -56,10 +56,11 @@ file values. `--no-env-file` / `UV_NO_ENV_FILE=1` disables (and overrides
 ## Preview features
 
 `--preview`, `UV_PREVIEW=1`, or `preview-features = ["name"]` in config
-(`true` for all). A single feature can be enabled with `--preview-features a,b`;
-using a gated feature mostly just warns. Preview behavior may change in any
-release; `--no-preview` disables. Enabling an unknown name only warns. Some
-features act before config loads and cannot be set in config.
+(`true` for all). Use `--preview-features a` for one feature or `a,b` for multiple.
+An explicit opt-in such as passing `pylock.toml` can use a feature with a warning.
+Preview behavior may change in any release. `--no-preview` disables it.
+Enabling an unknown name only warns. Some features act before config loads
+and cannot be enabled there.
 
 ## Storage
 

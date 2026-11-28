@@ -80,13 +80,14 @@ uv version.
   `pytorch-triton-rocm` / `triton-*` where needed) to it.
 - Different accelerator per platform: list sources with
   `marker = "sys_platform == 'linux'"` etc.; non-matching platforms fall back to
-  PyPI. CUDA builds do not exist for macOS.
+  PyPI. CUDA builds do not exist for macOS. PyTorch's ROCm builds are Linux-only.
 - Choose per user via extras: `cpu` and `cu130` extras with the same packages,
   `{ index = "...", extra = "cpu" }` sources, and `conflicts` between the extras.
   Enabling a CUDA extra on macOS fails.
 - GPU extension wheels (flash-attn, deepspeed, ...): Astral GPU indexes,
   `uv add flash-attn --index astral-cu128=https://wheels.astral.sh/simple/cu128/`;
-  match the CUDA and PyTorch versions in the wheel's local version.
+  set `explicit = true` separately to restrict the index to pinned packages.
+  Match the CUDA and PyTorch versions in the wheel's local version.
 - `--torch-backend=auto|cu130|...` (or `UV_TORCH_BACKEND`) selects an index
   automatically but only in the `uv pip` interface.
 
