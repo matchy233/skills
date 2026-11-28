@@ -3,10 +3,13 @@ name: chezmoi
 description: Use when the user explicitly mentions chezmoi, or when dotfile work detects an existing chezmoi source state, .chezmoi files, source-name attributes, templates, scripts, externals, secrets, or multi-machine configuration.
 metadata:
   author: Matchy
+  version: "pending owner review"
   source: Generated from https://github.com/twpayne/chezmoi
 ---
 
 # Chezmoi
+
+> The skill is based on chezmoi v2.74.2-14, generated at pending owner review.
 
 ## Working Rules
 
