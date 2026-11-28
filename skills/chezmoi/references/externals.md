@@ -80,7 +80,9 @@ operations.
   `-R`/`--refresh-externals` forces a refresh where supported.
 - `git-repo` clones when absent and pulls when present, no more frequently than
   `refreshPeriod`; customize with `clone.args` and `pull.args`.
-- `targetPath` lets several entries contribute to the same target directory.
+- `targetPath` lets several entries contribute to the same target directory;
+  it must be a path inside the target directory.
+- `private = true` applies to files and directories.
 - If the external definition is in an ignored directory, its entries are also
   ignored.
 - Externals update during the application update phase. A same-run
