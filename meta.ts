@@ -12,6 +12,10 @@ export const generated: Record<string, GeneratedSkillMeta> = {
     source: 'https://github.com/astral-sh/uv',
     docsPath: 'docs',
   },
+  pixi: {
+    source: 'https://github.com/prefix-dev/pixi',
+    docsPath: 'docs',
+  },
 }
 
 export const manual: string[] = [

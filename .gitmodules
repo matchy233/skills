@@ -4,3 +4,6 @@
 [submodule "sources/uv"]
 	path = sources/uv
 	url = https://github.com/astral-sh/uv
+[submodule "sources/pixi"]
+	path = sources/pixi
+	url = https://github.com/prefix-dev/pixi
