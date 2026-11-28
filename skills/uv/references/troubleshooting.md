@@ -26,10 +26,10 @@ index/credentials, or Python discovery.
 | Wrong environment used, `VIRTUAL_ENV` warning | projects ignore `VIRTUAL_ENV`; `--active` or `UV_PROJECT_ENVIRONMENT` |
 | Packages vanished after `uv sync` | sync is exact; `--inexact`, or add them as dependencies |
 | `uv run --locked` / `--check` fails | lock is stale vs `pyproject.toml`; run `uv lock` (new upstream releases never cause this) |
-| Dependency won't upgrade | locked versions are preferred: `uv lock --upgrade-package x` |
+| Dependency won't upgrade | see [Upgrades](core-lock-and-sync.md#upgrades) |
 | Old version after upgrade or rebuilt local file | `--refresh-package x`, `--reinstall-package x`, or `uv cache clean x`; add `cache-keys` for dynamic metadata |
 | Resolution: no solution | read the chain; try constraints, overrides, `conflicts` (extras/groups), or `environments`; check `requires-python` is within every dependency's range |
-| Resolver picks ancient versions that fail to build | add lower bounds or `constraint-dependencies` |
+| Resolver picks ancient versions that fail to build | see [dependency declarations](features-dependencies.md#which-table) or use `constraint-dependencies` |
 | Project not importable / commands from `[project.scripts]` missing | no `[build-system]`: add one or `tool.uv.package = true` |
 | Tool not found after `uv tool install` | executable dir not on `PATH`; `uv tool dir --bin`, `uv tool update-shell` (ask first) |
 | `uvx` uses old version | cached; `uvx tool@latest` |
@@ -60,7 +60,6 @@ install, when no wheel matches the platform.
 | Cause | Fix |
 | --- | --- |
 | Import error in the build (module missing, e.g. `pip`) | `no-build-isolation-package`, with build dependencies pre-installed; see [advanced-build-isolation-and-cache](advanced-build-isolation-and-cache.md) |
-| An old version of a package is being built | add a lower-bound constraint |
 | Bad build dependency version | `build-constraint-dependencies = ["setuptools!=72.0.0"]` |
 | Package only needed on another platform | limit `environments` |
 | Package unsupported on some Pythons | split with markers (`numpy>=1.23; python_version >= "3.10"` / `numpy<1.23; python_version < "3.10"`) |

@@ -36,9 +36,8 @@ multi   = [ { index = "a", marker = "sys_platform == 'darwin'" },
 tch     = [ { index = "cpu", extra = "cpu" }, { index = "gpu", extra = "gpu" } ]
 ```
 
-- `git+ssh://` and `git+https://` URLs are supported; credentials in them are
-  not persisted by `uv add` unless `--raw`. See
-  [features-indexes-and-auth](features-indexes-and-auth.md).
+- `git+ssh://` and `git+https://` URLs are supported. See
+  [Git authentication](features-indexes-and-auth.md#git).
 - Git LFS is off unless `lfs = true` (or `UV_GIT_LFS`); the `git-lfs` binary
   must be installed or the build fails.
 - Path directories are built and installed as packages, non-editable unless
@@ -84,8 +83,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/projects/config/
 - Local: `sources/uv/docs/concepts/resolution.md`
   Web: https://docs.astral.sh/uv/concepts/resolution/
-- Local: `sources/uv/docs/concepts/authentication/git.md`
-  Web: https://docs.astral.sh/uv/concepts/authentication/git/
 - Local: `sources/uv/docs/concepts/projects/build.md`
   Web: https://docs.astral.sh/uv/concepts/projects/build/
 -->

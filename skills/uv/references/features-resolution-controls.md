@@ -60,8 +60,6 @@ requires-dist = ["numpy>=1.8.1", "six>=1.11.0"]
   `--prerelease-package foo=allow` or `prerelease-package` table.
 - `--fork-strategy requires-python` (default; newest per Python range) or
   `fewest` (fewest versions across platforms, favours older).
-- Existing lock/output/installed versions are preferred; only `--upgrade*`
-  changes them.
 - Order of requirements can change the pip-interface result (uv prioritises
   user order more than pip).
 
@@ -78,12 +76,6 @@ cooldown. Durations are fixed to a timestamp at resolution time and recorded in
 - Applies to registry packages only. Precedence: per-package > per-index >
   global. Disable with `--exclude-newer false` or `UV_EXCLUDE_NEWER=false`.
 - Messages do not mention that files were excluded.
-
-## Lower bounds
-
-`uv add` writes lower bounds; keep them. Without them the resolver backtracks
-to old, often unbuildable releases (see
-[troubleshooting](troubleshooting.md)).
 
 <!--
 Official source references:

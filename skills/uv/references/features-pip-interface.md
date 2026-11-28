@@ -25,8 +25,8 @@ outside the lock.
 
 ## compile and sync semantics
 
-- `compile` prints to stdout unless `-o`. An existing output file's pins are
-  preferred; use `--upgrade-package` / `--upgrade` to move them.
+- For reusing or updating pins in an existing output file, see
+  [Upgrades](core-lock-and-sync.md#upgrades).
 - Defaults differ from pip-tools: no output file unless `-o`, extras stripped
   (`--no-strip-extras` to keep), no index URLs emitted (`--emit-index-url`).
 - Use `--python-platform` and `--python-version` to target a platform and Python

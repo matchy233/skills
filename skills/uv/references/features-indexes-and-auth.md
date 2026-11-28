@@ -76,8 +76,8 @@ forwarded to `huggingface.co` automatically.
 ### Git
 
 - SSH: `git+ssh://git@host/org/repo` (user must be `git`).
-- HTTPS tokens in URLs are not persisted by `uv add` unless `--raw`; set up a
-  Git credential helper instead (for example `gh auth login`, then
+- `uv add` strips credentials from Git URLs unless given `--raw`. Use a
+  Git credential helper for HTTPS (for example `gh auth login`, then
   `gh auth setup-git` when using `--with-token`).
 
 ### TLS

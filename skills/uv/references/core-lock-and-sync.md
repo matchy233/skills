@@ -23,13 +23,13 @@ and sync automatically.
 - A lock is stale when `pyproject.toml` no longer matches it (new dependency,
   or a changed constraint that excludes the locked version). New upstream
   releases never make it stale.
-- Pair `--frozen` with a later `--locked` step once all `pyproject.toml` files
-  are present.
 
 ## Upgrades
 
-Existing locked versions (and locked Git commits) are preferred; they change
-only when constraints exclude them.
+uv prefers versions and Git commits already in `uv.lock`, pins in an existing
+`uv pip compile -o` output file, and installed versions with `uv pip install`.
+Use `--upgrade-package` for a targeted update or `--upgrade` for all packages.
+A new constraint that excludes the prior version can also move it.
 
 ```sh
 uv lock --upgrade                      # everything, within constraints
@@ -53,7 +53,7 @@ is a large change: ask first.
   `--no-group x`, `--all-groups`, `--no-default-groups`.
   `--only-*` also skips the project itself; `--only-group` also drops default
   groups. Exclusion beats inclusion (`--no-group foo --group foo` excludes).
-- Partial installs for Docker layers: `--no-install-project`,
+- Partial installs for [Docker layers](features-integrations.md#docker): `--no-install-project`,
   `--no-install-workspace`, `--no-install-package <name>`. Dependencies of the
   skipped target are still installed. Misuse can leave a broken environment.
 
@@ -85,6 +85,8 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/projects/layout/
 - Local: `sources/uv/docs/concepts/resolution.md`
   Web: https://docs.astral.sh/uv/concepts/resolution/
+- Local: `sources/uv/docs/pip/compile.md`
+  Web: https://docs.astral.sh/uv/pip/compile/
 - Local: `sources/uv/docs/guides/integration/docker.md`
   Web: https://docs.astral.sh/uv/guides/integration/docker/
 - Local: `sources/uv/docs/guides/integration/pre-commit.md`

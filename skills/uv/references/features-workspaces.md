@@ -65,8 +65,7 @@ directory. To test one member on a Python version the rest do not support, use
 
 ## Docker layers
 
-Use `uv sync --frozen --no-install-workspace` before copying sources and
-`uv sync --locked` after. See [features-integrations](features-integrations.md).
+See [Docker layers](features-integrations.md#docker) for partial workspace installs.
 
 <!--
 Official source references:

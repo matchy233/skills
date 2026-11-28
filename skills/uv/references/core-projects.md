@@ -62,7 +62,7 @@ otherwise. See [features-python-versions](features-python-versions.md).
 ## Key Points
 
 - `uv add -r requirements.txt -c constraints.txt` imports requirements while
-  keeping previously locked versions. Use `--dev -r ...` or `--group name -r ...`
+  honoring the supplied constraints. Use `--dev -r ...` or `--group name -r ...`
   for dev groups; strip `-r` lines from `requirements-dev.in` first.
 - Local `requirements` paths and Git URLs are converted to `tool.uv.sources`.
 - Dependencies and groups are covered in

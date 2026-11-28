@@ -22,7 +22,6 @@ CLI flag > environment variable > project config > user config > system config.
   `pyproject.toml` format.
 - Merging: scalars take the higher-precedence value; arrays are concatenated
   with project values first.
-- `uv tool` commands read only user and system config.
 - `--no-config` disables discovery (and `.python-version` discovery);
   `--config-file path/to/uv.toml` replaces all discovered files.
 - `[tool.uv.pip]` configures only `uv pip` commands, with pip-style names; the
