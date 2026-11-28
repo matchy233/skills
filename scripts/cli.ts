@@ -52,10 +52,11 @@ function readReviewedSha(project: string): string | null {
   const path = generationPath(project)
   if (!existsSync(path))
     return null
-  const match = readFileSync(path, 'utf8').match(
-    /^- \*\*Git SHA:\*\* `([^`]+)`$/m,
-  )
-  return match?.[1] ?? null
+  const generation = readFileSync(path, 'utf8')
+  const date = generation.match(/^- \*\*Generated:\*\* (\d{4}-\d{2}-\d{2})$/m)?.[1]
+  if (!date || new Date(date).toJSON()?.slice(0, 10) !== date)
+    return null
+  return generation.match(/^- \*\*Git SHA:\*\* `([^`]+)`$/m)?.[1].trim() || null
 }
 
 function listSkills(): void {
