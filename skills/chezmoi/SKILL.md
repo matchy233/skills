@@ -3,11 +3,11 @@ name: chezmoi
 description: Manages dotfiles with chezmoi source state, templates, scripts, externals, secrets and multi-machine configuration. Use when the user explicitly mentions chezmoi, or when dotfile work detects an existing chezmoi source state, .chezmoi files, source-name attributes, templates, scripts, externals, secrets, or multi-machine configuration.
 metadata:
   author: Matchy
-  version: "pending owner review"
+  version: "2026.11.28"
   source: Generated from https://github.com/twpayne/chezmoi, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on chezmoi v2.74.2-14, generated at pending owner review.
+> The skill is based on chezmoi v2.74.2-14, generated at 2026-11-28.
 
 # Chezmoi
 
