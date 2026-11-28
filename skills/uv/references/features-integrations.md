@@ -66,7 +66,8 @@ uv version.
   (writes to the user's kernel directory: ask first). Then `!uv add pkg`
   (persists) or `!uv pip install pkg` (env only).
 - Without a kernel, `!uv pip install` goes to Jupyter's own environment;
-  `uv venv --seed` makes `%pip` target the project env.
+  for `%pip` in the project env, create it with `uv venv --seed`. For a non-empty
+  `.venv`, uv errors or prompts to replace it. Ask before using `--clear` or accepting the prompt.
 - VS Code needs `ipykernel` in the environment; add `uv` as a dev dependency to
   call it from the notebook.
 - Ad hoc: `uvx jupyter lab`.
@@ -103,4 +104,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/integration/pytorch/
 - Local: `sources/uv/docs/concepts/cache.md`
   Web: https://docs.astral.sh/uv/concepts/cache/
+- Local: `sources/uv/crates/uv-cli/src/lib.rs`
+  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
 -->

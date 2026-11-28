@@ -69,7 +69,7 @@ features act before config loads and cannot be set in config.
 | Managed Pythons | `~/.local/share/uv/python` / `%APPDATA%\uv\data\python` | `uv python dir` |
 | Tools | `~/.local/share/uv/tools` | `uv tool dir` |
 | Executables (tools, Pythons) | `~/.local/bin` | `uv tool dir --bin`, `uv python dir --bin` |
-| Credentials store | state dir `credentials/credentials.toml` | |
+| Credentials store (plaintext by default) | state dir `credentials/credentials.toml` | |
 | Project venv | `.venv` next to `pyproject.toml` | |
 | Script venvs | in the cache | |
 
@@ -96,4 +96,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/reference/policies/versioning/
 - Local: `sources/uv/docs/guides/integration/docker.md`
   Web: https://docs.astral.sh/uv/guides/integration/docker/
+- Local: `sources/uv/docs/concepts/authentication/http.md`
+  Web: https://docs.astral.sh/uv/concepts/authentication/http/
 -->
