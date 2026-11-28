@@ -39,6 +39,9 @@ metadata:
   secret handling cannot be validated.
 - Remember: conda packages solve first, PyPI second; the lock covers every
   platform and environment; tasks run in `deno_task_shell`, not bash.
+- For topics this skill does not cover, start from the official docs index at
+  `https://pixi.prefix.dev/latest/llms.txt`. Do not load `llms-full.txt`; it is
+  about 1 MB.
 
 ## Core References
 
