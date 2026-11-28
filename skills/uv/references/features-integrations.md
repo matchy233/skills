@@ -1,6 +1,6 @@
 ---
 name: features-integrations
-description: Applies uv in Docker, GitHub Actions, pre-commit, Jupyter, and PyTorch/GPU projects: lock-aware layer caching, CI flags, kernel setup, accelerator-specific indexes with markers or extras.
+description: Applies uv in Docker, GitHub Actions, Jupyter, and PyTorch/GPU projects: lock-aware layer caching, CI flags, kernel setup, accelerator-specific indexes with markers or extras.
 ---
 
 # Integrations
@@ -48,14 +48,6 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked
 - Private Git dependencies: store a PAT as a secret, `gh auth login --with-token`,
   then `gh auth setup-git`.
 - Publishing: see [features-build-and-publish](features-build-and-publish.md).
-- Non-ephemeral self-hosted runners: keep the cache inside the workspace and
-  clean it in a post-job hook.
-
-## pre-commit
-
-`astral-sh/uv-pre-commit` hooks: `uv-lock`, `uv-export`, `pip-compile` (set
-`args: [requirements.in, -o, requirements.txt]` and `files`). Set `rev` to the
-uv version.
 
 ## Jupyter
 
@@ -68,9 +60,6 @@ uv version.
 - Without a kernel, `!uv pip install` goes to Jupyter's own environment;
   for `%pip` in the project env, create it with `uv venv --seed`. For a non-empty
   `.venv`, uv errors or prompts to replace it. Ask before using `--clear` or accepting the prompt.
-- VS Code needs `ipykernel` in the environment; add `uv` as a dev dependency to
-  call it from the notebook.
-- Ad hoc: `uvx jupyter lab`.
 
 ## PyTorch and GPU
 
@@ -97,8 +86,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/integration/docker/
 - Local: `sources/uv/docs/guides/integration/github.md`
   Web: https://docs.astral.sh/uv/guides/integration/github/
-- Local: `sources/uv/docs/guides/integration/pre-commit.md`
-  Web: https://docs.astral.sh/uv/guides/integration/pre-commit/
 - Local: `sources/uv/docs/guides/integration/jupyter.md`
   Web: https://docs.astral.sh/uv/guides/integration/jupyter/
 - Local: `sources/uv/docs/guides/integration/pytorch.md`

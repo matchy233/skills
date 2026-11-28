@@ -70,7 +70,7 @@ metadata:
 | [Resolution controls](references/features-resolution-controls.md) | Constraints, overrides, exclusions, dependency metadata, environments, strategies, `exclude-newer`. |
 | [Build and publish](references/features-build-and-publish.md) | `uv build`, `uv_build` backend, version bumps, `uv publish`, Trusted Publishing. |
 | [pip interface](references/features-pip-interface.md) | `uv venv`, `uv pip compile/sync/install`, environment discovery, differences from pip. |
-| [Integrations](references/features-integrations.md) | Docker layers, GitHub Actions, pre-commit, Jupyter, PyTorch and GPU indexes. |
+| [Integrations](references/features-integrations.md) | Docker layers, GitHub Actions, Jupyter, PyTorch and GPU indexes. |
 
 ## Advanced and Troubleshooting
 
