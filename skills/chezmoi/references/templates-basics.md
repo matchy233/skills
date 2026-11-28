@@ -76,7 +76,7 @@ Reuse a named template with structured context:
 
 ```gotemplate title=".chezmoitemplates/alacritty"
 font:
-  family: {{ .font | quote }}
+  family: {{ .font | toYaml | trimSuffix "\n" }}
   size: {{ .size }}
 ```
 
@@ -132,6 +132,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/directives/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/index.md`
   Web: https://www.chezmoi.io/reference/templates/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/functions/toYaml.md`
+  Web: https://www.chezmoi.io/reference/templates/functions/toYaml/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/templating.md`
   Web: https://www.chezmoi.io/user-guide/templating/
 -->

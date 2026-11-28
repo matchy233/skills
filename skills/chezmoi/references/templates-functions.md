@@ -178,8 +178,8 @@ linux-only content
 - `abortEmpty` stops all rendering and returns an empty string, including when
   called within `includeTemplate`.
 - `warnf` writes a prefixed message to stderr and returns an empty string.
-- `debugf` does the same with a `debug:` prefix, but only when `--verbose` is
-  set; use it for template tracing that should stay quiet by default.
+- `debugf` uses the `chezmoi: debug:` prefix and prints only with `--verbose`.
+  Use it for template tracing that should stay quiet by default.
 - `getRedirectedURL` depends on current network and server state.
 
 ### Retrieve GitHub data
