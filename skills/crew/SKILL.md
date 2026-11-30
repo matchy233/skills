@@ -67,8 +67,10 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 
 1. Check provider/model availability per the host adapter (`references/t3.md` or
    `references/paseo.md`). Check every target in `playbook.yaml > agents` exists with
-   those options. A missing required target: stop and tell the user. Never swap in another
-   model unasked; `autopilot` is the only standing permission (section 3, item 4).
+   those options. A missing required target: stop and tell the user. Don't swap in another
+   model unasked. The exceptions are the fallbacks this file names (the general pool order
+   in section 2; Sonnet 5.5 high for the critic and final reviewer when Gemini Argon is out,
+   section 3, item 4; the Pi fallback below) and the standing permission of `autopilot`.
    Without `autopilot`, don't check or start `plan_verdict`, `verdict_fable` or
    `verdict_astra`. Under `autopilot`, a missing one is marked skipped and the run goes on.
    On T3 Code without a Pi provider, run `lane_other` and the integrator on Gemini
@@ -135,13 +137,16 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    `references/paseo.md`.)
 4. A child that failed: a Fable or Astra verdict failing on quota, usage, rate limits or
    an unavailable provider → mark it skipped and go on (never replace it with another
-   expensive model). Otherwise start it once more on the same target; a second failure
-   stops the run with a report (general-pool children follow section 2 instead). Under
-   `autopilot`, a child of any other role failing on quota, usage or rate limits is
-   instead restarted on another available target for the
-   same role (the next general-pool member, a matching Paseo profile, or another
-   `playbook.yaml` target), with its branch and run-dir state intact; log the switch in
-   `decisions.md` and list it in the report.
+   expensive model). `plan_critic` or `final_reviewer` failing because Gemini Argon is out
+   of quota, usage or rate limits (or unavailable at start) → start it on Claude Sonnet 5.5
+   high with the same role file, without asking and never on Fable; log the switch in
+   `decisions.md` and keep that role on Sonnet for the rest of the run. Otherwise start
+   it once more on the same target; a second failure stops the run with a report
+   (general-pool children follow section 2 instead). Under `autopilot`, a child of any
+   other role failing on quota, usage or rate limits is instead restarted on another
+   available target for the same role (the next general-pool member, a matching Paseo
+   profile, or another `playbook.yaml` target), with its branch and run-dir state intact;
+   log the switch in `decisions.md` and list it in the report.
 5. The request is frozen once `plan` starts. A new requirement from the user after that
    goes to `followups.md` in the run dir (their words, date, one line on what it would
    change) and becomes the next crew run. Fold it into this run only if the user says it
