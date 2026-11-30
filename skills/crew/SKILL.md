@@ -91,9 +91,9 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
   `repo` and `run_dir`; `n`, `n_next`, `n_prev`, `k`, `k_prev`, `base_sha`, `head`,
   `prev_head`, `lane`, `LANE` (upper case), `kind`, `owns`, `done_check`, `slug`,
   `integration_branch` = `crew/<slug>`, `lane_list`, `out_file`, `name`, `target` =
-  `plan` or the head sha); keep `{{#if}}` parts only when they apply (`verdict.md`: `plan`
-  for the plan check, `code` for a code verdict). Children get no history: everything they need is
-  in the task and the run dir.
+  `plan` or the head sha); keep `{{#if}}` parts only when they apply (`verdict.md`:
+  `plan` for the plan check, `code` for a code verdict). Children get no history:
+  everything they need is in the task and the run dir.
 - Use the host adapter (`references/t3.md` or `references/paseo.md`) to launch, follow up,
   and close children. Title format: `crew <slug>: <step> [<lane>|v<n>|r<k>]`.
   - Lanes use a dedicated worktree; everything else runs in the main checkout.
@@ -124,8 +124,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    completion_lines`). A child that cannot write the run dir (Codex in a worktree, a
    Paseo `plan_mode` reviewer or verdict) returns its output as the final reply (on
    Paseo, read the full text with `get_agent_activity` if the finish report truncated
-   it); save it to the file it should have been. No completion line: start the step once more; missing again: stop and
-   report.
+   it); save it to the file it should have been. No completion line: start the step
+   once more; missing again: stop and report.
 2. Critic and reviewer steps must stay read-only: `git rev-parse HEAD` and
    `git status --porcelain` (outside `brain/`) unchanged in the main checkout. If not,
    stop and tell the user; don't discard their changes.
@@ -137,8 +137,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    an unavailable provider → mark it skipped and go on (never replace it with another
    expensive model). Otherwise start it once more on the same target; a second failure
    stops the run with a report (general-pool children follow section 2 instead). Under
-   `autopilot`, a child of any other role failing on
-   quota, usage or rate limits is instead restarted on another available target for the
+   `autopilot`, a child of any other role failing on quota, usage or rate limits is
+   instead restarted on another available target for the
    same role (the next general-pool member, a matching Paseo profile, or another
    `playbook.yaml` target), with its branch and run-dir state intact; log the switch in
    `decisions.md` and list it in the report.
@@ -154,9 +154,9 @@ interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
 - n = 4 → settle anyway.
 
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
-planner rejected, and your ruling with a reason. Gemini's side wins by default; the planner's
-wins only when its failure scenario is concrete and you confirmed it in the code. You may
-overrule both. Write `plan-final.md` = the last plan with the rulings applied, then one
+planner rejected, and your ruling with a reason. Gemini's side wins by default; the
+planner's wins only when its failure scenario is concrete and you confirmed it in the code.
+You may overrule both. Write `plan-final.md` = the last plan with the rulings applied, then one
 brief per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against,
 its steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
 the same way with one builder. With `gate`, show the user `plan-final.md` and wait.
@@ -167,8 +167,8 @@ the same way with one builder. With `gate`, show the user `plan-final.md` and wa
 `plan-final.md` and the lane briefs yourself, and build; don't ask for a second verdict.
 
 **Build**. One child per lane in its own worktree, target strictly by kind: `ui` →
-`lane_ui`, `logic` → `lane_logic`, `docs` → `lane_docs`, `other` → `lane_other`. Lanes without `needs` start
-together; the rest start when their `needs` are READY.
+`lane_ui`, `logic` → `lane_logic`, `docs` → `lane_docs`, `other` → `lane_other`. Lanes
+without `needs` start together; the rest start when their `needs` are READY.
 
 **Collect** (you), per lane. A hand-over is a claim. Check:
 - the head in the READY line exists: `git rev-parse --verify <head>`;
@@ -213,8 +213,8 @@ too in the same pass.
 **Report** (you). Write `report.md` and send the same as your final message, in the
 user's language: outcome (shipped / open issues) against `done.md`, the branch
 `crew/<slug>` and its head, what each lane built, where you overruled a child and why,
-skipped steps (e.g. a verdict out of quota), check results, follow-ups, the run dir path, and
-the child thread links / agent IDs. Don't push or open a PR unless the request asked for
+skipped steps (e.g. a verdict out of quota), check results, follow-ups, the run dir path,
+and the child thread links / agent IDs. Don't push or open a PR unless the request asked for
 it. Append a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
 
 **Close**. Follow the host adapter's Close step (settle/archive every child, remove each
