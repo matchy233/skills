@@ -3,7 +3,7 @@ name: crew
 description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Opus 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Argon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.11.30"
+  version: "2026.11.30-1"
   source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
@@ -142,6 +142,11 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    same role (the next general-pool member, a matching Paseo profile, or another
    `playbook.yaml` target), with its branch and run-dir state intact; log the switch in
    `decisions.md` and list it in the report.
+5. The request is frozen once `plan` starts. A new requirement from the user after that
+   goes to `followups.md` in the run dir (their words, date, one line on what it would
+   change) and becomes the next crew run. Fold it into this run only if the user says it
+   blocks this run: then it goes into `request.md` (and `done.md` if it changes the finish
+   line) and into the next plan revision, counted against the planner limit.
 
 ## 4. The steps
 
@@ -213,9 +218,9 @@ too in the same pass.
 **Report** (you). Write `report.md` and send the same as your final message, in the
 user's language: outcome (shipped / open issues) against `done.md`, the branch
 `crew/<slug>` and its head, what each lane built, where you overruled a child and why,
-skipped steps (e.g. a verdict out of quota), check results, follow-ups, the run dir path,
-and the child thread links / agent IDs. Don't push or open a PR unless the request asked for
-it. Append a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
+skipped steps (e.g. a verdict out of quota), check results, follow-ups (including every
+entry in `followups.md`), the run dir path, and the child thread links / agent IDs. Don't
+push or open a PR unless the request asked for it. Append a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
 
 **Close**. Follow the host adapter's Close step (settle/archive every child, remove each
 lane worktree and delete the lane branches `crew/<slug>/<lane>`; keep `crew/<slug>`).

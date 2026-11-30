@@ -153,5 +153,5 @@ steps:
 
   - id: report
     by: orchestrator
-    writes: [report.md]                        # also the final chat message
+    writes: [report.md]                        # also the final chat message; lists followups.md
     then: close                                # settle/archive children, remove lane worktrees
