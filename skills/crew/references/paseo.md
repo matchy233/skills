@@ -14,6 +14,9 @@ Adapted from `voxyz-ai/copybook-skills` (`coordinator/references/paseo.md`).
   (another provider can mean another account or permission mode).
 - **Permission mode:** use the profile's `modeId` as saved. With no profile, default to
   full-access: Claude `bypassPermissions`, Codex `full-access`, Antigravity `full-access`.
+  Pi has no modes: omit `modeId`; Pi model ids carry their vendor (`pi/deepseek/deepseek-flash`,
+  `pi/moonshotai-cn/kimi-k2.7-code`) and the playbook's `thinking` goes to `thinkingOptionId`.
+  Fable and Astra verdicts run read-only: Claude `plan`, Codex `plan_mode`.
   Never raise a running lane's mode to get past a prompt.
 - **Account:** a second Claude account is a custom provider in `~/.paseo/config.json`
   (e.g. `claude-tesla` extending `claude` with `CLAUDE_CONFIG_DIR`). Never edit

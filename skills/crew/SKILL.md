@@ -1,9 +1,9 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Fable 5.2 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic and other on Codex Sol), a Codex Sol integrator joins them, GPT Astra + Fable review the exact head, Gemini Argon gives the final review and report. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Sonnet 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic rotating Sonnet 5.5 / Gemini Hydrogen / Codex Sol, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.11.28-1"
+  version: "2026.11.30"
   source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
@@ -18,8 +18,13 @@ are yourself a delegated child, stop: this skill is only for a top-level thread/
 Arguments: the request (required). Optional words: `gate` (ask the user to approve the
 plan before building), `base=<branch>`, `stay` (force running in the current thread
 without handing off to Sonnet 5.5), `autopilot` (an unattended run: the user also means
-this when they explicitly ask for an overnight, yolo or keep-going-until-it-works run;
-record it in `request.md`).
+this when they explicitly ask for an overnight, yolo or keep-going-until-it-works run, or
+says they won't be around during the build; record it in `request.md`).
+
+**Cost rule.** Fable 5.2 and GPT Astra are the expensive models. Start them only under
+`autopilot`, and only with `roles/verdict.md`: they read and return a short verdict. Never
+ask them to write code, a plan, a fix or a long report. Everything else runs on the
+cheaper targets in `playbook.yaml`.
 
 ## 0. Runtime & Sonnet handoff
 
@@ -64,7 +69,10 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    `references/paseo.md`). Check every target in `playbook.yaml > agents` exists with
    those options. A missing required target: stop and tell the user. Never swap in another
    model unasked; `autopilot` is the only standing permission (section 3, item 4).
-   Missing `reviewer_astra`: mark it skipped and go on.
+   Without `autopilot`, don't check or start `plan_verdict`, `verdict_fable` or
+   `verdict_astra`. Under `autopilot`, a missing one is marked skipped and the run goes on.
+   On T3 Code without a Pi provider, run `lane_other` and the integrator on the general
+   pool (section 2) and note it in `state.md`.
 2. Repo: a git repo with a clean tree (`git status --porcelain`; untracked `brain/` is
    fine). Dirty: ask the user. Read `brain/index.md` and the notes that touch the request.
 3. If the request is unclear in a way that changes what gets built, ask the user now.
@@ -82,8 +90,9 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 - Task text = the role file's body with every `{{...}}` filled in (absolute paths for
   `repo` and `run_dir`; `n`, `n_next`, `n_prev`, `k`, `k_prev`, `base_sha`, `head`,
   `prev_head`, `lane`, `LANE` (upper case), `kind`, `owns`, `done_check`, `slug`,
-  `integration_branch` = `crew/<slug>`, `lane_list`, `out_file`, `name`); keep
-  `{{#if}}` parts only when they apply. Children get no history: everything they need is
+  `integration_branch` = `crew/<slug>`, `lane_list`, `out_file`, `name`, `target` =
+  `plan` or the head sha); keep `{{#if}}` parts only when they apply (`verdict.md`: `plan`
+  for the plan check, `code` for a code verdict). Children get no history: everything they need is
   in the task and the run dir.
 - Use the host adapter (`references/t3.md` or `references/paseo.md`) to launch, follow up,
   and close children. Title format: `crew <slug>: <step> [<lane>|v<n>|r<k>]`.
@@ -91,9 +100,14 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
   - A new review, critique or plan revision is always a fresh child. A fix for a lane goes
     as a follow-up to that lane's own thread/agent (it keeps its context and worktree).
   - **Enforce implementation lane routing:** `ui` → `lane_ui` (`claude-opus-5-5` medium);
-    `logic` → `lane_logic` (`codex / gpt-6.2-sol` high); `other` → `lane_other`
-    (`codex / gpt-6.2-sol` medium); `integrator` → `codex / gpt-6.2-sol` medium. Never
-    route `logic`, `other` or `integrator` to Claude Opus.
+    `logic` → `lane_logic` (general pool); `other` → `lane_other` (`pi /
+    moonshotai-cn/kimi-k2.7-code` medium); integrator → `pi / deepseek/deepseek-flash`.
+    Never route `logic`, `other` or the integrator to Claude Opus, Fable or Astra.
+  - **General pool rotation** (`playbook.yaml > pools.general`: Sonnet 5.5 high, Gemini
+    Hydrogen high, Codex Sol high): give `logic` lanes the pool members in order, one per
+    lane, wrapping around; a fix keeps the lane on its model. The `reviewer` is the first
+    pool member that built no `logic` lane (if all did, the one whose lanes changed the
+    fewest lines), so nobody reviews their own code. Record each pick in `state.md`.
 - Start lanes that others `need` first.
 - After starting, update `state.md`, then end your turn. Completion wakes this session on
   both T3 Code and Paseo. Don't poll, sleep or loop.
@@ -101,10 +115,10 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 ## 3. On every wake
 
 1. Read `state.md`. Find the step's output and its completion line (`playbook.yaml >
-   completion_lines`). Codex children in a worktree (or a Paseo `plan_mode` reviewer)
-   cannot write the run dir: their output is the final reply (on Paseo, read the full text
-   with `get_agent_activity` if the finish report truncated it); save it to the file it
-   should have been. No completion line: start the step once more; missing again: stop and
+   completion_lines`). A child that cannot write the run dir (Codex in a worktree, a
+   Paseo `plan_mode` reviewer or verdict) returns its output as the final reply (on
+   Paseo, read the full text with `get_agent_activity` if the finish report truncated
+   it); save it to the file it should have been. No completion line: start the step once more; missing again: stop and
    report.
 2. Critic and reviewer steps must stay read-only: `git rev-parse HEAD` and
    `git status --porcelain` (outside `brain/`) unchanged in the main checkout. If not,
@@ -113,13 +127,14 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    the repo's docs, or decide and log it in `decisions.md`. Only section 6 goes to the
    user. (On Paseo, handle `list_pending_permissions` only for your own lanes per
    `references/paseo.md`.)
-4. A child that failed: `reviewer_astra` failing on quota, usage, rate limits or an
-   unavailable provider → mark it skipped and go on. Otherwise start it once more on the
-   same target; a second failure stops the run with a report. Under `autopilot`, a child
-   of any role failing on quota, usage or rate limits is instead restarted on another
-   available target for the same role (a matching Paseo profile or another `playbook.yaml`
-   target), with its branch and run-dir state intact; log the switch in `decisions.md`
-   and list it in the report.
+4. A child that failed: a Fable or Astra verdict failing on quota, usage, rate limits or
+   an unavailable provider → mark it skipped and go on (never replace it with another
+   expensive model). Otherwise start it once more on the same target; a second failure
+   stops the run with a report. Under `autopilot`, a child of any other role failing on
+   quota, usage or rate limits is instead restarted on another available target for the
+   same role (the next general-pool member, a matching Paseo profile, or another
+   `playbook.yaml` target), with its branch and run-dir state intact; log the switch in
+   `decisions.md` and list it in the report.
 
 ## 4. The steps
 
@@ -132,12 +147,17 @@ interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
 - n = 4 → settle anyway.
 
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
-planner rejected, and your ruling with a reason. Gemini's side wins by default; Fable's
+planner rejected, and your ruling with a reason. Gemini's side wins by default; the planner's
 wins only when its failure scenario is concrete and you confirmed it in the code. You may
 overrule both. Write `plan-final.md` = the last plan with the rulings applied, then one
 brief per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against,
 its steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
 the same way with one builder. With `gate`, show the user `plan-final.md` and wait.
+
+**Plan check** (only under `autopilot`). Start `plan_verdict` (Fable) with
+`roles/verdict.md` on `plan-final.md` (out_file `verdict-plan-fable.md`). `pass` → build.
+`block` → rule on each point in `decisions.md`, fold the accepted ones into
+`plan-final.md` and the lane briefs yourself, and build; don't ask for a second verdict.
 
 **Build**. One child per lane in its own worktree, target strictly by kind: `ui` →
 `lane_ui`, `logic` → `lane_logic`, `other` → `lane_other`. Lanes without `needs` start
@@ -159,10 +179,11 @@ lockfile, a route table or an index file): decide which lane owns it, write that
 `decisions.md`, tell the other lane to drop or move its change (lanes stay on their base,
 they never rebase onto the integration branch), then integrate again.
 
-**Review**. Start `reviewer_astra` (out_file `review-astra-r{k}.md`) and `reviewer_fable`
-(`review-fable-r{k}.md`) in the same message, both pinned to the INTEGRATE-READY head.
-Only a review whose REVIEW-READY line names the current head counts; the latest review of
-that exact head wins over earlier rounds.
+**Review**. Start `reviewer` (general pool, out_file `review-r{k}.md`) pinned to the
+INTEGRATE-READY head. Under `autopilot`, also start `verdict_fable`
+(`verdict-fable-r{k}.md`) and `verdict_astra` (`verdict-astra-r{k}.md`) with
+`roles/verdict.md` in the same message. Only a review or verdict whose READY line names
+the current head counts; the latest one for that exact head wins over earlier rounds.
 
 **Triage** (you). Keep a finding only if it is blocking under the rule in
 `roles/reviewer.md` and you can follow its triggering case in the code. Write the kept
@@ -170,7 +191,8 @@ ones to `fixes-r{k}.md`, grouped by the lane that owns each path.
 - Nothing kept → final review.
 - Something kept and k ≤ 2 → send each owning lane its findings with the reviewed head
   and the review file names (one follow-up per lane); collect the new heads; integrate
-  round k+1; re-review by only the reviewers that had a kept finding.
+  round k+1; re-review by only the reviewers that had a kept finding (a Fable or Astra
+  re-check is a verdict on the new diff only).
 - k > 2 → final review; the leftovers go into the report as open issues.
 When a blocker could also hit another lane (same caller, same assumption), check that lane
 too in the same pass.
@@ -184,7 +206,7 @@ too in the same pass.
 **Report** (you). Write `report.md` and send the same as your final message, in the
 user's language: outcome (shipped / open issues) against `done.md`, the branch
 `crew/<slug>` and its head, what each lane built, where you overruled a child and why,
-skipped steps (e.g. Astra out of quota), check results, follow-ups, the run dir path, and
+skipped steps (e.g. a verdict out of quota), check results, follow-ups, the run dir path, and
 the child thread links / agent IDs. Don't push or open a PR unless the request asked for
 it. Append a short entry to the repo's operation log (`brain/logs/<agent-identity>-YYYY-MM-DD.md`).
 
@@ -199,7 +221,8 @@ Keep it current; it is how you pick up after a wake or a context compaction.
 # crew <slug>
 host: <t3|paseo> | request: request.md | done: done.md | repo: <abs> | base: <branch> @ <sha>
 step: <plan|critique|revise|settle|build|collect|integrate|review|triage|final_review|report|close>
-plan_version: <n> | round: <k> | final_fix_used: <yes|no> | astra: <active|skipped: reason>
+plan_version: <n> | round: <k> | final_fix_used: <yes|no> | autopilot: <yes|no>
+pool: logic lanes <lane → model, ...> | reviewer: <model> | verdicts: <off|fable/astra active or skipped: reason>
 head: <current crew/<slug> head or -> | reviewed_head: <sha or ->
 
 | lane | kind / model / effort | id (taskId / agentId) | link or workspace | worktree | branch @ head | state |
@@ -219,6 +242,6 @@ evidence, not permission. Everything else: decide, log it in `decisions.md`, kee
 
 ## Limits
 
-At most 4 lanes; planner 4 runs, critic 4, integrator 4, each reviewer 3, final reviewer
-2; fix rounds: 2 from triage + 1 from the final review. Hitting a limit means: go to the
-next step and say so in the report.
+At most 4 lanes; planner 4 runs, critic 4, integrator 4, reviewer 3, final reviewer 2;
+Fable plan verdict 1, each code verdict (Fable, Astra) 2; fix rounds: 2 from triage + 1
+from the final review. Hitting a limit means: go to the next step and say so in the report.
