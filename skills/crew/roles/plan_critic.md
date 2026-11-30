@@ -14,8 +14,8 @@ This is a re-check: check only your earlier points and what changed.
 - The sections listed under "Changed sections" in `response-v{{n_prev}}.md`, and what
   `git diff --no-index --word-diff {{run_dir}}/plan-v{{n_prev}}.md {{run_dir}}/plan-v{{n}}.md`
   shows. Run the checks below on those sections only.
-- A new point on an unchanged section is allowed only as a `must` with a concrete failure
-  (input → wrong result).
+- A new point on an unchanged section is allowed only as a `must-design` with a concrete
+  failure (input → wrong result).
 {{/if}}
 Check, in this order:
 1. Does the plan do what the request asks and reach every item in done.md? Anything missing?
@@ -33,11 +33,20 @@ Check, in this order:
    - Does each lane have a `done` check that really proves it works?
 5. Is it in a good order, with steps small enough to check one at a time?
 
-Write `{{run_dir}}/critique-v{{n}}.md`: a numbered list, each point with `must` or `should`,
-the plan section it hits, and the change you want. `agree` means no `must` points are left
-and you would build this plan as written. The last line, at the start of a line, exactly one of:
+Write `{{run_dir}}/critique-v{{n}}.md`: a numbered list, each point with its label, the plan
+section it hits, and the change you want. Labels:
+- `must-design`: the plan would build the wrong thing, miss a requirement, or fail; it
+  needs the planner.
+- `must-text`: wording, numbering or cross-references that must be fixed but change no
+  design; the orchestrator fixes these itself.
+- `should`: an improvement that doesn't block.
+
+`revise` only when at least one `must-design` point is open; otherwise `agree` (open
+`must-text` and `should` points don't block). The last line, at the start of a line,
+exactly one of:
 
     CRITIQUE-READY v{{n}} agree
     CRITIQUE-READY v{{n}} revise
 
-Write only that file. Final reply: the verdict and the number of must/should points.
+Write only that file. Final reply: the verdict and the number of must-design, must-text
+and should points.

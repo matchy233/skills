@@ -51,7 +51,7 @@ agents:
 # Every output ends with one completion line, at the start of a line.
 completion_lines:
   plan:        "PLAN-READY v<n>"
-  critique:    "CRITIQUE-READY v<n> agree|revise"
+  critique:    "CRITIQUE-READY v<n> agree|revise"   # revise only with an open must-design point
   lane:        "<LANE>-READY <branch> <head>"
   integrate:   "INTEGRATE-READY <head>  |  INTEGRATE-CONFLICT <lane>"
   review:      "REVIEW-READY <name> <head> merge|no-merge"
@@ -90,7 +90,7 @@ steps:
 
   - id: settle
     by: orchestrator                           # rules on open disputes; Gemini's side by default
-    writes: [plan-final.md, decisions.md, "lanes/<lane>.md"]   # one brief per lane
+    writes: [plan-final.md, decisions.md, "lanes/<lane>.md"]   # one brief per lane; applies must-text and should points
 
   - id: plan_check                             # autopilot only; skipped if Fable is out of quota
     when: inputs.autopilot

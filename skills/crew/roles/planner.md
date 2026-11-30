@@ -39,8 +39,9 @@ calls for it. When you add one, write down that failure next to it.
 Read `plan-v{{n}}.md` and the critic's `critique-v{{n}}.md`. Write:
 - `{{run_dir}}/plan-v{{n_next}}.md`: the full plan again (not a diff).
 - `{{run_dir}}/response-v{{n}}.md`: first a "Changed sections" line naming every plan
-  section you changed (the critic re-checks only those), then for each critique point
-  `accepted` or `rejected`, with one line of reasoning. A rejection needs a concrete
+  section you changed (the critic re-checks only those), then for each `must-design` point
+  `accepted` or `rejected`, with one line of reasoning. `must-text` and `should` points are
+  the orchestrator's at settle; fix one only if you rewrite that section anyway. A rejection needs a concrete
   failure scenario, not "safer".
 
 Treat the critic's cuts as the default: if a removed safeguard has no concrete failure

@@ -152,8 +152,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 
 **Plan loop** (n starts at 1). `plan` writes `plan-v1.md` with the lane table and
 interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
-- `agree` → settle immediately (even at n = 1; apply any trivial `should` notes yourself
-  in `plan-final.md` without re-running the planner).
+- `agree` → settle immediately (even at n = 1). `agree` means no `must-design` point is
+  open; `must-text` and `should` points never trigger a revision.
 - `revise` and n < 4 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique
   again. From v2 on, the critic checks only its earlier points and the changed sections
   (`roles/plan_critic.md`).
@@ -162,9 +162,10 @@ interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
 planner rejected, and your ruling with a reason. Gemini's side wins by default; the
 planner's wins only when its failure scenario is concrete and you confirmed it in the code.
-You may overrule both. Write `plan-final.md` = the last plan with the rulings applied, then one
-brief per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against,
-its steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
+You may overrule both. Write `plan-final.md` = the last plan with the rulings applied and
+every open `must-text` and `should` point that still holds fixed by you, then one brief
+per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against, its
+steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
 the same way with one builder. With `gate`, show the user `plan-final.md` and wait.
 
 **Plan check** (only under `autopilot`). Start `plan_verdict` (Fable) with
