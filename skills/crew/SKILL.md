@@ -157,7 +157,8 @@ code only for what the sheet doesn't cover; a critic that finds a fact wrong say
 point, and you correct `facts.md` at settle.
 
 **Plan loop** (n starts at 1). `plan` writes `plan-v1.md` with the lane table and
-interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
+interfaces, under about 5,000 words; facts stay in `facts.md` and code-level detail goes
+to the lanes. `critique` (Gemini) writes `critique-v{n}.md`. Then:
 - `agree` → settle immediately (even at n = 1). `agree` means no `must-design` point is
   open; `must-text` and `should` points never trigger a revision.
 - `revise` and n < 4 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique

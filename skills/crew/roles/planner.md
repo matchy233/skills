@@ -29,9 +29,13 @@ Read the request, the facts and any code they don't cover. Then write
    - `other`: config, scripts, build, glue.
    Paths must not overlap between lanes. Split only where lanes can really work at the
    same time; a change that doesn't split well is one lane. Don't make more than 4 lanes.
-6. Steps per lane: ordered and small enough to commit and check one at a time.
+6. Steps per lane: ordered, one line each, small enough to commit and check one at a
+   time. Code-level detail (exact edits, snippets) is the lane's job, not the plan's.
 7. Tests: which tests prove the whole change works after the lanes are joined.
 8. Open questions: only ones the code cannot answer.
+
+Keep the plan under about 5,000 words. Don't copy facts into it: cite `F<n>`, and note
+a fact `facts.md` lacks in one line with its `path:line`.
 
 Plan what the request needs and nothing more. Don't add a guard, fallback, retry, config
 flag, compatibility shim or validation layer unless a concrete failure (input → wrong result)
@@ -40,7 +44,8 @@ calls for it. When you add one, write down that failure next to it.
 ## Revise mode (version n+1)
 
 Read `plan-v{{n}}.md` and the critic's `critique-v{{n}}.md`. Write:
-- `{{run_dir}}/plan-v{{n_next}}.md`: the full plan again (not a diff).
+- `{{run_dir}}/plan-v{{n_next}}.md`: the full plan again (not a diff), still under about
+  5,000 words: when a fix adds text, cut or tighten elsewhere.
 - `{{run_dir}}/response-v{{n}}.md`: first a "Changed sections" line naming every plan
   section you changed (the critic re-checks only those), then for each `must-design` point
   `accepted` or `rejected`, with one line of reasoning. `must-text` and `should` points are
