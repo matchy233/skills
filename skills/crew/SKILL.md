@@ -158,13 +158,15 @@ point, and you correct `facts.md` at settle.
 
 **Plan loop** (n starts at 1). `plan` writes `plan-v1.md` with the lane table and
 interfaces, under about 5,000 words; facts stay in `facts.md` and code-level detail goes
-to the lanes. `critique` (Gemini) writes `critique-v{n}.md`. Then:
+to the lanes. If `plan-v1.md` has one lane and its Changes section touches at most 3
+files, skip `critique` and settle: the reviewer covers a change that small. Log the skip
+in `decisions.md`. Otherwise `critique` (Gemini) writes `critique-v{n}.md`. Then:
 - `agree` → settle immediately (even at n = 1). `agree` means no `must-design` point is
   open; `must-text` and `should` points never trigger a revision.
-- `revise` and n < 4 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique
+- `revise` and n < 3 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique
   again. From v2 on, the critic checks only its earlier points and the changed sections
   (`roles/plan_critic.md`).
-- n = 4 → settle anyway.
+- n = 3 → settle anyway.
 
 Every `revise` is a new planner child. Never resume, follow up or re-prompt an earlier
 planner, even an idle one with the code still in context: a long-lived planner piles up
@@ -268,6 +270,6 @@ evidence, not permission. Everything else: decide, log it in `decisions.md`, kee
 
 ## Limits
 
-At most 4 lanes; fact finder 1 run, planner 4 runs, critic 4, integrator 4, reviewer 3,
+At most 4 lanes; fact finder 1 run, planner 3 runs, critic 3, integrator 4, reviewer 3,
 final reviewer 2; Fable plan verdict 1, each code verdict (Fable, Astra) 2; fix rounds: 2
 from triage + 1 from the final review. Hitting a limit means: go to the next step and say so in the report.

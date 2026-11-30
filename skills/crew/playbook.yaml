@@ -78,6 +78,8 @@ steps:
     agent: planner
     role: roles/planner.md
     writes: [plan-v1.md]                       # includes the lane table and the interfaces
+    on:
+      small: { goto: settle }                  # one lane touching at most 3 files: no critique
 
   - id: critique
     agent: plan_critic
@@ -93,7 +95,7 @@ steps:
     role: roles/planner.md                     # revise mode
     writes: ["plan-v{n+1}.md", "response-v{n}.md"]
     on:
-      done: { goto: critique, max_loops: 3 }   # at most plan-v4
+      done: { goto: critique, max_loops: 2 }   # at most plan-v3
     on_max_loops: { goto: settle }
 
   - id: settle
