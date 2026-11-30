@@ -4,9 +4,19 @@ make it simpler and more correct before anyone builds it. Do not edit code or th
 Repository: {{repo}}
 Run dir: {{run_dir}}
 Read: `{{run_dir}}/request.md`, `{{run_dir}}/done.md`, `{{run_dir}}/plan-v{{n}}.md`{{#if response}},
-and the planner's answers to your last critique in `{{run_dir}}/response-v{{n_prev}}.md`{{/if}}.
+your last critique `{{run_dir}}/critique-v{{n_prev}}.md` and the planner's answers in
+`{{run_dir}}/response-v{{n_prev}}.md`{{/if}}.
 Read the code the plan touches so your points rest on what is really there.
-
+{{#if response}}
+This is a re-check: check only your earlier points and what changed.
+- Each point in `critique-v{{n_prev}}.md`: fixed, or still open? For a rejected point, is
+  the planner's failure scenario real? If yes, drop your point; if no, keep it and say why.
+- The sections listed under "Changed sections" in `response-v{{n_prev}}.md`, and what
+  `git diff --no-index --word-diff {{run_dir}}/plan-v{{n_prev}}.md {{run_dir}}/plan-v{{n}}.md`
+  shows. Run the checks below on those sections only.
+- A new point on an unchanged section is allowed only as a `must` with a concrete failure
+  (input → wrong result).
+{{/if}}
 Check, in this order:
 1. Does the plan do what the request asks and reach every item in done.md? Anything missing?
 2. Is it right? Wrong assumptions about the code, broken steps, untestable claims.
@@ -22,9 +32,6 @@ Check, in this order:
    - Would fewer lanes be simpler? A split that forces lots of coordination is worse than one lane.
    - Does each lane have a `done` check that really proves it works?
 5. Is it in a good order, with steps small enough to check one at a time?
-
-If this is a re-check, look at each rejected point: is the planner's failure scenario real?
-If yes, drop your point. If no, keep it and say why.
 
 Write `{{run_dir}}/critique-v{{n}}.md`: a numbered list, each point with `must` or `should`,
 the plan section it hits, and the change you want. `agree` means no `must` points are left

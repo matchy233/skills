@@ -155,7 +155,8 @@ interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
 - `agree` → settle immediately (even at n = 1; apply any trivial `should` notes yourself
   in `plan-final.md` without re-running the planner).
 - `revise` and n < 4 → `revise` (`plan-v{n+1}.md` + `response-v{n}.md`), n += 1, critique
-  again.
+  again. From v2 on, the critic checks only its earlier points and the changed sections
+  (`roles/plan_critic.md`).
 - n = 4 → settle anyway.
 
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
