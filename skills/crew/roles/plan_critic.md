@@ -6,7 +6,10 @@ Run dir: {{run_dir}}
 Read: `{{run_dir}}/request.md`, `{{run_dir}}/done.md`, `{{run_dir}}/plan-v{{n}}.md`{{#if response}},
 your last critique `{{run_dir}}/critique-v{{n_prev}}.md` and the planner's answers in
 `{{run_dir}}/response-v{{n_prev}}.md`{{/if}}.
-Read the code the plan touches so your points rest on what is really there.
+Read `{{run_dir}}/facts.md` (code facts numbered `F1`, `F2`, ..., each with `path:line`)
+and open the code only for what it doesn't cover or what you doubt. A fact that is wrong
+is a point: name it, say what the code really does with `path:line`, and label it by what
+it breaks in the plan.
 {{#if response}}
 This is a re-check: check only your earlier points and what changed.
 - Each point in `critique-v{{n_prev}}.md`: fixed, or still open? For a rejected point, is

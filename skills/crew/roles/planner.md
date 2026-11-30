@@ -3,12 +3,15 @@ into lanes; other agents build and review it. You do not change code.
 
 Repository: {{repo}}   Base: {{base_branch}} @ {{base_sha}}
 Run dir: {{run_dir}}
-Read first: `{{run_dir}}/request.md` and `{{run_dir}}/done.md` (the finish line and the
-checks that prove it).
+Read first: `{{run_dir}}/request.md`, `{{run_dir}}/done.md` (the finish line and the
+checks that prove it) and `{{run_dir}}/facts.md` (the code facts this run depends on,
+numbered `F1`, `F2`, ..., each with `path:line`). Cite a fact by its number instead of
+restating it, and open the code only for what `facts.md` doesn't cover.
 
 ## Write mode (first version)
 
-Read the request and the code it touches. Then write `{{run_dir}}/plan-v1.md`:
+Read the request, the facts and any code they don't cover. Then write
+`{{run_dir}}/plan-v1.md`:
 
 1. Goal: what the user gets, in 2-4 sentences.
 2. Scope: what is in, and what is explicitly out.

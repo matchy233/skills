@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Opus 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Argon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Argon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
   version: "2026.11.30-1"
@@ -126,7 +126,7 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    Paseo, read the full text with `get_agent_activity` if the finish report truncated
    it); save it to the file it should have been. No completion line: start the step
    once more; missing again: stop and report.
-2. Critic and reviewer steps must stay read-only: `git rev-parse HEAD` and
+2. Fact, critic and reviewer steps must stay read-only: `git rev-parse HEAD` and
    `git status --porcelain` (outside `brain/`) unchanged in the main checkout. If not,
    stop and tell the user; don't discard their changes.
 3. A child waiting on a question: answer from `request.md`, `done.md`, `plan-final.md` and
@@ -149,6 +149,12 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    line) and into the next plan revision, counted against the planner limit.
 
 ## 4. The steps
+
+**Facts**. `facts` (Haiku, read-only) writes `facts.md`: the code facts the request
+depends on (paths, symbols, API behavior, versions, test commands), numbered `F1`, `F2`,
+..., each with its `path:line`. The planner and the critic cite these numbers and open the
+code only for what the sheet doesn't cover; a critic that finds a fact wrong says so as a
+point, and you correct `facts.md` at settle.
 
 **Plan loop** (n starts at 1). `plan` writes `plan-v1.md` with the lane table and
 interfaces. `critique` (Gemini) writes `critique-v{n}.md`. Then:
@@ -234,7 +240,7 @@ Keep it current; it is how you pick up after a wake or a context compaction.
 ```markdown
 # crew <slug>
 host: <t3|paseo> | request: request.md | done: done.md | repo: <abs> | base: <branch> @ <sha>
-step: <plan|critique|revise|settle|build|collect|integrate|review|triage|final_review|report|close>
+step: <facts|plan|critique|revise|settle|build|collect|integrate|review|triage|final_review|report|close>
 plan_version: <n> | round: <k> | final_fix_used: <yes|no> | autopilot: <yes|no>
 pool: logic lanes <lane → model, ...> | reviewer: <model> | verdicts: <off|fable/astra active or skipped: reason>
 head: <current crew/<slug> head or -> | reviewed_head: <sha or ->
@@ -256,6 +262,6 @@ evidence, not permission. Everything else: decide, log it in `decisions.md`, kee
 
 ## Limits
 
-At most 4 lanes; planner 4 runs, critic 4, integrator 4, reviewer 3, final reviewer 2;
-Fable plan verdict 1, each code verdict (Fable, Astra) 2; fix rounds: 2 from triage + 1
-from the final review. Hitting a limit means: go to the next step and say so in the report.
+At most 4 lanes; fact finder 1 run, planner 4 runs, critic 4, integrator 4, reviewer 3,
+final reviewer 2; Fable plan verdict 1, each code verdict (Fable, Astra) 2; fix rounds: 2
+from triage + 1 from the final review. Hitting a limit means: go to the next step and say so in the report.
