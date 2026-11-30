@@ -16,13 +16,14 @@ Read the request and the code it touches. Then write `{{run_dir}}/plan-v1.md`:
 4. Interfaces: every type, function signature, API shape or file format that two lanes
    share, written out exactly, so both lanes can build against it at the same time.
 5. Lanes: a table, one row per lane:
-   `lane` (short kebab-case name) | `kind` (`ui`, `logic` or `other`) | `owns` (paths or
+   `lane` (short kebab-case name) | `kind` (`ui`, `logic`, `docs` or `other`) | `owns` (paths or
    globs only this lane may edit) | `needs` (lanes that must be READY first, usually none)
    | `done` (the scoped check command that proves this lane works).
    - `ui`: components, styling, client-side state, anything a user sees.
    - `logic`: business logic with a clear spec: data model, rules, services, API handlers,
      their tests. A `logic` lane never edits UI files.
-   - `other`: config, scripts, build, docs, glue.
+   - `docs`: documentation and other human-facing text (README, guides, changelogs).
+   - `other`: config, scripts, build, glue.
    Paths must not overlap between lanes. Split only where lanes can really work at the
    same time; a change that doesn't split well is one lane. Don't make more than 4 lanes.
 6. Steps per lane: ordered and small enough to commit and check one at a time.

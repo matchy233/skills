@@ -18,7 +18,7 @@ Check, in this order:
    - Is every shared type, signature or format written out exactly in Interfaces, so the
      lanes can build at the same time without guessing?
    - Is each lane's `kind` right? `ui` = what a user sees; `logic` = business logic with a
-     clear spec, never UI files; `other` = config, scripts, glue.
+     clear spec, never UI files; `docs` = human-facing text; `other` = config, scripts, glue.
    - Would fewer lanes be simpler? A split that forces lots of coordination is worse than one lane.
    - Does each lane have a `done` check that really proves it works?
 5. Is it in a good order, with steps small enough to check one at a time?

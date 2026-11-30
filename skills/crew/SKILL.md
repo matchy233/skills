@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Sonnet 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic rotating Sonnet 5.5 / Gemini Hydrogen / Codex Sol, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Opus 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Argon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
   version: "2026.11.30"
@@ -71,8 +71,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    model unasked; `autopilot` is the only standing permission (section 3, item 4).
    Without `autopilot`, don't check or start `plan_verdict`, `verdict_fable` or
    `verdict_astra`. Under `autopilot`, a missing one is marked skipped and the run goes on.
-   On T3 Code without a Pi provider, run `lane_other` and the integrator on the general
-   pool (section 2) and note it in `state.md`.
+   On T3 Code without a Pi provider, run `lane_other` and the integrator on Gemini
+   Hydrogen (else Sonnet 5.5) and note it in `state.md`.
 2. Repo: a git repo with a clean tree (`git status --porcelain`; untracked `brain/` is
    fine). Dirty: ask the user. Read `brain/index.md` and the notes that touch the request.
 3. If the request is unclear in a way that changes what gets built, ask the user now.
@@ -100,14 +100,20 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
   - A new review, critique or plan revision is always a fresh child. A fix for a lane goes
     as a follow-up to that lane's own thread/agent (it keeps its context and worktree).
   - **Enforce implementation lane routing:** `ui` → `lane_ui` (`claude-opus-5-5` medium);
-    `logic` → `lane_logic` (general pool); `other` → `lane_other` (`pi /
-    moonshotai-cn/kimi-k2.7-code` medium); integrator → `pi / deepseek/deepseek-flash`.
-    Never route `logic`, `other` or the integrator to Claude Opus, Fable or Astra.
-  - **General pool rotation** (`playbook.yaml > pools.general`: Sonnet 5.5 high, Gemini
-    Hydrogen high, Codex Sol high): give `logic` lanes the pool members in order, one per
-    lane, wrapping around; a fix keeps the lane on its model. The `reviewer` is the first
-    pool member that built no `logic` lane (if all did, the one whose lanes changed the
-    fewest lines), so nobody reviews their own code. Record each pick in `state.md`.
+    `logic` → `lane_logic` (general pool); `docs` → `lane_docs` (`gemini-4-argon` high);
+    `other` → `lane_other` (`pi / moonshotai-cn/kimi-k3.1-pro`); integrator → `pi /
+    deepseek/deepseek-flash`. Never route `logic`, `docs`, `other` or the integrator to
+    Claude Opus, Fable or Astra, and never give human-facing text (docs, READMEs, guides)
+    to a Codex model.
+  - **General pool, by availability** (`playbook.yaml > pools.general`, in order): Codex
+    Sol high only when the lane brief leaves no design choice open (exact paths,
+    signatures and steps) and Codex has quota; otherwise Gemini Hydrogen high; otherwise
+    Sonnet 5.5 high. A member that fails on quota, usage or rate limits is unavailable for
+    the rest of the run: restart that child on the next member, log it in `decisions.md`.
+    A fix keeps the lane on its model. The `reviewer` is the first available member in
+    the order Sonnet, Hydrogen, Sol that built no `logic` lane (if all did, the one whose
+    lanes changed the fewest lines), so nobody reviews their own code. Record each pick
+    in `state.md`.
 - Start lanes that others `need` first.
 - After starting, update `state.md`, then end your turn. Completion wakes this session on
   both T3 Code and Paseo. Don't poll, sleep or loop.
@@ -130,7 +136,8 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
 4. A child that failed: a Fable or Astra verdict failing on quota, usage, rate limits or
    an unavailable provider → mark it skipped and go on (never replace it with another
    expensive model). Otherwise start it once more on the same target; a second failure
-   stops the run with a report. Under `autopilot`, a child of any other role failing on
+   stops the run with a report (general-pool children follow section 2 instead). Under
+   `autopilot`, a child of any other role failing on
    quota, usage or rate limits is instead restarted on another available target for the
    same role (the next general-pool member, a matching Paseo profile, or another
    `playbook.yaml` target), with its branch and run-dir state intact; log the switch in
@@ -160,13 +167,13 @@ the same way with one builder. With `gate`, show the user `plan-final.md` and wa
 `plan-final.md` and the lane briefs yourself, and build; don't ask for a second verdict.
 
 **Build**. One child per lane in its own worktree, target strictly by kind: `ui` →
-`lane_ui`, `logic` → `lane_logic`, `other` → `lane_other`. Lanes without `needs` start
+`lane_ui`, `logic` → `lane_logic`, `docs` → `lane_docs`, `other` → `lane_other`. Lanes without `needs` start
 together; the rest start when their `needs` are READY.
 
 **Collect** (you), per lane. A hand-over is a claim. Check:
 - the head in the READY line exists: `git rev-parse --verify <head>`;
 - `git diff --name-only <base_sha>..<head>` stays inside the lane's `owns`
-  (a `logic` or `other` lane touching UI files is out of bounds);
+  (a `logic`, `docs` or `other` lane touching UI files is out of bounds);
 - the hand-over lists the lane's `done` check with a real result.
 Out of bounds or missing evidence → send a follow-up to that lane saying what to fix.
 Changes a lane asked for outside its paths: give them to the owning lane, or rule on them
