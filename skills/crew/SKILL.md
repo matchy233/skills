@@ -166,6 +166,11 @@ to the lanes. `critique` (Gemini) writes `critique-v{n}.md`. Then:
   (`roles/plan_critic.md`).
 - n = 4 → settle anyway.
 
+Every `revise` is a new planner child. Never resume, follow up or re-prompt an earlier
+planner, even an idle one with the code still in context: a long-lived planner piles up
+context and compactions that cost more than a fresh start. The new one reads
+`plan-v{n}.md`, `critique-v{n}.md`, every `response-v*.md` so far and `facts.md`.
+
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
 planner rejected, and your ruling with a reason. Gemini's side wins by default; the
 planner's wins only when its failure scenario is concrete and you confirmed it in the code.

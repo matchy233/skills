@@ -43,7 +43,8 @@ calls for it. When you add one, write down that failure next to it.
 
 ## Revise mode (version n+1)
 
-Read `plan-v{{n}}.md` and the critic's `critique-v{{n}}.md`. Write:
+You start fresh: the run dir is all you get. Read `plan-v{{n}}.md`, the critic's
+`critique-v{{n}}.md`, every earlier `response-v*.md` and `facts.md`. Write:
 - `{{run_dir}}/plan-v{{n_next}}.md`: the full plan again (not a diff), still under about
   5,000 words: when a fix adds text, cut or tighten elsewhere.
 - `{{run_dir}}/response-v{{n}}.md`: first a "Changed sections" line naming every plan
