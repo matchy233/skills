@@ -184,7 +184,8 @@ planner's wins only when its failure scenario is concrete and you confirmed it i
 You may overrule both. Write `plan-final.md` = the last plan with the rulings applied and
 every open `must-text` and `should` point that still holds fixed by you, then one brief
 per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against, its
-steps, its `done` check, what it must not touch. A plan with one lane is fine; it runs
+steps, its `done` check, the shipped behavior tests it commits (usually none before
+release), what it must not touch. A plan with one lane is fine; it runs
 the same way with one builder. With `gate`, show the user `plan-final.md` and wait.
 
 **Plan check** (only under `autopilot`). Start `plan_verdict` (Fable) with

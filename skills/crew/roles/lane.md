@@ -23,6 +23,8 @@ Read first: `{{run_dir}}/lanes/{{lane}}.md` (your brief), `{{run_dir}}/plan-fina
 - Commit after each plan step, one logical change per commit, in the repo's commit style.
   No AI attribution lines. Do not push, open a PR, rebase onto anything newer, or switch
   to another branch.
+- Tests you write to drive TDD or ub-mode stay untracked. Commit only the tests the lane
+  brief names as shipped behavior tests.
 - Before each commit that touches code, run this lane's check: `{{done_check}}`.
 - Don't add guards, fallbacks or flags the plan doesn't call for.
 
