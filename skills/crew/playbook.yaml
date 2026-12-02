@@ -6,10 +6,10 @@ title: Crew loop
 description: >
   Orchestrator runs on Sonnet 5.5 (discussion threads on Opus hand off here and settle).
   Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes,
-  Gemini Argon pushes back until both agree, lanes build in parallel worktrees (UI on
+  Gemini Neon pushes back until both agree, lanes build in parallel worktrees (UI on
   Opus 5.5; logic on the first available of Codex Sol, Gemini Hydrogen and Sonnet 5.5;
-  docs on Gemini Argon; other on Pi Kimi), a Pi DeepSeek Flash integrator rebases them
-  into one branch, a general-pool reviewer reviews the exact head, Gemini Argon gives
+  docs on Gemini Neon; other on Pi Kimi), a Pi DeepSeek Flash integrator rebases them
+  into one branch, a general-pool reviewer reviews the exact head, Gemini Neon gives
   the final review. Fable 5.2 and GPT Astra join only under `autopilot`, and only to read
   and return a short verdict.
 
@@ -40,15 +40,15 @@ agents:
   orchestrator:   { provider: claude,      model: claude-sonnet-5-5, options: { effort: medium } }
   facts:          { provider: claude,      model: claude-haiku-5-5,  options: { effort: medium } }       # read-only code lookup
   planner:        { provider: claude,      model: claude-opus-5-5,   options: { effort: high } }
-  plan_critic:    { provider: antigravity, model: gemini-4-argon,    options: { thought_level: high },
+  plan_critic:    { provider: antigravity, model: gemini-4-neon,     options: { thought_level: high },
                     fallback: { provider: claude, model: claude-sonnet-5-5, options: { effort: high } } }  # never Fable
   lane_ui:        { provider: claude,      model: claude-opus-5-5,   options: { effort: medium } }        # UI components, styling, client state
   lane_logic:     { pool: general }                                                                       # business logic with a clear spec; never edits UI files
-  lane_docs:      { provider: antigravity, model: gemini-4-argon,    options: { thought_level: high } }   # docs, READMEs, guides; never a Codex model
+  lane_docs:      { provider: antigravity, model: gemini-4-neon,     options: { thought_level: high } }   # docs, READMEs, guides; never a Codex model
   lane_other:     { provider: pi,          model: moonshotai-cn/kimi-k3.1-pro, options: { thinking: high } }  # config, scripts, glue, tests; never edits UI files
   integrator:     { provider: pi,          model: deepseek/deepseek-flash,      options: { thinking: high } }   # mechanical rebase + test run
   reviewer:       { pool: general }                                                                       # a pool member that built no logic lane
-  final_reviewer: { provider: antigravity, model: gemini-4-argon,    options: { thought_level: high },
+  final_reviewer: { provider: antigravity, model: gemini-4-neon,     options: { thought_level: high },
                     fallback: { provider: claude, model: claude-sonnet-5-5, options: { effort: high } } }  # never Fable
   plan_verdict:   { provider: claude,      model: claude-fable-5-2,  options: { effort: high },  autopilot_only: true, optional: true }
   verdict_fable:  { provider: claude,      model: claude-fable-5-2,  options: { effort: high },  autopilot_only: true, optional: true }

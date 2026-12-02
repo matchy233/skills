@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Argon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Argon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Argon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Neon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
   version: "2026.11.30-1"
@@ -69,7 +69,7 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    `references/paseo.md`). Check every target in `playbook.yaml > agents` exists with
    those options. A missing required target: stop and tell the user. Don't swap in another
    model unasked. The exceptions are the fallbacks this file names (the general pool order
-   in section 2; Sonnet 5.5 high for the critic and final reviewer when Gemini Argon is out,
+   in section 2; Sonnet 5.5 high for the critic and final reviewer when Gemini Neon is out,
    section 3, item 4; the Pi fallback below) and the standing permission of `autopilot`.
    Without `autopilot`, don't check or start `plan_verdict`, `verdict_fable` or
    `verdict_astra`. Under `autopilot`, a missing one is marked skipped and the run goes on.
@@ -102,7 +102,7 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
   - A new review, critique or plan revision is always a fresh child. A fix for a lane goes
     as a follow-up to that lane's own thread/agent (it keeps its context and worktree).
   - **Enforce implementation lane routing:** `ui` → `lane_ui` (`claude-opus-5-5` medium);
-    `logic` → `lane_logic` (general pool); `docs` → `lane_docs` (`gemini-4-argon` high);
+    `logic` → `lane_logic` (general pool); `docs` → `lane_docs` (`gemini-4-neon` high);
     `other` → `lane_other` (`pi / moonshotai-cn/kimi-k3.1-pro`); integrator → `pi /
     deepseek/deepseek-flash`. Never route `logic`, `docs`, `other` or the integrator to
     Claude Opus, Fable or Astra, and never give human-facing text (docs, READMEs, guides)
@@ -137,7 +137,7 @@ Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (o
    `references/paseo.md`.)
 4. A child that failed: a Fable or Astra verdict failing on quota, usage, rate limits or
    an unavailable provider → mark it skipped and go on (never replace it with another
-   expensive model). `plan_critic` or `final_reviewer` failing because Gemini Argon is out
+   expensive model). `plan_critic` or `final_reviewer` failing because Gemini Neon is out
    of quota, usage or rate limits (or unavailable at start) → start it on Claude Sonnet 5.5
    high with the same role file, without asking and never on Fable; log the switch in
    `decisions.md` and keep that role on Sonnet for the rest of the run. Otherwise start
