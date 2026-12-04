@@ -7,3 +7,6 @@
 [submodule "sources/pixi"]
 	path = sources/pixi
 	url = https://github.com/prefix-dev/pixi
+[submodule "sources/zerobrew"]
+	path = sources/zerobrew
+	url = https://github.com/zerobrewhq/zerobrew
