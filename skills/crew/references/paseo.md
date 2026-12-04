@@ -28,7 +28,7 @@ Adapted from `voxyz-ai/copybook-skills` (`coordinator/references/paseo.md`).
 
 | Crew step | Paseo call |
 | --- | --- |
-| Handoff to Sonnet | Pick a Sonnet/orchestrator profile via `list_profiles` (else `<claude-provider>/claude-sonnet-5-5`, `thinkingOptionId: "medium"`), call `create_agent` in the project's local checkout workspace (`notifyOnFinish: false`, `background: false`), report its title/id, and stop. |
+| Handoff to Sonnet | None on Paseo: the current thread orchestrates. It must run in an unattended mode (`bypassPermissions` / `full-access`), otherwise the Paseo mode ceiling rejects Antigravity and Pi lanes; ask the user to switch modes and stop. |
 | Start a writer lane | 1. `create_workspace` with `isolation: "worktree"`, `mode: "branch-off"`, `path` = main checkout, `baseBranch` = freshly fetched remote ref (e.g. `origin/main`, or local branch if no remote), `branchName` = `crew/<slug>/<lane>`, `worktreeSlug` = `crew-<slug>-<lane>`. Verify the worktree HEAD matches `base_sha`.<br>2. `create_agent` with `title` (≤ 60 chars), `provider` = `<provider>/<model>`, `settings`, `workspaceId`, `labels: ["crew", "<slug>", "<lane>"]`, `initialPrompt`, `notifyOnFinish: true`, `background: false`. |
 | Start fact finder / planner / critic / integrator / reviewer | `create_agent` in the orchestrator's local checkout workspace (omit `workspaceId` or pass the main checkout's `workspaceId`), `notifyOnFinish: true`, `background: false`. Keep the fact finder, critic and reviewer read-only via the brief and verify `git status` unchanged. |
 | Watch | End your turn. Finish reports queue during a running turn and wake the orchestrator once the turn ends. Keep turns short; never poll or sleep. |

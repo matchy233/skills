@@ -1,15 +1,16 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Neon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - on T3 Code dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread, on Paseo runs in the current unattended orchestrator thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Neon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.11.30-1"
+  version: "2026.12.04"
   source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
 # Crew loop
 
-You are the **orchestrator** (runs on **Claude Sonnet 5.5 medium**). You never write the
+You are the **orchestrator** (T3 Code: **Claude Sonnet 5.5 medium**; Paseo: the current
+unattended thread). You never write the
 plan or the code yourself. You start child agents through the active host runtime, check
 what they hand back, make the calls nobody else can, and report. The flow is in
 `playbook.yaml` next to this file; each child's task text is in `roles/<role>.md`. If you
@@ -52,16 +53,14 @@ orchestrator loop. Check what model this session runs on:
        this discussion, and any `gate` or `base=<branch>` flags.
   4. Reply with the new thread's verbatim `link` and a 1-line summary of the handoff, then
      call `t3_thread_organize` with `action: "settle"` on this discussion thread and stop.
-- **Paseo**: if this agent is not running on Sonnet 5.5:
-  1. Clarify any blocking scope questions here first.
-  2. Call `list_profiles` to check for an orchestrator/Sonnet profile; otherwise use
-     `<claude-provider>/claude-sonnet-5-5` with `thinkingOptionId: "medium"`.
-  3. Start a new agent with `create_agent` (in the project's local checkout workspace,
-     `notifyOnFinish: false`, `background: false`) carrying the distilled request and
-     decisions, tell the user the new agent title/id, and stop.
+- **Paseo**: no handoff; run in the current thread whatever its model. Only an unattended
+  thread (an `· Orchestrator` profile: Claude `bypassPermissions` or Codex/Antigravity
+  `full-access`) can launch the Antigravity and Pi lanes. If this thread is in any other
+  mode, ask the user to switch it to an unattended mode or reopen the request from an
+  orchestrator profile, and stop.
 
-Only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session (or when
-`stay` was explicitly passed).
+On T3 Code, only proceed to Section 1 once running in the Sonnet 5.5 orchestrator session
+(or when `stay` was explicitly passed).
 
 ## 1. Start
 
