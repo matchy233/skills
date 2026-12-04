@@ -22,6 +22,7 @@ export const manual: string[] = [
   'axiomatic-design',
   'correct',
   'crew',
+  'macos',
   'reflect',
   'reframe',
   'sharpen',
