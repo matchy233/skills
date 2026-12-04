@@ -3,11 +3,11 @@ name: zerobrew
 description: Manages Homebrew formulae, binary casks, Brewfiles, and Homebrew migration with zerobrew (zb, zbx, zb-brew) on macOS and Linux. Use when the user mentions zerobrew, zb, zbx, zb-brew, ZEROBREW_* environment variables, migrating from Homebrew to zerobrew, or managing packages and Brewfiles in a zerobrew-managed prefix.
 metadata:
   author: Matchy
-  version: "pending owner review"
+  version: "2026.12.03"
   source: Generated from https://github.com/zerobrewhq/zerobrew, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on zerobrew v0.4.2-37-g5209478, generated at pending owner review.
+> The skill is based on zerobrew v0.4.2-37-g5209478, generated at 2026-12-03.
 
 # Zerobrew
 
