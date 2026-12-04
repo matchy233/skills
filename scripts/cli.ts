@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { generated, manual, type GeneratedSkillMeta } from '../meta.ts'
+import { generated, manual, type DocsPath, type GeneratedSkillMeta } from '../meta.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -101,16 +101,21 @@ function initializeSource(project: string, meta: GeneratedSkillMeta): void {
   }
 }
 
+function normalizeDocsPaths(docsPath: DocsPath): readonly string[] {
+  return typeof docsPath === 'string' ? [docsPath] : docsPath
+}
+
 function initProject(projectArgument: string | undefined): void {
   const [project, meta] = requireGeneratedProject(projectArgument)
   initializeSource(project, meta)
+  const paths = normalizeDocsPaths(meta.docsPath).map(path => `sources/${project}/${path}`)
   console.log(`Initialized generated source: ${project}`)
-  console.log(`Documentation: sources/${project}/${meta.docsPath}`)
+  console.log(`Documentation: ${paths.join(', ')}`)
 }
 
 function documentationDiff(
   source: string,
-  docsPath: string,
+  docsPath: DocsPath,
   reviewedSha: string,
   currentSha: string,
   options: string[],
@@ -118,7 +123,7 @@ function documentationDiff(
   const baseline = runGit(['rev-parse', '--verify', '--end-of-options', `${reviewedSha}^{commit}`], source)
   return runGit([
     '--literal-pathspecs', 'diff', '--no-color', '--find-renames', ...options,
-    `${baseline}..${currentSha}`, '--', `${docsPath}/`,
+    `${baseline}..${currentSha}`, '--', ...normalizeDocsPaths(docsPath),
   ], source)
 }
 

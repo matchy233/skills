@@ -1,6 +1,8 @@
+export type DocsPath = string | readonly [string, ...string[]]
+
 export interface GeneratedSkillMeta {
   source: string
-  docsPath: string
+  docsPath: DocsPath
 }
 
 export const generated: Record<string, GeneratedSkillMeta> = {
