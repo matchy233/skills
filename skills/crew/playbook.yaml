@@ -4,12 +4,13 @@
 # Lane, hand-over, review and Paseo/T3 adapter rules borrow from voxyz-ai/copybook-skills (coordinator, MIT).
 title: Crew loop
 description: >
-  Orchestrator runs on Sonnet 5.5 (discussion threads on Opus hand off here and settle).
+  Orchestrator: on Paseo the current unattended thread; on T3 Code Sonnet 5.5 (discussion
+  threads on Opus hand off there and settle).
   Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes,
   Gemini Neon pushes back until both agree, lanes build in parallel worktrees (UI on
-  Opus 5.5; logic on the first available of Codex Sol, Gemini Hydrogen and Sonnet 5.5;
-  docs on Gemini Neon; other on Pi Kimi), a Pi DeepSeek Flash integrator rebases them
-  into one branch, a general-pool reviewer reviews the exact head, Gemini Neon gives
+  Opus 5.5; logic on the first available of Sonnet 5.5, Gemini Hydrogen and Pi DeepSeek
+  Flash; docs on Gemini Neon; other on Pi DeepSeek Flash), a Pi DeepSeek Flash integrator
+  rebases them into one branch, Codex Sol (else Gemini Carbon) reviews the exact head, Gemini Neon gives
   the final review. Fable 5.2 and GPT Astra join only under `autopilot`, and only to read
   and return a short verdict.
 
@@ -23,8 +24,8 @@ inputs:
 # `claude` = the orchestrator's Claude provider instance on T3 (`inheritedProviderInstanceId`),
 # or the matching Claude provider on Paseo (e.g. `claude` or custom `claude-tesla`).
 # On Paseo, matching user profiles (`list_profiles`) win over these defaults.
-# `pool` = the general (non-UI) execution pool, in order of preference; SKILL.md
-# section 2 says how to pick by availability.
+# `pool` = an ordered list of targets: `general` for non-UI execution, `review` for the
+# code reviewer; SKILL.md section 2 says how to pick by availability.
 # `fallback` = the target used without asking when the main one is out of quota or
 # unavailable; logged in decisions.md.
 # `autopilot_only` = never started unless the run is `autopilot`.
@@ -32,9 +33,12 @@ inputs:
 # Never give them code, plans, fixes or long reports to write.
 pools:
   general:
-    - { provider: codex,       model: gpt-6.2-sol,       options: { reasoningEffort: high } } # only for a spec with no open design choice
-    - { provider: antigravity, model: gemini-4-hydrogen, options: { thought_level: high } }
     - { provider: claude,      model: claude-sonnet-5-5, options: { effort: high } }
+    - { provider: antigravity, model: gemini-4-hydrogen, options: { thought_level: high } }
+    - { provider: pi,          model: deepseek/deepseek-flash, options: { thinking: high } }   # only for a spec with no open design choice
+  review:
+    - { provider: codex,       model: gpt-6.2-sol,       options: { reasoningEffort: high } }
+    - { provider: antigravity, model: gemini-4-carbon,   options: { thought_level: high } }
 
 agents:
   orchestrator:   { provider: claude,      model: claude-sonnet-5-5, options: { effort: medium } }
@@ -45,9 +49,9 @@ agents:
   lane_ui:        { provider: claude,      model: claude-opus-5-5,   options: { effort: medium } }        # UI components, styling, client state
   lane_logic:     { pool: general }                                                                       # business logic with a clear spec; never edits UI files
   lane_docs:      { provider: antigravity, model: gemini-4-neon,     options: { thought_level: high } }   # docs, READMEs, guides; never a Codex model
-  lane_other:     { provider: pi,          model: moonshotai-cn/kimi-k3.1-pro, options: { thinking: high } }  # config, scripts, glue, tests; never edits UI files
+  lane_other:     { provider: pi,          model: deepseek/deepseek-flash,      options: { thinking: high } }   # config, scripts, glue, tests; never edits UI files
   integrator:     { provider: pi,          model: deepseek/deepseek-flash,      options: { thinking: high } }   # mechanical rebase + test run
-  reviewer:       { pool: general }                                                                       # a pool member that built no logic lane
+  reviewer:       { pool: review }                                                                        # first available; review members never build lanes
   final_reviewer: { provider: antigravity, model: gemini-4-neon,     options: { thought_level: high },
                     fallback: { provider: claude, model: claude-sonnet-5-5, options: { effort: high } } }  # never Fable
   plan_verdict:   { provider: claude,      model: claude-fable-5-2,  options: { effort: high },  autopilot_only: true, optional: true }

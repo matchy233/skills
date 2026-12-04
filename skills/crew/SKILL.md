@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Run the crew loop as orchestrator in T3 Code or Paseo - on T3 Code dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread, on Paseo runs in the current unattended orchestrator thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Codex Sol / Gemini Hydrogen / Sonnet 5.5, docs on Gemini Neon, other on Pi Kimi), a Pi DeepSeek Flash integrator joins them, a general-pool reviewer checks the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
+description: Run the crew loop as orchestrator in T3 Code or Paseo - on T3 Code dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread, on Paseo runs in the current unattended orchestrator thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Sonnet 5.5 / Gemini Hydrogen / Pi DeepSeek Flash, docs on Gemini Neon, other on Pi DeepSeek Flash), a Pi DeepSeek Flash integrator joins them, Codex Sol (else Gemini Carbon) reviews the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
   version: "2026.12.04"
@@ -102,19 +102,19 @@ On T3 Code, only proceed to Section 1 once running in the Sonnet 5.5 orchestrato
     as a follow-up to that lane's own thread/agent (it keeps its context and worktree).
   - **Enforce implementation lane routing:** `ui` → `lane_ui` (`claude-opus-5-5` medium);
     `logic` → `lane_logic` (general pool); `docs` → `lane_docs` (`gemini-4-neon` high);
-    `other` → `lane_other` (`pi / moonshotai-cn/kimi-k3.1-pro`); integrator → `pi /
+    `other` → `lane_other` (`pi / deepseek/deepseek-flash`); integrator → `pi /
     deepseek/deepseek-flash`. Never route `logic`, `docs`, `other` or the integrator to
     Claude Opus, Fable or Astra, and never give human-facing text (docs, READMEs, guides)
     to a Codex model.
-  - **General pool, by availability** (`playbook.yaml > pools.general`, in order): Codex
-    Sol high only when the lane brief leaves no design choice open (exact paths,
-    signatures and steps) and Codex has quota; otherwise Gemini Hydrogen high; otherwise
-    Sonnet 5.5 high. A member that fails on quota, usage or rate limits is unavailable for
-    the rest of the run: restart that child on the next member, log it in `decisions.md`.
-    A fix keeps the lane on its model. The `reviewer` is the first available member in
-    the order Sonnet, Hydrogen, Sol that built no `logic` lane (if all did, the one whose
-    lanes changed the fewest lines), so nobody reviews their own code. Record each pick
-    in `state.md`.
+  - **General pool, by availability** (`playbook.yaml > pools.general`, in order): Sonnet
+    5.5 high; otherwise Gemini Hydrogen high; otherwise Pi DeepSeek Flash, only when the
+    lane brief leaves no design choice open (exact paths, signatures and steps). A member
+    that fails on quota, usage or rate limits is unavailable for the rest of the run:
+    restart that child on the next member, log it in `decisions.md`. A fix keeps the lane
+    on its model.
+  - **Review pool** (`playbook.yaml > pools.review`): the `reviewer` is Codex Sol high,
+    otherwise Gemini Carbon high. Neither builds lanes, so nobody reviews their own code.
+    Record each pick in `state.md`.
 - Start lanes that others `need` first.
 - After starting, update `state.md`, then end your turn. Completion wakes this session on
   both T3 Code and Paseo. Don't poll, sleep or loop.
@@ -212,7 +212,7 @@ lockfile, a route table or an index file): decide which lane owns it, write that
 `decisions.md`, tell the other lane to drop or move its change (lanes stay on their base,
 they never rebase onto the integration branch), then integrate again.
 
-**Review**. Start `reviewer` (general pool, out_file `review-r{k}.md`) pinned to the
+**Review**. Start `reviewer` (review pool, out_file `review-r{k}.md`) pinned to the
 INTEGRATE-READY head. Under `autopilot`, also start `verdict_fable`
 (`verdict-fable-r{k}.md`) and `verdict_astra` (`verdict-astra-r{k}.md`) with
 `roles/verdict.md` in the same message. Only a review or verdict whose READY line names
