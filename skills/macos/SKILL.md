@@ -1,15 +1,19 @@
 ---
 name: macos
-description: "macOS platform conventions, non-interactive PATH and Homebrew bin paths, Mac App Store app-bundle CLI paths, BSD vs GNU tools, and Darwin runtime gotchas. Use when working on macOS, troubleshooting Darwin machines over SSH, writing macOS dotfiles/scripts, or using brew, /Applications/*.app, or launchd."
+description: "macOS platform conventions, CLI paths, BSD tools, Darwin runtime quirks, and network diagnostics. Use when working on macOS, troubleshooting over SSH, diagnosing slow downloads or DNS, proxy, VPN, or emulator networking, writing macOS dotfiles/scripts, or using brew, app-bundle CLIs, or launchd."
 metadata:
   author: Matchy
-  version: "2026.12.03"
+  version: "2026.12.05"
   source: Hand-written at https://github.com/matchy233/skills
 ---
 
 # macOS
 
 Rules and verified quirks for agents working on macOS (locally or over SSH).
+
+## Network Diagnostics
+
+Read [Network diagnostics](references/network-diagnostics.md) for slow downloads, route or resolver selection, per-process traffic, or host versus emulator throughput.
 
 ## Non-Interactive `PATH`
 
