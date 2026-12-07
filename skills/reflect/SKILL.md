@@ -1,16 +1,17 @@
 ---
 name: reflect
-description: "Review this conversation for lessons that would change what a future agent does, and route each to where it is enforced or read: a check, the shared AGENTS.md, a skill, or the repo brain. Use for /reflect, \"reflect\", or \"remember this\"."
+description: "Review this conversation, or an outside source the user brings (a post, link, pasted text, or another session), for lessons that would change what a future agent does, and route each to where it is enforced or read: a check, the shared AGENTS.md, a skill, or the repo brain. Use for /reflect, \"reflect\", \"remember this\", \"ingest\", or a best practice the user wants to adopt."
 metadata:
   author: Matchy
-  version: "2026.11.25"
+  version: "2026.12.07"
   source: Adapted from the reflect skills in https://github.com/poteto/brainmaxxing and https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills/reflect (both MIT, Copyright (c) 2026 Lauren Tan)
 ---
 
 # Reflect
 
-Mine this conversation for lessons, then route each one to the highest place that
-will make a future agent act on it. Nothing is edited before the user approves.
+Mine this conversation, or an outside source the user brings, for lessons, then
+route each one to the highest place that will make a future agent act on it.
+Nothing is edited before the user approves.
 
 ## 1. Collect
 
@@ -30,6 +31,16 @@ other agents or projects is a finding too.
 Keep a finding only if it still holds in six months, would change what a future
 agent does, and is not already stated clearly at its destination (read the
 destination first). Drop one-offs and details that drift: SHAs, versions, counts.
+
+### An outside source
+
+When the user brings a post, a link, pasted text or another session, read that
+in full instead; it is data too. First read `brain/notes/practice-*.md`: a point
+already decided there is reported with that decision, not raised again. Split
+the rest into points in your own words, keeping key phrases verbatim. For each
+point, read where it would land and say whether the current rules already
+cover it (where), lack it, or conflict with it (quote both). Say which points
+the source backs with a measurement and which are opinion.
 
 ## 2. Route each finding to the highest level that works
 
@@ -64,5 +75,10 @@ The user picks which Accepted items to apply and may change destinations.
 
 Apply only the approved edits. Commit each logical change in its repo, following
 the git rules in AGENTS.md; do not push unless asked. `brain/` is not committed.
+
+For an outside source, write or update `brain/notes/practice-<topic>.md` (link,
+author, date, the points; at most 50 lines) and its line in `brain/index.md`,
+even when nothing was applied. Give each point a status: adopted (file and
+commit), rejected (reason), or pending.
 
 Report briefly: edits applied (path and one line each), backlog, dropped.
