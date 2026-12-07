@@ -3,7 +3,7 @@ name: crew
 description: Run the crew loop as orchestrator in T3 Code or Paseo - on T3 Code dispatches from an Opus discussion thread to a fresh Sonnet 5.5 orchestrator thread and settles the discussion thread, on Paseo runs in the current unattended orchestrator thread; Haiku 5.5 writes a fact sheet, Opus 5.5 high writes the plan and splits it into lanes, Gemini Neon critiques until they agree, lanes build in parallel worktrees (UI on Opus 5.5, logic on the first available of Sonnet 5.5 / Gemini Hydrogen / Pi DeepSeek Flash, docs on Gemini Neon, other on Pi DeepSeek Flash), a Pi DeepSeek Flash integrator joins them, Codex Sol (else Gemini Carbon) reviews the exact head, Gemini Neon gives the final review; Fable 5.2 and GPT Astra add short read-only verdicts only under autopilot. Use for /crew, "crew loop", "run the crew", or when the user asks the agent team to plan, build and review a change on its own.
 metadata:
   author: Matchy
-  version: "2026.12.04"
+  version: "2026.12.07"
   source: Hand-written; flow shape from https://github.com/lerenn/paseo-playbooks, lanes, hand-overs, review rules and Paseo/T3 adapters adapted from https://github.com/voxyz-ai/copybook-skills (coordinator, MIT)
 ---
 
@@ -79,10 +79,11 @@ On T3 Code, only proceed to Section 1 once running in the Sonnet 5.5 orchestrato
 3. If the request is unclear in a way that changes what gets built, ask the user now.
    Apart from the permission list (section 6), this is the last question before the report.
 4. Run dir `brain/runs/<YYYY-MM-DD>-<slug>/` in the main checkout (slug: 2-4 words,
-   kebab-case). Write `request.md` (the user's words verbatim + any answers), `done.md`
-   (the finish line and the checks that prove it, each check a command or an observable
-   result) and `state.md` (format below). Add `- [runs/](runs/)` to `brain/index.md` if
-   missing.
+   kebab-case). Write `request.md` (the user's words verbatim + any answers, with each
+   ruling that settles a concern, e.g. "assume `clone` never panics", copied under
+   `## User rulings`), `done.md` (the finish line and the checks that prove it, each
+   check a command or an observable result) and `state.md` (format below). Add
+   `- [runs/](runs/)` to `brain/index.md` if missing.
 5. `base_sha` = `git rev-parse HEAD` on the base branch (fetch first if it has a remote).
    Stay on the base branch: worktrees start from this commit / remote ref.
 
@@ -150,7 +151,10 @@ On T3 Code, only proceed to Section 1 once running in the Sonnet 5.5 orchestrato
    goes to `followups.md` in the run dir (their words, date, one line on what it would
    change) and becomes the next crew run. Fold it into this run only if the user says it
    blocks this run: then it goes into `request.md` (and `done.md` if it changes the finish
-   line) and into the next plan revision, counted against the planner limit.
+   line) and into the next plan revision, counted against the planner limit. A ruling
+   that only settles a concern ("assume X can't happen", "don't handle Y") is not a new
+   requirement: add it under `## User rulings` in `request.md` at once; it binds every
+   child started after that.
 
 ## 4. The steps
 
@@ -180,7 +184,8 @@ context and compactions that cost more than a fresh start. The new one reads
 **Settle** (you). Write `decisions.md`: every point the critic still holds that the
 planner rejected, and your ruling with a reason. Gemini's side wins by default; the
 planner's wins only when its failure scenario is concrete and you confirmed it in the code.
-You may overrule both. Write `plan-final.md` = the last plan with the rulings applied and
+You may overrule both. A point that re-raises a ruling under `## User rulings` in
+`request.md` is dropped, not ruled on. Write `plan-final.md` = the last plan with the rulings applied and
 every open `must-text` and `should` point that still holds fixed by you, then one brief
 per lane in `lanes/<lane>.md`: goal, owned paths, the interfaces it builds against, its
 steps, its `done` check, the shipped behavior tests it commits (usually none before
@@ -219,8 +224,9 @@ INTEGRATE-READY head. Under `autopilot`, also start `verdict_fable`
 the current head counts; the latest one for that exact head wins over earlier rounds.
 
 **Triage** (you). Keep a finding only if it is blocking under the rule in
-`roles/reviewer.md` and you can follow its triggering case in the code. Write the kept
-ones to `fixes-r{k}.md`, grouped by the lane that owns each path.
+`roles/reviewer.md`, you can follow its triggering case in the code, and it doesn't
+re-raise a ruling under `## User rulings` in `request.md`. Write the kept ones to
+`fixes-r{k}.md`, grouped by the lane that owns each path.
 - Nothing kept → final review.
 - Something kept and k ≤ 2 → send each owning lane its findings with the reviewed head
   and the review file names (one follow-up per lane); collect the new heads; integrate

@@ -6,7 +6,9 @@ Run dir: {{run_dir}}
 Read first: `{{run_dir}}/request.md`, `{{run_dir}}/done.md` (the finish line and the
 checks that prove it) and `{{run_dir}}/facts.md` (the code facts this run depends on,
 numbered `F1`, `F2`, ..., each with `path:line`). Cite a fact by its number instead of
-restating it, and open the code only for what `facts.md` doesn't cover.
+restating it, and open the code only for what `facts.md` doesn't cover. Each ruling
+under `## User rulings` in request.md is fixed: build no guard or handling for a
+concern it settles.
 
 ## Write mode (first version)
 

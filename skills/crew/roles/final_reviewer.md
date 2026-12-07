@@ -12,7 +12,8 @@ The change: `git diff {{base_sha}}..{{head}}`.
    issue (say why).
 3. Run the checks done.md names and the repo's tests. Report each command and its result.
 4. Look for anything the other reviewers missed, held to the same bar: a triggering case
-   and a consequence, not a hypothetical.
+   and a consequence, not a hypothetical. Skip concerns settled under `## User rulings`
+   in request.md.
 
 Write `{{run_dir}}/final-review.md` with these sections:
 - Summary: what was built, in plain words, 3-5 lines.

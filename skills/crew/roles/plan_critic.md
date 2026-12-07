@@ -10,6 +10,7 @@ Read `{{run_dir}}/facts.md` (code facts numbered `F1`, `F2`, ..., each with `pat
 and open the code only for what it doesn't cover or what you doubt. A fact that is wrong
 is a point: name it, say what the code really does with `path:line`, and label it by what
 it breaks in the plan.
+A concern settled under `## User rulings` in request.md is closed: raise it under no label.
 {{#if response}}
 This is a re-check: check only your earlier points and what changed.
 - Each point in `critique-v{{n_prev}}.md`: fixed, or still open? For a rejected point, is

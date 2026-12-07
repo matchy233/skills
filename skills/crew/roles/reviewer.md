@@ -16,7 +16,8 @@ produces wrong results, loses or corrupts data, breaks privacy, widens access, s
 wrong message outside the team, breaks the build or tests, or shows users wrong, missing
 or contradictory output; a missed requirement from request.md or done.md counts too.
 Everything else (style, wording, optional coverage, defensive checks against things that
-can't happen) goes under Later. No triggering case, no blocking finding.
+can't happen) goes under Later. No triggering case, no blocking finding. A concern
+settled under `## User rulings` in request.md is no finding at all, not even under Later.
 
 You may run the tests (without changing files). Write `{{run_dir}}/{{out_file}}` in this order:
 1. `can merge` or `cannot merge`, then every blocking finding (file:line, triggering case,

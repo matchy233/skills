@@ -13,7 +13,8 @@ Candidate: {{integration_branch}} @ {{head}}. Read `git diff {{base_sha}}..{{hea
 Block only for a real failure you can show: wrong results, lost or corrupted data, a
 privacy or access hole, a broken build or test, a missed item from request.md or
 done.md{{#if plan}}, or a plan step that cannot work against the code as it is{{/if}}. Style,
-naming, extra safety checks and "nice to have" never block.
+naming, extra safety checks, "nice to have" and concerns settled under `## User rulings`
+in request.md never block.
 
 Write `{{run_dir}}/{{out_file}}` in exactly this shape (if you cannot write it, put the
 same text in your final reply):
