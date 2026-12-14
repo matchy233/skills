@@ -28,8 +28,11 @@ export const manual: string[] = [
   'axiomatic-design',
   'correct',
   'crew',
+  'fetch-paper',
   'macos',
   'reflect',
   'reframe',
   'sharpen',
+  'slides',
+  'speak-human',
 ]
