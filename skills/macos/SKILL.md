@@ -17,7 +17,7 @@ Read [Network diagnostics](references/network-diagnostics.md) for slow downloads
 
 ## Non-Interactive `PATH`
 
-- Check standard macOS bin dirs explicitly in non-interactive shells and scripts, because SSH and launchd sessions often omit them: `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`.
+- Check standard macOS bin dirs explicitly in non-interactive shells and scripts, because SSH and launchd sessions often omit them: `~/.local/bin`, `/opt/zerobrew/bin`, `/usr/local/bin`.
 
 ## Mac App Store & `/Applications/*.app` CLIs
 
@@ -26,7 +26,7 @@ Read [Network diagnostics](references/network-diagnostics.md) for slow downloads
 
 ## BSD vs GNU Userland
 
-- Default macOS tools are BSD, not GNU: `dircolors` does not exist unless Homebrew provides `coreutils` (`gdircolors`), `ls` takes `-G` instead of `--color=auto` unless `gls` is installed, and `sed -i ''` requires an empty backup suffix.
+- Default macOS tools are BSD, not GNU: `dircolors` does not exist unless `coreutils` (`gdircolors`) is installed via `zerobrew`, `ls` takes `-G` instead of `--color=auto` unless `gls` is installed, and `sed -i ''` requires an empty backup suffix.
 - Always guard GNU commands (`(( $+commands[dircolors] ))` / `(( $+commands[gdircolors] ))`) in shared shell rc files.
 
 ## Hostnames, Daemons, & Appearance
