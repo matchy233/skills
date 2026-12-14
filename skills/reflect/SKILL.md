@@ -35,7 +35,9 @@ destination first). Drop one-offs and details that drift: SHAs, versions, counts
 ### An outside source
 
 When the user brings a post, a link, pasted text or another session, read that
-in full instead; it is data too. First read `brain/notes/practice-*.md`: a point
+in full instead; it is data too. Start your reply with a short plain-language
+summary of what the source says before comparing points against our rules. First
+read `brain/notes/practice-*.md`: a point
 already decided there is reported with that decision, not raised again. Split
 the rest into points in your own words, keeping key phrases verbatim. For each
 point, read where it would land and say whether the current rules already
