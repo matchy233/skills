@@ -31,6 +31,7 @@ export const manual: string[] = [
   'fetch-paper',
   'macos',
   'paseo-routing',
+  'pr-workflow',
   'reflect',
   'reframe',
   'sharpen',
