@@ -30,6 +30,7 @@ export const manual: string[] = [
   'crew',
   'fetch-paper',
   'macos',
+  'paseo-routing',
   'reflect',
   'reframe',
   'sharpen',
