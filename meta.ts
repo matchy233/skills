@@ -37,6 +37,7 @@ export const manual: string[] = [
   'sharpen',
   'slides',
   'speak-human',
+  'ub-mode',
   'windows',
   'wsl',
 ]
