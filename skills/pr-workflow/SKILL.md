@@ -14,7 +14,7 @@ metadata:
 - **Personal solo repos:** skip PRs unless the user asks for one.
 - **Approval gate:** show the exact PR title and body and wait for explicit approval before opening any PR (including draft PRs).
 - **Public-repo privacy check:** confirm no local absolute paths, usernames, device names, IPs, or ports appear in files, commits, title, or body.
-- **Tests:** rewrite `tdd` / `ub-mode` scaffolding tests around real business scenarios and corner-case regressions before shipping.
+- **Tests:** rewrite `ub-mode` scaffolding tests around real business scenarios and corner-case regressions before shipping.
 
 ## Body & Media
 
