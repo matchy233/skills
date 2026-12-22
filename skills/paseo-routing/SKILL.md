@@ -42,6 +42,18 @@ Use the current `create_agent` parameters (`detached`, `subscribe`) instead of t
 - **Standalone handoffs / sibling-project forwards:** `detached: true`, `subscribe: false`. Pass a self-contained brief, reply with the new agent link, and do not relay. (The Dec 5 upstream `paseo-handoff` skill predates `detached: true`; follow the live `create_agent` schema.)
 - On completion, state which agents and worktrees are safe to archive (merged, clean) and why.
 
+## Restarting Paseo on Windows over SSH
+
+Do not run `paseo daemon restart` or launch `Paseo.exe` directly over SSH on Windows: SSH processes run outside the interactive desktop session (breaking Credential Manager and risking Redirection Guard inheritance under `sshd.exe`).
+
+Use the `PaseoRestart` scheduled task instead (managed by `dotfiles`, helper `Restart-Paseo` in `shared-profile.ps1`, script `~/.config/powershell/restart-paseo.ps1`):
+
+```powershell
+schtasks /run /tn PaseoRestart
+```
+
+`restart-paseo.ps1` stops the daemon, force-stops `Paseo.exe` in the same desktop session, and relaunches `Paseo.exe` inside the desktop session.
+
 ## Subagent Hygiene
 
 - Launch a fresh agent for each unrelated task; reuse an agent only for follow-ups on its own task.
