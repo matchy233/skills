@@ -3,7 +3,7 @@ name: macos
 description: "macOS quirks for launchd, TCC, Keychain, code signing, and network diagnostics. Read when a macOS daemon, permission, or route fails."
 metadata:
   author: Matchy
-  version: "2026.12.21"
+  version: "2026.12.22"
   source: Hand-written at https://github.com/matchy233/skills
 ---
 
@@ -24,6 +24,14 @@ Check these permission rules before you run tests or read protected directories.
 
 - Do not override `HOME` globally in macOS test suites. `Security.framework` fails to locate the login keychain and opens a modal **Keychain Not Found** dialog. Its default button, **Reset To Defaults**, wipes the user keychain. Patch `Path.home` or config paths inside each test instead, and gate real keychain tests behind an opt-in environment variable.
 - Agent and daemon shells lack Screen Recording and Accessibility TCC permissions. `screencapture` can fail silently or return an error. Protected directories under `~/Library/Group Containers/` and `~/Library/Application Support/Google/Chrome/` return `Operation not permitted`. Check access with `CGPreflightScreenCaptureAccess()` and `AXIsProcessTrusted()`.
+
+### Git automation can trigger repeated Keychain prompts
+
+Git tries configured credential helpers before `GIT_ASKPASS`. Even with `GIT_TERMINAL_PROMPT=0`, `git-credential-osxkeychain` can display a dialog for every HTTPS clone. **Deny** dismisses only the current request. If prompts recur, identify the parent process and stop the specific job you started before debugging.
+
+For jobs that supply a bot token through `GIT_ASKPASS`, use `git -c credential.helper= clone …` to clear inherited helpers for that invocation. Leave global Git settings and Keychain permissions unchanged.
+
+Verify with a temporary recording helper in an isolated Git config. Run the actual job and check both zero helper calls and successful clones. A scanner can skip failed clones and still exit successfully.
 
 ## Code signing and runtime
 
