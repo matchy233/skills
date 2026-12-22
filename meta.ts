@@ -28,7 +28,6 @@ export const manual: string[] = [
   'autopilot',
   'axiomatic-design',
   'correct',
-  'fetch-paper',
   'macos',
   'paseo-routing',
   'pr-workflow',
@@ -38,6 +37,7 @@ export const manual: string[] = [
   'slides',
   'speak-human',
   'ub-mode',
+  'web-fetch',
   'windows',
   'wsl',
 ]
