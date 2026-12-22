@@ -54,7 +54,8 @@ Review these items when you run remote PowerShell, scheduled tasks, or cross-pla
 
 - Point `HKLM\SOFTWARE\OpenSSH\DefaultShell` to the MSI or WiX `pwsh.exe`, not the MSIX build under `WindowsApps`.
 - Pass remote multi-line PowerShell scripts via UTF-16LE base64 `pwsh -NoProfile -EncodedCommand <b64>`.
-- Set `$ProgressPreference = 'SilentlyContinue'` (removes CLIXML stderr) and UTF-8 `OutputEncoding` over SSH.
+- Set `$ProgressPreference = 'SilentlyContinue'` (removes CLIXML stderr), `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`, and `$OutputEncoding = [System.Text.Encoding]::UTF8` over SSH (`$OutputEncoding` alone only covers stdin sent to native executables); pass `-Encoding UTF8` to `Get-Content` in PowerShell 5.1.
+- Never redirect binary stdout (e.g. `adb exec-out screencap`) with PowerShell `>`, which re-encodes it as UTF-16LE; write inside the tool (e.g. `adb shell` + `adb pull`) or transfer the file with `scp`.
 - Pass `ssh -n` for nested `ssh` calls inside an SSH session.
 - Set `DisallowStartIfOnBatteries` and `StopIfGoingOnBatteries` to `False` on on-demand laptop tasks.
 - Enforce `PYTHONUTF8=1`, read Windows JSON with `utf-8-sig`, and pass `newline="\n"` when you write LF files (prefer defaults or lints over prose).
