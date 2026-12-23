@@ -34,6 +34,7 @@ export const manual: string[] = [
   'reflect',
   'reframe',
   'sharpen',
+  'simplify-diff',
   'slides',
   'speak-human',
   'ub-mode',

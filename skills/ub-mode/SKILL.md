@@ -141,6 +141,7 @@ Run `~/.agents/tools/unclebob/<tool>/<tool>` (Unix) or `~/.agents/tools/unclebob
 * Pin what the code does.
 * Change the structure.
 * Prove the behavior did not change.
+* For a deeper ablation-based reduction pass over a finished diff, the user can invoke `simplify-diff` explicitly (do not run it automatically).
 
 # Practice
 
