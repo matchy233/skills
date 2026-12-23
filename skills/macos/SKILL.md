@@ -1,6 +1,6 @@
 ---
 name: macos
-description: "macOS quirks for launchd, TCC, Keychain, code signing, and network diagnostics. Read when a macOS daemon, permission, or route fails."
+description: "macOS quirks for launchd, sudo, TCC, Keychain, code signing, and network diagnostics. Read when a macOS daemon, permission, or route fails."
 metadata:
   author: Matchy
   version: "2026.12.22"
@@ -24,6 +24,7 @@ Check these permission rules before you run tests or read protected directories.
 
 - Do not override `HOME` globally in macOS test suites. `Security.framework` fails to locate the login keychain and opens a modal **Keychain Not Found** dialog. Its default button, **Reset To Defaults**, wipes the user keychain. Patch `Path.home` or config paths inside each test instead, and gate real keychain tests behind an opt-in environment variable.
 - Agent and daemon shells lack Screen Recording and Accessibility TCC permissions. `screencapture` can fail silently or return an error. Protected directories under `~/Library/Group Containers/` and `~/Library/Application Support/Google/Chrome/` return `Operation not permitted`. Check access with `CGPreflightScreenCaptureAccess()` and `AXIsProcessTrusted()`.
+- macOS `sudo` preserves the caller's `HOME` by default, so privileged CLIs can write `root:staff 0600` files into `~/Library/...` and break user processes with `Permission denied` while leaving `/var/root` untouched. Pass `sudo -H` whenever a command reads or writes root-scoped config or caches.
 
 ### Git automation can trigger repeated Keychain prompts
 
