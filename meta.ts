@@ -33,6 +33,7 @@ export const manual: string[] = [
   'pr-workflow',
   'reflect',
   'reframe',
+  'repo-security',
   'sharpen',
   'simplify-diff',
   'slides',
