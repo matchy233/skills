@@ -83,3 +83,11 @@ repository.
 [pstack](https://github.com/cursor/plugins/tree/main/harness/pstack) and
 [brainmaxxing](https://github.com/poteto/brainmaxxing), both MIT licensed,
 Copyright (c) 2026 Lauren Tan. Each skill names its source in `metadata.source`.
+
+`autopilot`, `pr-workflow`, `repo-security` and `simplify-diff` adapt workflows
+and references from Anthony Fu's
+[antfu/skills](https://github.com/antfu/skills), MIT licensed,
+Copyright (c) 2025-PRESENT Anthony Fu. License notices are preserved in each
+adapted skill directory. The PR body guide under `pr-workflow/references/` also
+references [moeru-ai/airi](https://github.com/moeru-ai/airi) and Hugo Richard's
+[What My Pull Requests Look Like Now](https://hugorcd.com/writing/what-my-pull-requests-look-like-now).
