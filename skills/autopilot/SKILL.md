@@ -3,8 +3,8 @@ name: autopilot
 description: "Unattended Paseo orchestration and continuous self-healing loops. Use whenever the user asks to run on autopilot, overnight, yolo, keep working without interruption, orchestrate workers (approve owned permission requests, collect cross-provider reviews, keep agents and hosts alive), or continuously exercise an unstable feature while fixing bugs and keeping it running."
 metadata:
   author: Matchy
-  version: "2026.12.21"
-  source: Hand-written at https://github.com/matchy233/skills
+  version: "2026.12.23"
+  source: Hand-written at https://github.com/matchy233/skills; PR tracking and escalation ideas adapted from https://github.com/antfu/skills (MIT, Copyright (c) 2025-PRESENT Anthony Fu)
 ---
 
 # Autopilot
@@ -18,8 +18,9 @@ Apply these rules to every autopilot run, whether multi-worker delivery or conti
 ### 1. Ownership, Labels, and Ledger
 
 - Pick a short run slug and tag every spawned worker with `labels: { "autopilot": "<slug>" }`.
-- Keep durable state in `<repo>/brain/runs/<YYYY-MM-DD>-<slug>.md` (goal, stop condition, branch/HEAD, owned `agentId` and `workspaceId` table, user rulings, quota switches, pending items for the human). Rely on this file rather than conversation memory so context compaction or daemon restarts do not lose state.
+- Keep durable state in `<repo>/brain/runs/<YYYY-MM-DD>-<slug>.md` (goal, stop condition, branch/HEAD, owned `agentId` and `workspaceId` table, PR number, observed `headRefOid`, CI status, review-fix counter `N/2`, CI heal counter `N/3`, user rulings, quota switches, pending items for the human). Rely on this file rather than conversation memory (and do not maintain a separate dispatcher board) so context compaction or daemon restarts do not lose state.
 - Pass each profile's unattended `modeId` explicitly in `create_agent.settings` and include the prompt-safe shell rule from `paseo-routing` (no `rm -rf`, `VAR=1 cmd`, or unchecked `$...` heredocs; use `git rm` or Python) in every worker brief.
+- Require workers to escalate blocked decisions with a short structured block: blocked task/action, 1-3 lines of verified facts, 2-4 concrete options with trade-offs, and a recommendation.
 
 ### 2. Permission Approval (`list_pending_permissions` / `respond_to_permission`)
 
@@ -40,11 +41,12 @@ Apply these rules to every autopilot run, whether multi-worker delivery or conti
   3. On quota or rate-limit failures, switch the failed worker to the next available profile for the same role, log the switch in the ledger, and report it at the end.
 - Always call `delete_heartbeat` as soon as the run finishes or hits its stop condition.
 
-### 4. Cross-Provider Review & Fix Cap
+### 4. Cross-Provider Review, PR Sweep & Fix Caps
 
 - For substantive changes, run 1-2 read-only reviewers from `list_profiles` on a different provider than the implementer, pinned to the exact commit SHA (`git rev-parse HEAD`).
 - Verify every finding in the code or by reproduction before sending fixes; carry all user rulings into later briefs and drop findings that re-raise them.
-- Cap review-fix loops at 2 rounds. Put unresolved or non-blocking items in the final report instead of looping.
+- For open PR tracking, metadata-first comment screening, conflict checks, and readiness verification, follow `pr-workflow`'s `references/pr-sweep.md` (do not create a separate PR board; record PR state and counters in the run ledger). Keep PR opening, pushing to published divergent branches, replying, resolving, merging, and closing gated by user authorization.
+- Cap review-fix loops at **2 rounds** and CI heal loops at **3 rounds** (flaky CI rerun at most once when authorized), persisting both counters in the ledger across worker restarts. Put unresolved or non-blocking items in the final report instead of looping.
 
 ---
 
