@@ -91,3 +91,8 @@ Copyright (c) 2025-PRESENT Anthony Fu. License notices are preserved in each
 adapted skill directory. The PR body guide under `pr-workflow/references/` also
 references [moeru-ai/airi](https://github.com/moeru-ai/airi) and Hugo Richard's
 [What My Pull Requests Look Like Now](https://hugorcd.com/writing/what-my-pull-requests-look-like-now).
+
+`satori-creative-graphic-design` is adapted from Vercel's
+[vercel/satori](https://github.com/vercel/satori/tree/main/skills/satori-creative-graphic-design),
+MPL-2.0 licensed, with its YAML frontmatter `description` quoted for skills CLI
+compatibility and the MPL-2.0 `LICENSE` preserved in the skill directory.

@@ -34,6 +34,7 @@ export const manual: string[] = [
   'reflect',
   'reframe',
   'repo-security',
+  'satori-creative-graphic-design',
   'sharpen',
   'simplify-diff',
   'slides',
