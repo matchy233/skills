@@ -78,6 +78,8 @@ operations.
   means no periodic re-download.
 - The global `--refresh-externals=always|auto|never` controls refresh behavior;
   `-R`/`--refresh-externals` forces a refresh where supported.
+- The global `--http-cache` flag enables or disables the local disk HTTP cache
+  (enabled by default).
 - `git-repo` clones when absent and pulls when present, no more frequently than
   `refreshPeriod`; customize with `clone.args` and `pull.args`.
 - `targetPath` lets several entries contribute to the same target directory;

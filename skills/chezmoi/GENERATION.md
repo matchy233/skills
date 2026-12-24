@@ -2,7 +2,7 @@
 
 - **Source:** `sources/chezmoi`
 - **Repository:** `https://github.com/twpayne/chezmoi`
-- **Git SHA:** `4a3e44ff3d77666926f09a72e6103e762d2ef7cc`
-- **Project Version:** `v2.74.2-14-g4a3e44ff3`
+- **Git SHA:** `a3c5bc07d5b5fe9ef8da0ffd5844f217d5235353`
+- **Project Version:** `v2.75.0-21-ga3c5bc07d`
 - **Documentation Root:** `assets/chezmoi.io/docs`
-- **Generated:** 2026-11-28
+- **Generated:** 2026-12-23

@@ -105,6 +105,11 @@ not have a `.tmpl` suffix:
 {{ fromJson .chezmoi.stdin | setValueAtPath "editor.fontSize" 14 | toPrettyJson }}
 ```
 
+For comment-bearing JSONC files (such as VSCode `settings.json`), prefer a
+`modify_` template with `parseJsonc`, `addValueAtPathJsonc` (or `patchJsonc`,
+`removeValueAtPathJsonc`, `replaceValueAtPathJsonc`), and `formatJsonc` so
+comments and formatting are preserved.
+
 Ignore a target on non-work machines using target-path syntax:
 
 ```gotemplate title=".chezmoiignore"
@@ -183,6 +188,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/special-files/chezmoiremove/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/target-types.md`
   Web: https://www.chezmoi.io/reference/target-types/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/manage-different-types-of-file.md`
   Web: https://www.chezmoi.io/user-guide/manage-different-types-of-file/
 -->

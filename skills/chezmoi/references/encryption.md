@@ -41,15 +41,17 @@ managed object itself must be versioned.
    ```
 
    Multiple identities and recipients use `identities` and `recipients`.
-4. Generate or convert an age identity without showing private material:
+4. Generate an age identity without showing private material:
 
    ```sh
    chezmoi age-keygen --output ~/.config/chezmoi/key.txt
-   chezmoi age-keygen --convert ~/.config/chezmoi/key.txt
    ```
 
-   Protect the identity file with appropriate permissions and keep it out of
-   source state.
+   `chezmoi age-keygen` generates a post-quantum hybrid identity
+   (`age1pq1...`) by default and takes no positional arguments, `--pq`, or
+   `-y`/`--convert` flags. Read the `# public key:` line in the generated file
+   (or stderr when stdout is a TTY) for the recipient, protect the identity file
+   with appropriate permissions, and keep it out of source state.
 5. Add a file encrypted:
 
    ```sh
@@ -114,6 +116,8 @@ chezmoi managed --include=encrypted --path-style=source-relative
 - `encrypt` and `decrypt` read files or stdin and write to stdout unless
   `--output` is used. Never run `decrypt` into visible output or capture it in
   an operation log.
+- Built-in age accepts both post-quantum hybrid (`age1pq1...`) and legacy
+  X25519 (`age1...`) recipients for backwards compatibility.
 - `chezmoi age encrypt/decrypt --passphrase` is separate from configured
   source-state encryption.
 - Age passphrase mode prompts whenever encryption or decryption is required,
@@ -148,6 +152,6 @@ Official source references:
   Web: https://www.chezmoi.io/user-guide/encryption/rage/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/encryption/transparent.md`
   Web: https://www.chezmoi.io/user-guide/encryption/transparent/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/encryption.md`
-  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/faq/encryption.md`
+  Web: https://www.chezmoi.io/faq/encryption/
 -->
