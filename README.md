@@ -96,3 +96,9 @@ references [moeru-ai/airi](https://github.com/moeru-ai/airi) and Hugo Richard's
 [vercel/satori](https://github.com/vercel/satori/tree/main/skills/satori-creative-graphic-design),
 MPL-2.0 licensed, with its YAML frontmatter `description` quoted for skills CLI
 compatibility and the MPL-2.0 `LICENSE` preserved in the skill directory.
+
+`inline-genui` combines the owner's own scope rules with a component reference
+generated from anh-chu's
+[paseo-plugin-genui](https://github.com/anh-chu/paseo-plugin-genui) 0.4.1,
+Apache-2.0 licensed, with the Apache-2.0 `LICENSE` preserved in the skill
+directory.

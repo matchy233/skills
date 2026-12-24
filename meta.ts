@@ -28,6 +28,7 @@ export const manual: string[] = [
   'autopilot',
   'axiomatic-design',
   'correct',
+  'inline-genui',
   'macos',
   'paseo-routing',
   'pr-workflow',
