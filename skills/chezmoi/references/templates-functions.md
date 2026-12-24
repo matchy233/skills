@@ -56,6 +56,16 @@ Modify a nested JSON value while retaining the rest of a file:
 }}
 ```
 
+Modify a JSONC file (such as VSCode `settings.json`) while preserving comments
+and formatting:
+
+```gotemplate
+{{- /* chezmoi:modify-template */ -}}
+{{- .chezmoi.stdin | default "{}" | parseJsonc
+    | addValueAtPathJsonc "/terminal.integrated.fontFamily" "FiraCode Nerd Font Mono"
+    | formatJsonc -}}
+```
+
 Render a shared template with explicit data:
 
 ```gotemplate
@@ -97,11 +107,18 @@ linux-only content
 | Need | Functions |
 | --- | --- |
 | Parse | `fromIni`, `fromJson`, `fromJsonc`, `fromToml`, `fromYaml` |
+| Patch JSONC (preserve comments) | `parseJsonc`, `patchJsonc`, `addValueAtPathJsonc`, `removeValueAtPathJsonc`, `replaceValueAtPathJsonc`, `formatJsonc` |
 | Serialize | `toIni`, `toPrettyJson`, `toToml`, `toYaml` |
 | Query | `jq` |
 | Convert values | `toString`, `toStrings`, `quoteList` |
 | Quote for shells | `shellQuote`, `shellQuoteList` |
 
+- `fromJsonc` decodes JSONC to plain data (dropping comments). When comments
+  and formatting must stay intact, use `parseJsonc` with `patchJsonc` or
+  `addValueAtPathJsonc`/`removeValueAtPathJsonc`/`replaceValueAtPathJsonc`, then
+  `formatJsonc` (backed by `github.com/tailscale/hujson`). These operations
+  follow RFC 6902 JSON Patch/Pointer syntax, clone before patching, and take the
+  JSONC value as their last argument for template pipelines.
 - `jq` returns a list of results and uses a Go implementation whose edge cases
   can differ from the standalone `jq` command.
 - `quoteList` and `shellQuoteList` return a list, not a string; join the result
@@ -322,4 +339,18 @@ Official source references:
   Web: https://www.chezmoi.io/reference/templates/github-functions/gitHubTags/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/github-functions/index.md`
   Web: https://www.chezmoi.io/reference/templates/github-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/addValueAtPathJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/addValueAtPathJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/formatJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/formatJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/index.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/parseJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/parseJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/patchJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/patchJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/removeValueAtPathJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/removeValueAtPathJsonc/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/templates/jsonc-functions/replaceValueAtPathJsonc.md`
+  Web: https://www.chezmoi.io/reference/templates/jsonc-functions/replaceValueAtPathJsonc/
 -->
