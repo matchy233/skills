@@ -18,10 +18,6 @@ export const generated: Record<string, GeneratedSkillMeta> = {
     source: 'https://github.com/prefix-dev/pixi',
     docsPath: 'docs',
   },
-  zerobrew: {
-    source: 'https://github.com/zerobrewhq/zerobrew',
-    docsPath: ['README.md', 'zb_cli/src'],
-  },
 }
 
 export const manual: string[] = [
