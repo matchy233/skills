@@ -67,4 +67,4 @@ Review these items when you touch LaunchAgents, paths, or non-interactive shells
 - Poll `launchctl print gui/$(id -u)/<label>` after `bootout` until it fails before you run `bootstrap`.
 - Set `PATH` and socket env vars (such as `DOCKER_HOST`) explicitly inside LaunchAgent plists.
 - Call `Path.resolve()` before you compare paths under `/var`, `/tmp`, or `/etc`.
-- Check `~/.local/bin`, `/opt/zerobrew/bin`, and `/usr/local/bin` explicitly in SSH and `launchd` scripts.
+- Check `~/.local/bin`, `/opt/homebrew/bin`, and `/usr/local/bin` explicitly in SSH and `launchd` scripts.
