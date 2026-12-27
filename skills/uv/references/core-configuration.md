@@ -20,8 +20,14 @@ CLI flag > environment variable > project config > user config > system config.
   `%APPDATA%\uv\uv.toml`. System config: `/etc/uv/uv.toml` or
   `%PROGRAMDATA%\uv\uv.toml`. These must be `uv.toml`; they cannot use the
   `pyproject.toml` format.
-- Merging: scalars take the higher-precedence value; arrays are concatenated
-  with project values first.
+- Merging: scalars take the higher-precedence value; arrays are generally
+  concatenated with project values first. Exception: `tls-ca-store` replaces
+  the entire lower-precedence selection so only the requested stores are
+  trusted.
+- Unknown keys at the top level of `uv.toml`, in `[tool.uv]`, or in `pip` or
+  `audit` tables warn and are skipped. Known settings (including dependency
+  metadata and source entry fields) are still validated. Set `required-version`
+  when a project depends on a setting added in a newer uv release.
 - `--no-config` disables discovery (and `.python-version` discovery);
   `--config-file path/to/uv.toml` replaces all discovered files.
 - `[tool.uv.pip]` configures only `uv pip` commands, with pip-style names; the
@@ -36,6 +42,7 @@ CLI flag > environment variable > project config > user config > system config.
 | `UV_INDEX_<NAME>_USERNAME`, `UV_INDEX_<NAME>_PASSWORD`, `UV_PUBLISH_TOKEN` | Supply secrets through the environment. See [authentication](features-indexes-and-auth.md) and [publishing](features-build-and-publish.md#publish-outward-facing-confirm-first). |
 | `UV_MALWARE_CHECK=1` | Opt into preview malware checks during project sync (`audit.malware-check = true` in config). |
 | `UV_CACHE_DIR`, `UV_NO_CACHE` | Override the default cache location or use a temporary cache for one invocation. |
+| `UV_TLS_CA_STORE` | Select TLS CA stores (`system`, `bundled`, or `system,bundled`). See [TLS](features-indexes-and-auth.md#tls). |
 | `UV_PYTHON_DOWNLOADS=0` | Prevent automatic interpreter downloads. |
 | `UV_PREVIEW`, `UV_PREVIEW_FEATURES` | Opt in to preview features with the scope described below. |
 
@@ -56,7 +63,11 @@ file values. `--no-env-file` / `UV_NO_ENV_FILE=1` disables (and overrides
 An explicit opt-in such as passing `pylock.toml` can use a feature with a warning.
 Preview behavior may change in any release. `--no-preview` disables it.
 Enabling an unknown name only warns. Some features act before config loads
-and cannot be enabled there.
+and cannot be enabled there. If a preview feature changes `uv.lock` structure,
+installing from that lockfile requires the feature to stay enabled; to
+downgrade, disable the feature and run `uv sync --refresh` (or
+`uv sync --refresh --upgrade` to re-resolve from scratch if uv cannot read the
+locked packages without it).
 
 ## Storage
 
@@ -90,5 +101,5 @@ Official source references:
 - Local: `sources/uv/docs/guides/package.md`
   Web: https://docs.astral.sh/uv/guides/package/
 - Local: `sources/uv/crates/uv-static/src/env_vars.rs`
-  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-static/src/env_vars.rs
+  Web: https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv-static/src/env_vars.rs
 -->

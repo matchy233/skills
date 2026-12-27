@@ -11,7 +11,7 @@ See [version pinning](features-build-and-publish.md#uv_build-backend) for CI and
 
 ```dockerfile
 FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_DEV=1
 WORKDIR /app
 # Dependency layer
@@ -34,14 +34,26 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked
 - Without a cache mount, use `--no-cache` / `UV_NO_CACHE`. `UV_PYTHON_CACHE_DIR`
   with a cache mount caches managed Python downloads.
 - pip interface in a container: `uv pip install --system ...` or
-  `UV_SYSTEM_PYTHON=1`.
+  `UV_PIP_SYSTEM_PYTHON=1` (`UV_SYSTEM_PYTHON` is a deprecated fallback).
+- TLS certificates in minimal Linux images (`ubuntu:24.04`, `debian:trixie-slim`,
+  `ghcr.io/astral-sh/uv:debian-slim`, `scratch`): if uv reports
+  `No CA certificates were loaded from the system`, set
+  `UV_TLS_CA_STORE=bundled` to keep bundled Mozilla roots explicitly (recommended
+  for `scratch` and minimal images), or install `ca-certificates` (`apt-get` /
+  `apk`) with `UV_TLS_CA_STORE=system`.
 - Derived images (`ghcr.io/astral-sh/uv:<ver>-<base>`) set `UV_TOOL_BIN_DIR` to
   `/usr/local/bin`.
 
 ## GitHub Actions and CI
 
 - `astral-sh/setup-uv` installs uv, can set `python-version`,
-  and `enable-cache: true` persists the cache. Pin actions to commit SHAs.
+  and `enable-cache: true` persists the cache. Pin actions to commit SHAs;
+  set `version: latest-known` and `require-checksums: true` so the action
+  installs the newest uv release with a bundled checksum and fails if the
+  runner platform lacks one.
+- For `uv pip` against system Python in GitHub Actions or GitLab CI, use
+  `UV_PIP_SYSTEM_PYTHON: 1` (not the deprecated `UV_SYSTEM_PYTHON`) or
+  `--system` (`--no-system` opts out for a single command).
 - Typical steps: `uv sync --locked --all-extras --dev`, then `uv run pytest`.
   Matrix of Pythons: `UV_PYTHON` or `setup-uv`'s `python-version`.
 - Manual cache: `UV_CACHE_DIR` plus `actions/cache` keyed on `uv.lock`, then
@@ -94,5 +106,5 @@ Official source references:
 - Local: `sources/uv/docs/concepts/cache.md`
   Web: https://docs.astral.sh/uv/concepts/cache/
 - Local: `sources/uv/crates/uv-cli/src/lib.rs`
-  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
+  Web: https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv-cli/src/lib.rs
 -->

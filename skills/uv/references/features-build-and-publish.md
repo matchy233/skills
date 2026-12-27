@@ -34,7 +34,7 @@ external backend.
 
 ```toml
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -77,8 +77,13 @@ uv publish --check-url https://pypi.org/simple/   # skip files identical to the 
   the short-lived token afterwards (explicit tokens are not revoked).
 - Retrying after a partial upload: PyPI ignores identical files; elsewhere use
   `--check-url` (the index URL, not the upload URL). Files must match exactly.
-- uv uploads existing PEP 740 attestations found beside the files but does not
-  create them. `--no-attestations` for indexes that reject them.
+- uv uploads existing PEP 740 attestations found beside the files. With the
+  `pypi-attestations` preview feature enabled, `uv publish` also generates
+  them by default when using trusted publishing on PyPI or TestPyPI
+  (`--attestations always|never` / `UV_PUBLISH_ATTESTATIONS`; signing sends the
+  filename and digest to Sigstore's public instance and transparency log).
+  `--no-attestations` skips both generation and upload, including existing
+  files.
 - Private packages: `classifiers = ["Private :: Do Not Upload"]` makes PyPI
   reject uploads; also use per-project tokens.
 - Verify an install: `uv run --with <pkg> --no-project -- python -c "import <pkg>"`
@@ -98,4 +103,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/projects/
 - Local: `sources/uv/docs/guides/integration/docker.md`
   Web: https://docs.astral.sh/uv/guides/integration/docker/
+- Local: `sources/uv/crates/uv-cli/src/lib.rs`
+  Web: https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv-cli/src/lib.rs
 -->
