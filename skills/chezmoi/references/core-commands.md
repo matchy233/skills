@@ -127,9 +127,9 @@ chezmoi --refresh-externals=never diff
   for changed or pre-existing targets.
 - `--source` selects the source directory; `--destination` selects the managed
   destination; `--working-tree` selects the Git working tree.
-- `--source-path` changes how positional targets are interpreted. The
-  `source-path` command instead prints the source entry for a destination
-  target.
+- `--source-path` changes how positional targets are interpreted (and switches
+  shell completion to sorted, deduplicated source paths). The `source-path`
+  command instead prints the source entry for a destination target.
 - `--include` and `--exclude` accept comma-separated entry types:
   `dirs`, `files`, `remove`, `scripts`, `symlinks`, `always`, `encrypted`,
   `externals`, and `templates`; `all` and `none` are also valid.
@@ -137,6 +137,8 @@ chezmoi --refresh-externals=never diff
   for supported commands. Do not confuse them with persistent config data.
 - With `diff`, `status`, and `apply`, `--skip-secrets` skips targets whose templates
   call password-manager helpers, `secret`/`secretJSON`, or `encrypt`/`decrypt`.
+- `--http-cache` enables or disables the local disk HTTP cache (boolean,
+  enabled by default).
 - `--refresh-externals=always|auto|never` controls external downloads. The
   default without the flag is `auto`.
 - All commands accept global flags, but a flag may have no effect for a

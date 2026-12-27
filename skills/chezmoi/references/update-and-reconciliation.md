@@ -59,8 +59,9 @@ by default, applies.
    chezmoi diff ~/.zshrc
    ```
 
-   `re-add` preserves `encrypted_`, ignores externals and non-files, recurses by
-   default, and refuses to overwrite templates. `--re-encrypt` replaces encrypted source
+   `re-add` preserves `encrypted_`, ignores externals (including external
+   entries inside `exact_` directories) and non-files, recurses by default, and
+   refuses to overwrite templates. `--re-encrypt` replaces encrypted source
    ciphertext and requires the encryption workflow.
 4. To reconcile both versions:
 
@@ -160,8 +161,8 @@ Official source references:
   Web: https://www.chezmoi.io/reference/commands/update/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/verify.md`
   Web: https://www.chezmoi.io/reference/commands/verify/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/usage.md`
-  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/usage/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/faq/index.md`
+  Web: https://www.chezmoi.io/faq/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/diff.md`
   Web: https://www.chezmoi.io/user-guide/tools/diff/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/tools/merge.md`

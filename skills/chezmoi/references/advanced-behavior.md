@@ -58,8 +58,11 @@ sources, and symlink mode as specialized operations with explicit consequences.
 
 ## Persistent State
 
-Read with `state data`, `state dump`, `state get`, or `state get-bucket`.
-Mutation commands are `state set`, `delete`, `delete-bucket`, and `reset`.
+Read with `state data`, `state dump`, `state get --bucket=BUCKET --key=KEY`, or
+`state get-bucket --bucket=BUCKET`. Mutation commands are
+`state set --bucket=BUCKET --key=KEY --value=VALUE`,
+`state delete --bucket=BUCKET --key=KEY`, `state delete-bucket --bucket=BUCKET`,
+and `state reset`.
 Deleting `entryState` can make `run_onchange_` scripts eligible again; deleting
 `scriptState` can make `run_once_` scripts eligible again. Never reset these
 merely to retry an unexplained failure.
@@ -135,6 +138,6 @@ Official source references:
   Web: https://www.chezmoi.io/reference/plugins/
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/advanced/migrate-away-from-chezmoi.md`
   Web: https://www.chezmoi.io/user-guide/advanced/migrate-away-from-chezmoi/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/design.md`
-  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/design/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/faq/design.md`
+  Web: https://www.chezmoi.io/faq/design/
 -->

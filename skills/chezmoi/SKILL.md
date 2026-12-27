@@ -3,11 +3,11 @@ name: chezmoi
 description: Manages dotfiles with chezmoi source state, templates, scripts, externals, secrets and multi-machine configuration. Use when the user explicitly mentions chezmoi, or when dotfile work detects an existing chezmoi source state, .chezmoi files, source-name attributes, templates, scripts, externals, secrets, or multi-machine configuration.
 metadata:
   author: Matchy
-  version: "2026.11.28"
+  version: "2026.12.23"
   source: Generated from https://github.com/twpayne/chezmoi, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on chezmoi v2.74.2-14, generated at 2026-11-28.
+> The skill is based on chezmoi v2.75.0-21, generated at 2026-12-23.
 
 # Chezmoi
 
@@ -55,7 +55,7 @@ metadata:
 | Reference | Use it for |
 | --- | --- |
 | [Template basics](references/templates-basics.md) | Creating, composing, editing, and testing Go templates, directives, context, whitespace, and rendering behavior. |
-| [Template functions](references/templates-functions.md) | Selecting parsing, transformation, filesystem, command, inclusion, encryption, and GitHub helpers. |
+| [Template functions](references/templates-functions.md) | Selecting parsing, JSONC patching, transformation, filesystem, command, inclusion, encryption, and GitHub helpers. |
 | [Template data and prompts](references/template-data-and-prompts.md) | Defining static and machine data, inspecting merge precedence, and using init-time prompts safely. |
 | [Machine-specific configuration](references/machine-specific-configuration.md) | Designing OS-, distribution-, host-, container-, role-, and hardware-specific files, paths, ignores, and scripts. |
 

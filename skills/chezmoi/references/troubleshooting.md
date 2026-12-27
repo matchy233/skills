@@ -126,6 +126,6 @@ chezmoi apply --dry-run --verbose --include=scripts
 Official source references:
 - Local: `sources/chezmoi/assets/chezmoi.io/docs/reference/commands/doctor.md`
   Web: https://www.chezmoi.io/reference/commands/doctor/
-- Local: `sources/chezmoi/assets/chezmoi.io/docs/user-guide/frequently-asked-questions/troubleshooting.md`
-  Web: https://www.chezmoi.io/user-guide/frequently-asked-questions/troubleshooting/
+- Local: `sources/chezmoi/assets/chezmoi.io/docs/faq/troubleshooting.md`
+  Web: https://www.chezmoi.io/faq/troubleshooting/
 -->
