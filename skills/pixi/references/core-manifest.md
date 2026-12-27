@@ -75,7 +75,11 @@ preview = ["pixi-build"]          # opt in to preview features
 - When several features set `solve-strategy`, the left-most feature in the
   environment's list wins.
 - Use `pixi workspace channel|platform|name|version|requires-pixi|preview ...`
-  to edit these fields.
+  to edit these fields. `channel add` appends new channels and keeps existing
+  positions (updating only `--priority` if passed); use `channel prepend` to
+  move or add channels to the front in the given order without duplicating
+  them (`add --prepend` is deprecated and `remove --prepend` was removed).
+  Higher numeric priority still takes precedence over earlier position.
 
 ## Target tables
 
@@ -164,4 +168,10 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/exec/
 - Local: `sources/pixi/docs/build/getting_started.md`
   Web: https://pixi.prefix.dev/latest/build/getting_started/
+- Local: `sources/pixi/docs/reference/cli/pixi/workspace/channel/add.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/workspace/channel/add/
+- Local: `sources/pixi/docs/reference/cli/pixi/workspace/channel/prepend.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/workspace/channel/prepend/
+- Local: `sources/pixi/docs/reference/cli/pixi/workspace/channel/remove.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/workspace/channel/remove/
 -->

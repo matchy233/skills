@@ -21,7 +21,8 @@ lower ones key by key. `pixi info -vvv` lists the searched locations.
 
 - Rattler (shared) files accept only options all rattler tools understand
   (`default-channels`, `mirrors`, `s3-options`, `index-config`, `concurrency`,
-  `exclude-newer`); pixi-only options placed there are ignored with a warning.
+  `exclude-newer`, `package-cache`, `build`); pixi-only options placed there
+  are ignored with a warning.
 - `--no-config` / `PIXI_NO_CONFIG=1` skips system and user layers (the
   workspace `.pixi/config.toml` still applies). `--config-file PATH` /
   `PIXI_CONFIG_FILE` replaces them with one file. Use in CI and tests.
@@ -31,6 +32,10 @@ lower ones key by key. `pixi info -vvv` lists the searched locations.
   Tables are given as JSON:
   `pixi config set exclude-newer '{"cutoff":"7d"}'`; nested keys work
   (`concurrency.solves 1`). Changing global config needs user confirmation.
+- Run `pixi config list --describe [KEY] [--json]` to inspect each option's
+  type, default, and explanation. Configured values appear directly, unset
+  options appear commented out with defaults, and options inside configured
+  tables show effective values.
 - Keys are kebab-case; old snake_case spellings of a few keys still work.
 
 ## Options worth knowing
@@ -48,11 +53,21 @@ lower ones key by key. `pixi info -vvv` lists the searched locations.
 | `pypi-config` | `index-url`/`extra-index-urls` only seed new manifests (not global), `keyring-provider`, `allow-insecure-host` |
 | `run-post-link-scripts` | Default off (scripts are arbitrary code); `insecure` opts in |
 | `concurrency` | `solves`, `downloads` |
-| `cache` | Per-kind cache paths, `netfs-redirect` for network file systems/HPC; absolute paths, `~` expanded, no env substitution |
+| `package-cache` | Ordered `[[package-cache.layers]]` checked before Pixi's own conda package cache (absolute `path`, unaffected by `PIXI_CACHE_DIR`/`RATTLER_CACHE_DIR`; optional exact-name `include` list; `writable` defaults to `"detect"`, skipping to the next layer on write failure, whereas `true` reports the error). Workspace `layers` replaces inherited layers (`[]` clears them). `validation` is `"skip"` (default, `index.json`), `"fast"` (file existence), or `"full"` (hashes), overridable per layer. |
+| `build` | `build.package-format` (`conda` or `tar-bz2`, optional `:level` such as `max`, `min`, or a number) for `rattler-build` via shared rattler config; Pixi ignores it (`pixi publish` uses `--package-format`). |
+| `cache` | Per-kind cache paths (`cache.conda-packages` redirects Pixi's extracted conda package dir; use `package-cache.layers` to search extra dirs), `netfs-redirect` for network file systems/HPC; absolute paths, `~` expanded, no env substitution |
 | `exclude-newer` | Seed for new manifests only |
 | `virtual-package-detectors` | Timeout and per-channel consent |
 | `experimental` | `use-environment-activation-cache`, `conda-script` |
 | `tool-platform` | Platform for build backends and tools |
+
+## Distributed clusters (Unix-like)
+
+Keep `PIXI_HOME` and `XDG_CACHE_HOME` on node-local storage (with
+`detached-environments = true` in a user wrapper or `/etc/pixi/config.toml`) to
+avoid heavy I/O on shared filesystems. To reuse a shared read-only conda
+package cache, add `[[package-cache.layers]]` with `writable = false`. With a
+node-local `PIXI_HOME`, `pixi global` tools are local to each node.
 
 ## Environment variables (pixi-specific)
 
@@ -104,8 +119,10 @@ pixi auth status    pixi auth logout <host>    pixi auth token <host>
 Official source references:
 - Local: `sources/pixi/docs/reference/pixi_configuration.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/
+- Local: `sources/pixi/docs/advanced/distributed_clusters.md`
+  Web: https://pixi.prefix.dev/latest/advanced/distributed_clusters/
 - Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/publish/mod.rs
+  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/reference/environment_variables.md`
   Web: https://pixi.prefix.dev/latest/reference/environment_variables/
 - Local: `sources/pixi/docs/deployment/authentication.md`
@@ -118,10 +135,12 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/telemetry/
 - Local: `sources/pixi/docs/reference/cli/pixi/config/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/
+- Local: `sources/pixi/docs/reference/cli/pixi/config/list.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/list/
 - Local: `sources/pixi/docs/reference/cli/pixi/config/set.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/set/
 - Local: `sources/pixi/crates/pixi_cli/src/config.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/config.rs
+  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/config.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/auth/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/auth/
 -->

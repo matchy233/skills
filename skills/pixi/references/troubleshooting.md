@@ -12,9 +12,10 @@ pixi --version
 pixi info            # platform, virtual packages, cache, auth storage, manifest, environments
 pixi info --json     # same, machine readable
 pixi info -vvv       # also lists searched config locations; -v warn, -vv info, -vvv debug, -vvvv trace
-pixi list -x -e env  # explicitly requested packages and their source (conda/pypi)
+pixi list -x -e env  # explicit manifest packages plus [dev] source requirements
 pixi tree -i pkg     # who depends on pkg
 pixi task list
+pixi config list --describe [key]  # option types, defaults, and explanations
 pixi lock --dry-run  # solve without writing
 ```
 
@@ -35,7 +36,7 @@ verbosity (`-vv` debug, `-vvv` trace).
 | `pixi lock --check`/`--locked` fails in CI | Manifest and `pixi.lock` differ; run `pixi lock` locally and commit. |
 | Lock file written by a newer pixi cannot be read | Upgrade pixi (not forward compatible). Use `requires-pixi` to make this explicit. |
 | Environment broken or stale | `pixi install` revalidates; `pixi reinstall [pkg]`; as last resort `pixi clean -e env` (confirm first). |
-| Environment lacks a platform, "no compatible platform" | Feature platforms are intersected; declared virtual packages (CUDA/glibc) not met by the machine; see [features-platforms](features-platforms.md). Test with `CONDA_OVERRIDE_CUDA=... pixi info`. |
+| Environment lacks a platform, "no compatible platform" | Feature platforms are intersected; declared virtual packages or locked `depends`/`constrains` exclude the host (omitting a virtual package can lock constraints like `__cuda >=12.8`). Mock missing virtual packages with `CONDA_OVERRIDE_*`; if the host provides an excluded value, declare a matching platform instead. See [features-platforms](features-platforms.md). |
 | GPU environment installed on a CPU machine, or vice versa | `--platform` skips host checks; run `pixi install` to re-select; order platforms most-specific first. |
 | `pixi shell` hangs/warns or does not activate | `.bashrc`/`.zshrc` swallows stdin or `exec`s another shell (wsl.exe, fish). Move that to login files or use `eval "$(pixi shell-hook)"`. |
 | Activation variables missing | See [activation rules](core-manifest.md#activation). |
@@ -84,6 +85,10 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/pixi_manifest/
 - Local: `sources/pixi/docs/reference/pixi_configuration.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/
+- Local: `sources/pixi/docs/reference/cli/pixi/config/list.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/list/
+- Local: `sources/pixi/docs/reference/cli/pixi/list.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/list/
 - Local: `sources/pixi/docs/deployment/authentication.md`
   Web: https://pixi.prefix.dev/latest/deployment/authentication/
 - Local: `sources/pixi/docs/build/backends.md`

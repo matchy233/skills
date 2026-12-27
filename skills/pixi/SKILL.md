@@ -3,11 +3,11 @@ name: pixi
 description: Manages pixi workspaces, manifests, lock files, tasks, environments, global tools and package builds. Use when a repository has pixi.toml, pixi.lock, a .pixi directory or [tool.pixi] in pyproject.toml, or the user mentions pixi, conda-forge environments managed by pixi, pixi tasks, pixi global tools, pixi build or pixi publish.
 metadata:
   author: Matchy
-  version: "2026.11.28"
+  version: "2026.12.27"
   source: Generated from https://github.com/prefix-dev/pixi, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on Pixi v0.85.0-5-g3ca771fd1, generated at 2026-11-28.
+> The skill is based on Pixi pixi-build-mojo-v0.3.0-8-g369d88956, generated at 2026-12-27.
 
 # Pixi
 
@@ -48,7 +48,7 @@ metadata:
 | Topic | Description | Reference |
 |-------|-------------|-----------|
 | Manifest | Choosing `pixi.toml` vs `pyproject.toml`, discovery, `workspace` table, target tables, activation, scripts | [core-manifest](references/core-manifest.md) |
-| Dependencies | Conda vs PyPI tables, match specs, constraints, channels, conda-PyPI mapping, `pypi-options`, `exclude-newer` | [core-dependencies](references/core-dependencies.md) |
+| Dependencies | Conda vs PyPI tables, match specs, constraints, channels, `conda-pypi` channel, conda-PyPI mapping, `pypi-options`, `exclude-newer` | [core-dependencies](references/core-dependencies.md) |
 | Lock, install and run | `--locked`/`--frozen`, `run`/`shell`/`shell-hook`/`exec`, update vs upgrade, environments and caches, cleaning | [core-lock-and-run](references/core-lock-and-run.md) |
 
 ## Features
@@ -65,5 +65,5 @@ metadata:
 
 | Topic | Description | Reference |
 |-------|-------------|-----------|
-| Configuration and auth | `config.toml` layers, mirrors, TLS, offline, caches, env vars, `pixi auth`, PyPI auth | [advanced-config-auth](references/advanced-config-auth.md) |
+| Configuration and auth | `config.toml` layers, `--describe`, mirrors, TLS, offline, cache layers, distributed clusters, env vars, `pixi auth`, PyPI auth | [advanced-config-auth](references/advanced-config-auth.md) |
 | Troubleshooting | Diagnostic commands and symptom-to-fix table | [troubleshooting](references/troubleshooting.md) |

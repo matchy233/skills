@@ -30,10 +30,13 @@ platforms = [
   `osx-64`/`win-64` alone run under emulation on ARM.
 - CLI: `pixi workspace platform add|edit|move|list|remove`. `add NAME=subdir
   --cuda 12.0 --glibc 2.28` defines/replaces a named platform (replacement
-  drops omitted virtual packages; `edit` merges). `add --auto-detect` records
-  the current machine's detected values and puts the entry first, which makes
-  it overly specific; trim it before sharing. Mutating commands keep the lock in
-  sync.
+  drops omitted virtual packages; `edit` merges) and accepts an identical
+  definition that already exists under another name. Adding a platform with
+  virtual packages or `--auto-detect` without a name synthesizes a CLI name
+  from the subdir and virtual packages (for example `linux-64-cuda-12-1`)
+  without writing that name into TOML. `add --auto-detect` records the current
+  machine's detected values and puts the entry first, which makes it overly
+  specific; trim it before sharing. Mutating commands keep the lock in sync.
 
 ## Declared, detected and required
 
@@ -62,6 +65,14 @@ platforms = [
 
 Consequences:
 
+- A platform that omits a virtual package is solved as if machines lack it, so
+  it can lock packages whose conda `constrains` exclude a value a machine
+  actually provides (for example `__cuda >=12.8` on an older CUDA driver).
+- When no platform fits: if the machine lacks a required virtual package (such
+  as a GPU on a CI runner), mock it with `CONDA_OVERRIDE_*`. If the machine
+  provides a value excluded by a declaration, requirement, or constraint,
+  declare a platform for it (for example with `pixi workspace platform add
+  --auto-detect`) instead of mocking a different value.
 - `pixi run` keeps an already installed platform when the prefix is up to date;
   installing a GPU driver later does not switch a CPU environment. Run
   `pixi install` to re-select.

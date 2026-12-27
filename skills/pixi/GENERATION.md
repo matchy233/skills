@@ -2,7 +2,7 @@
 
 - **Source:** `sources/pixi`
 - **Repository:** `https://github.com/prefix-dev/pixi`
-- **Git SHA:** `3ca771fd10a80608a2e7599dc75939f604f143f7`
-- **Project Version:** `v0.85.0-5-g3ca771fd1`
+- **Git SHA:** `369d88956fac25582b62d0e9d69c62b03e726bfc`
+- **Project Version:** `pixi-build-mojo-v0.3.0-8-g369d88956`
 - **Documentation Root:** `docs`
-- **Generated:** 2026-11-28
+- **Generated:** 2026-12-27
