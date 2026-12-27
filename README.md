@@ -8,7 +8,7 @@ registered in `meta.ts`.
 
 ## Installation
 
-Requires Node.js 22 or newer and pnpm 10.
+Requires Node.js 22 or newer and pnpm 12.
 
 ```bash
 pnpm install
