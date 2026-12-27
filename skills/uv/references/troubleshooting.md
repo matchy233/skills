@@ -8,7 +8,7 @@ description: Diagnoses uv problems: wrong environment, stale lock or cache, reso
 Gather facts first, read-only:
 
 ```sh
-uv --version                   # `uv self version` also shows build info
+uv --version                   # same output as `-V` and `uv self version`
 uv python find ; uv python list --only-installed
 uv tree ; uv pip list          # what is locked vs installed
 uv cache dir ; uv tool dir
@@ -34,6 +34,8 @@ index/credentials, or Python discovery.
 | Tool not found after `uv tool install` | executable dir not on `PATH`; `uv tool dir --bin`, `uv tool update-shell` (ask first) |
 | `uvx` uses old version | cached; `uvx tool@latest` |
 | 401/403 from an index | credentials missing: see [features-indexes-and-auth](features-indexes-and-auth.md); some indexes forward anonymous requests, set `authenticate = "always"` |
+| `No CA certificates were loaded from the system` | Linux system-only CA store is missing `ca-certificates`: install `ca-certificates` or set `UV_TLS_CA_STORE=bundled` |
+| Lockfile rejected on downgrade / unknown revision | older uv can read newer `revision` lockfiles but rejects modifying them; for preview-feature lockfiles, disable the feature and run `uv sync --refresh` (or `--upgrade` if unreadable) |
 | Package from PyPI instead of internal index (or vice versa) | pinning and `first-index` strategy: use `tool.uv.sources = { index = ... }` |
 | Lock works locally but not in CI | credentials or env differ, or Python versions: use `--locked`, check `environments`, and verify [uv version pinning](features-build-and-publish.md#uv_build-backend) |
 | `Failed to build ...` | see below |
@@ -83,4 +85,12 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/cache/
 - Local: `sources/uv/docs/concepts/indexes.md`
   Web: https://docs.astral.sh/uv/concepts/indexes/
+- Local: `sources/uv/docs/concepts/authentication/certificates.md`
+  Web: https://docs.astral.sh/uv/concepts/authentication/certificates/
+- Local: `sources/uv/docs/concepts/preview.md`
+  Web: https://docs.astral.sh/uv/concepts/preview/
+- Local: `sources/uv/docs/concepts/resolution.md`
+  Web: https://docs.astral.sh/uv/concepts/resolution/
+- Local: `sources/uv/docs/getting-started/help.md`
+  Web: https://docs.astral.sh/uv/getting-started/help/
 -->

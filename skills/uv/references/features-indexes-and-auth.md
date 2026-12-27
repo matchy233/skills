@@ -16,6 +16,7 @@ explicit = true                       # only used by packages pinned to it via t
 # format = "flat"                     # --find-links style directory or HTML page
 # authenticate = "always" | "never" | "auto"
 # ignore-error-codes = [403]
+# ignore-file-sizes = true
 # cache-control = { api = "max-age=600", files = "max-age=365000000, immutable" }
 # publish-url = "https://example.com/legacy/"   # for uv publish --index internal
 # exclude-newer = "7 days" | false
@@ -33,13 +34,40 @@ internal-lib = { index = "internal" }  # always from that index, never elsewhere
   default and extra index. Referencing a configured name on the CLI needs
   preview `index-by-name`.
 - Indexes used by `tool.uv.sources` must be defined in the project's
-  `pyproject.toml`, not CLI, env, or user config.
+  `pyproject.toml`, not CLI, env, or user config. In a workspace, a member can
+  use an index from its own `pyproject.toml` or the workspace root (member wins
+  on a name collision), but per-index settings (`cache-control`,
+  `ignore-error-codes`, `ignore-file-sizes`) are read from workspace config, so
+  define the index at the workspace root to apply them.
 - Without pinning, uv uses `--index-strategy first-index`: the first index
   that has the package supplies all candidates. This is the dependency
   confusion defence. `unsafe-first-match` and `unsafe-best-match` (pip-like)
   weaken it; do not switch without the user's agreement.
-- Proxy indexes (`[[tool.uv.proxy-index]]`) are preview and keep upstream URLs
-  in the lock; the proxy must reject downloads itself.
+- Proxy indexes (`[[tool.uv.proxy-index]]`, or `[[proxy-index]]` in `uv.toml`)
+  are preview (`proxy-index`) and keep upstream URLs in the lockfile; the proxy
+  must reject disallowed downloads itself.
+  - `proxy-for` takes the upstream's exact name or Simple API URL (absolute
+    HTTP(S), no credentials, query, or fragment), including PyPI as the
+    implicit default.
+  - Env configuration: `UV_PROXY_INDEX="name=URL ..."` (whitespace-separated)
+    plus required `UV_PROXY_INDEX_{NAME}_PROXY_FOR` and
+    `UV_PROXY_INDEX_{NAME}_ARTIFACT_BASE_URL` (uppercase; `-` and `.` become
+    `_`). Use `UV_INDEX_{NAME}_ARTIFACT_BASE_URL` for named upstreams and
+    `UV_INDEX_{NAME}_USERNAME` / `UV_INDEX_{NAME}_PASSWORD` for proxy auth.
+  - Precedence: first matching proxy declaration in full wins
+    (`UV_PROXY_INDEX`, then project, user, and system config; declaration order
+    within each source). Proxy names must be unique across all sources.
+  - Sharing a mirror with older uv clients: keep `UV_DEFAULT_INDEX` set to the
+    mirror URL, declare the mirror as a proxy, and set
+    `UV_DEFAULT_INDEX_IS_PROXY=1`. The upstream keeps the priority of the
+    replaced default (only the first matching proxy applies; passing
+    `--index <upstream-url>` that matches first is rejected). Keep proxy config
+    in env vars if older uv reads the same config file. Before migrating
+    `uv.lock`, confirm older clients can reach upstream URLs (for example
+    `files.pythonhosted.org`); `uv sync --frozen` downloads lockfile URLs,
+    older `uv lock --check` can fail, and `uv lock` can write mirror URLs back.
+    `uv add --default-index <mirror-url>` omits the mirror from
+    `pyproject.toml`.
 
 ## Credentials
 
@@ -82,10 +110,28 @@ forwarded to `huggingface.co` automatically.
 
 ### TLS
 
-- Default: bundled Mozilla roots. `--system-certs`, `UV_SYSTEM_CERTS=true`, or
-  `system-certs = true` use the OS store (corporate roots).
-- `SSL_CERT_FILE` / `SSL_CERT_DIR` (PEM only) replace the default roots
-  entirely; `SSL_CLIENT_CERT` for mTLS (cert then key in one PEM).
+- Defaults: macOS and Windows use the system CA store; Linux uses bundled
+  Mozilla roots. Preview `system-certs-default` switches Linux to prefer the
+  system store.
+- Choose stores with `--tls-ca-store`, `UV_TLS_CA_STORE`, or `tls-ca-store` in
+  `uv.toml`: `system`, `bundled`, or `system,bundled` (TOML list
+  `["system", "bundled"]`; order does not matter). Older `--system-certs` /
+  `--no-system-certs`, `UV_SYSTEM_CERTS=true|false`, and
+  `system-certs = true|false` select `system` or `bundled`.
+- Precedence: CLI > env > config files. Each selection replaces the entire list
+  (not concatenated across config files). Do not combine `--tls-ca-store` with
+  `--system-certs` or `--no-system-certs`. `UV_TLS_CA_STORE` beats
+  `UV_SYSTEM_CERTS`; `tls-ca-store` beats `system-certs` within one file.
+- Including `bundled` can re-trust roots removed from the system store. Selecting
+  only `system` on Linux does not fall back to bundled roots when the CA store
+  is missing: install `ca-certificates` or select `bundled` (see
+  [Docker](features-integrations.md#docker)). On macOS and Windows,
+  `rustls-platform-verifier` delegates to the OS verifier; on Linux, it loads
+  system roots and verifies with `webpki`.
+- `SSL_CERT_FILE` / `SSL_CERT_DIR` (PEM only) override selected stores when
+  non-empty, with no fallback if missing or containing no valid certificates.
+  If both are set, uv combines valid certificates from both. `SSL_CLIENT_CERT`
+  enables mTLS (cert then key in one PEM).
 - `allow-insecure-host = ["host:port"]` disables verification for HTTPS hosts:
   last resort, ask first.
 
@@ -94,6 +140,11 @@ forwarded to `huggingface.co` automatically.
 - 401/403 stops the `first-index` search by default, except for 403 from the
   PyTorch index. A 404 always continues.
   `ignore-error-codes` marks the failing version unavailable instead of aborting.
+- By default, uv stops downloading a wheel or sdist if it exceeds the size
+  reported by the index. Set `ignore-file-sizes = true` for an index that
+  reports wrong sizes; uv still verifies hashes. This also omits file sizes for
+  that index when generating `pylock.toml` (it does not change size checks when
+  installing from `pylock.toml`).
 - `hash-algorithm` (preview `index-hash-algorithm`) makes uv fail if a locked
   distribution from that index does not advertise the required algorithm.
 - Index-level `exclude-newer` / `exclude-newer-package` override the global
@@ -111,6 +162,8 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/authentication/git/
 - Local: `sources/uv/docs/concepts/authentication/certificates.md`
   Web: https://docs.astral.sh/uv/concepts/authentication/certificates/
+- Local: `sources/uv/docs/concepts/configuration-files.md`
+  Web: https://docs.astral.sh/uv/concepts/configuration-files/
 - Local: `sources/uv/docs/concepts/authentication/third-party.md`
   Web: https://docs.astral.sh/uv/concepts/authentication/third-party/
 - Local: `sources/uv/docs/pip/compatibility.md`

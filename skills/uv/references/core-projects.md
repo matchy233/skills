@@ -51,6 +51,11 @@ member. It errors if the target already has a `pyproject.toml`.
 - uv ignores `VIRTUAL_ENV` in projects and warns when it differs from the
   project environment. `--active` opts in; `--no-active` silences the warning.
 - `[tool.uv] managed = false` turns off automatic locking and syncing.
+- If `.venv` is a PEP 832 redirect text file holding an absolute or relative
+  path to an existing virtual environment, uv uses that target environment and
+  leaves the redirect file in place.
+- On Windows, `uv run` ignores Ctrl-C and Ctrl-Break so the child process can
+  handle them, waits for the child to exit, and returns its exit code.
 - Scripts with inline metadata run isolated from the project even inside one.
 
 ## Python version in a project

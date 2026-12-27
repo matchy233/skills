@@ -66,10 +66,14 @@ requires-dist = ["numpy>=1.8.1", "six>=1.11.0"]
 ## Reproducibility and cooldowns
 
 `exclude-newer` compares each file's upload time to a cutoff: RFC 3339
-timestamp, local date (CLI only, not persistent config), or a duration
-(`"1 week"`, `"P7D"`; calendar months/years not allowed) for a dependency
-cooldown. Durations are fixed to a timestamp at resolution time and recorded in
-`uv.lock`; it moves only on a new resolution (`--upgrade`, `--refresh`).
+timestamp, local date (uses the system time zone; in config files, dates or
+datetimes without a UTC offset warn and suggest a UTC timestamp, and preview
+`local-date-exclude-newer` turns that warning into an error; CLI and
+`UV_EXCLUDE_NEWER` accept local dates without warning even with the preview
+feature enabled), or a duration (`"1 week"`, `"P7D"`; calendar months/years not
+allowed) for a dependency cooldown. Durations are fixed to a timestamp at
+resolution time and recorded in `uv.lock`; it moves only on a new resolution
+(`--upgrade`, `--refresh`).
 
 - Needs PEP 700 `upload-time`; files without it count as unavailable unless
   `--exclude-newer-package pkg=false` or the index opts out.
@@ -91,4 +95,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/pip/compatibility/
 - Local: `sources/uv/docs/concepts/indexes.md`
   Web: https://docs.astral.sh/uv/concepts/indexes/
+- Local: `sources/uv/docs/concepts/preview.md`
+  Web: https://docs.astral.sh/uv/concepts/preview/
 -->

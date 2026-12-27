@@ -3,11 +3,11 @@ name: uv
 description: Manages Python projects, scripts, tools, Python versions, lockfiles, indexes and package builds with uv. Use when the user mentions uv or uvx, or when Python work involves pyproject.toml with [tool.uv], uv.lock, uv.toml, PEP 723 inline script metadata, dependency groups, workspaces, Python version pinning, private package indexes, or building and publishing Python packages with uv.
 metadata:
   author: Matchy
-  version: "2026.11.28"
+  version: "2026.12.27"
   source: Generated from https://github.com/astral-sh/uv, scripts located at https://github.com/matchy233/skills
 ---
 
-> The skill is based on uv 0.13.10 (docs at `9bf01bef`), generated at 2026-11-28.
+> The skill is based on uv 0.14.0-104-g26bb5c78b (docs at `26bb5c78`), generated at 2026-12-27.
 
 # uv
 
@@ -66,7 +66,7 @@ metadata:
 | [Workspaces](references/features-workspaces.md) | Multi-package repositories, shared lock, `--package`, workspace sources, when to use path dependencies instead. |
 | [Scripts and tools](references/features-scripts-and-tools.md) | PEP 723 metadata, script locks, `uv run --with`, `--no-project`, `uvx` caching, and tool installs. |
 | [Python versions](references/features-python-versions.md) | Request syntax, `.python-version`, discovery, managed vs system, downloads, installs. |
-| [Indexes and authentication](references/features-indexes-and-auth.md) | Index definitions and pinning, index strategy, credentials, Git auth, TLS. |
+| [Indexes and authentication](references/features-indexes-and-auth.md) | Index definitions, proxy indexes, pinning, index strategy, credentials, Git auth, TLS. |
 | [Resolution controls](references/features-resolution-controls.md) | Constraints, overrides, exclusions, dependency metadata, environments, strategies, `exclude-newer`. |
 | [Build and publish](references/features-build-and-publish.md) | `uv build`, `uv_build` backend, version bumps, `uv publish`, Trusted Publishing. |
 | [pip interface](references/features-pip-interface.md) | `uv venv`, `uv pip compile/sync/install`, environment discovery, differences from pip. |

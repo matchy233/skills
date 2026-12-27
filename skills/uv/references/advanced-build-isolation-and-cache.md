@@ -53,6 +53,10 @@ deps use the resolved commit; local files use modification time (directories:
 are treated as immutable by filename, so a rebuilt wheel with the same name is
 not noticed until the cache is refreshed.
 
+uv identifies extracted wheels by a hash of their contents: downloading the
+same wheel from two indexes keeps separate HTTP cache responses but stores one
+extracted copy, and hardlinks can share identical files across wheels.
+
 Local directory dependencies are only rebuilt when `pyproject.toml`,
 `setup.py`, `setup.cfg`, or the presence of `src` changes. For dynamic
 metadata (setuptools-scm, files read at build time), add keys. Setting
@@ -87,6 +91,9 @@ scikit-build-core already set `cache-keys`; use `--reinstall` to force.
   prebuilt ones.
 - Different uv releases can share a cache; entries may duplicate when the
   cache bucket version differs. Buckets can change even in patch releases.
+  Across breaking releases, `uv cache clean` and `uv cache prune` are not
+  guaranteed to be race-free; avoid running them while another breaking version
+  uses the shared cache.
 
 <!--
 Official source references:

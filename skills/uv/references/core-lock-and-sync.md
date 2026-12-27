@@ -61,7 +61,13 @@ is a large change: ask first.
 
 - `uv.lock` is uv-specific and managed by uv: never hand-edit. It is
   versioned; a uv that supports an older schema rejects newer lockfiles.
-  Schema bumps only happen in minor uv releases.
+  Schema bumps only happen in minor uv releases. Older uv versions can read
+  and install lockfiles with a newer `revision` field, but reject modifying
+  them so newer fields are not lost.
+- If a preview feature changes `uv.lock` structure, installing requires that
+  feature active. To downgrade, disable it and run `uv sync --refresh`, or
+  `uv sync --refresh --upgrade` if uv cannot read the locked packages without
+  it. See [Preview features](core-configuration.md#preview-features).
 - Index credentials are never written to `uv.lock`; uv needs them at install
   time (see [features-indexes-and-auth](features-indexes-and-auth.md)).
 - Stable machine-readable data: use `uv workspace metadata` instead of parsing
@@ -90,6 +96,8 @@ Official source references:
   Web: https://docs.astral.sh/uv/guides/integration/pre-commit/
 - Local: `sources/uv/docs/reference/internals/metadata.md`
   Web: https://docs.astral.sh/uv/reference/internals/metadata/
+- Local: `sources/uv/docs/concepts/preview.md`
+  Web: https://docs.astral.sh/uv/concepts/preview/
 - Local: `sources/uv/crates/uv-cli/src/lib.rs`
-  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
+  Web: https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv-cli/src/lib.rs
 -->

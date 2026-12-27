@@ -45,7 +45,10 @@ uv init packages/new-lib      # inside an existing project: becomes a member
 - `tool.uv.sources` in the root applies to all members unless a member sets its
   own entry for the same dependency (then the root entry is ignored entirely).
 - Configuration (`[tool.uv]`, `uv.toml`) is read from the workspace root only;
-  member `[tool.uv]` settings are ignored.
+  member `[tool.uv]` settings are ignored. Per-index settings (`cache-control`,
+  `ignore-error-codes`, `ignore-file-sizes`) apply only when the index is
+  defined at the workspace root; see
+  [indexes](features-indexes-and-auth.md#defining-indexes).
 - One `requires-python` for the whole workspace: the intersection of all
   members. All members must be mutually compatible; declare unavoidable
   conflicts under `tool.uv.conflicts` with `package = "member"` keys.
@@ -77,4 +80,6 @@ Official source references:
   Web: https://docs.astral.sh/uv/concepts/configuration-files/
 - Local: `sources/uv/docs/concepts/resolution.md`
   Web: https://docs.astral.sh/uv/concepts/resolution/
+- Local: `sources/uv/docs/concepts/indexes.md`
+  Web: https://docs.astral.sh/uv/concepts/indexes/
 -->

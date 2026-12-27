@@ -47,7 +47,9 @@ uv tool list ; uv tool uninstall black ; uv tool dir ; uv tool update-shell
   or prune. An installed tool wins over `uvx` unless `@latest` or `--isolated`.
 - `uv tool upgrade` keeps the original constraints and settings (for example
   `--prerelease allow`). To change constraints, reinstall with
-  `uv tool install 'black>=24'`.
+  `uv tool install 'black>=24'`. For proxy indexes, `uv tool upgrade` uses the
+  current configuration; removing the only proxy for an index queries that
+  upstream index directly.
 - `uv tool install` links console/script entry points of the named package
   only, not those of its dependencies (`--with-executables-from` adds more).
   The executable directory must be on `PATH`; `uv tool update-shell` edits

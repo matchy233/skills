@@ -13,13 +13,15 @@ outside the lock.
 ## Environments
 
 - `uv venv --seed` adds pip, plus setuptools and wheel on Python earlier than 3.12.
-- Target discovery for mutating commands: `VIRTUAL_ENV`, then `CONDA_PREFIX`,
-  then `.venv` in the current or a parent directory. If none, uv suggests
-  `uv venv`.
-- Installing into non-virtual Python needs `--system` (or `UV_SYSTEM_PYTHON=1`)
-  or `--python /path/to/python`. `--system` ignores interpreters inside
-  virtualenvs. Appropriate in CI and containers; otherwise it can break the
-  OS Python, so ask first.
+- Target discovery for mutating commands: `VIRTUAL_ENV`, then `CONDA_PREFIX`
+  unless it is Conda's base environment (treated as system Python so packages
+  are not installed there unintentionally), then `.venv` in the current or a
+  parent directory. If none, uv suggests `uv venv`.
+- Installing into non-virtual Python (including Conda's base environment) needs
+  `--system` (or `UV_PIP_SYSTEM_PYTHON=1`; `UV_SYSTEM_PYTHON` is a deprecated
+  fallback used only when unset) or `--python /path/to/python`. `--system`
+  ignores interpreters inside virtualenvs. Appropriate in CI and containers;
+  otherwise it can break the OS Python, so ask first.
 - Ask before running `uv pip sync` against a non-project or system environment.
   Sync removes unlisted packages. `uv pip compile` leaves the environment unchanged.
 
@@ -80,5 +82,5 @@ Official source references:
 - Local: `sources/uv/docs/concepts/resolution.md`
   Web: https://docs.astral.sh/uv/concepts/resolution/
 - Local: `sources/uv/crates/uv-cli/src/lib.rs`
-  Web: https://github.com/astral-sh/uv/blob/9bf01bef71c76643290ca17635970076fab1bd0d/crates/uv-cli/src/lib.rs
+  Web: https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv-cli/src/lib.rs
 -->
