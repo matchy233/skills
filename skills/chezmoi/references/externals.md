@@ -125,6 +125,8 @@ chezmoi archive | tar tvf -
 ## Important Details
 
 - Checksums may use SHA256, SHA384, SHA512, and/or expected size.
+- Unknown fields in JSON, JSONC, TOML, and YAML external files return an error
+  (including the removed undocumented `checksum.ripemd160` field).
 - `decompress` supports `bzip2`, `gzip`, `xz`, and `zstd`. ZIP and RAR are
   archives; use `archive-file` for one member.
 - `filter.command` transforms downloaded bytes before interpretation. Verify

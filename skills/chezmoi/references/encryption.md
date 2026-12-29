@@ -118,6 +118,10 @@ chezmoi managed --include=encrypted --path-style=source-relative
   an operation log.
 - Built-in age accepts both post-quantum hybrid (`age1pq1...`) and legacy
   X25519 (`age1...`) recipients for backwards compatibility.
+- Built-in age rejects `passphrase = true` on encrypt and decrypt, and rejects
+  `symmetric = true` on encrypt while still decrypting with the configured
+  identity. It validates configured identities before encrypting and writes
+  `edit-encrypted` temporary plaintext files with mode `0600` on Unix.
 - `chezmoi age encrypt/decrypt --passphrase` is separate from configured
   source-state encryption.
 - Age passphrase mode prompts whenever encryption or decryption is required,
