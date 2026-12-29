@@ -72,6 +72,14 @@ Details that are easy to get wrong:
 - In `pyproject.toml`, `pixi remove --pypi` also edits native `project.dependencies`, or the matching `project.optional-dependencies` and `dependency-groups` with a named `--feature`, alongside applicable Pixi tables.
 - `pixi install --skip pkg` (soft: dependencies still install),
   `--skip-with-deps`, `--only pkg` for partial installs.
+- `pixi list` marks packages required by source packages in `[dev]` tables
+  (for example `cmake (dev: my-package)`) and includes them under
+  `--explicit` (`-x`). In JSON output, `dev_sources` lists those `[dev]`
+  entries, `is_explicit` stays `true` only for packages listed in the manifest,
+  and `requested_spec` combines manifest and `[dev]` specs.
+- `pixi tree` lists `[dev]` requirements at the top level with `(dev: ...)`
+  labels and a `dev_sources` JSON field, and also lists unrequired packages at
+  the top level so every package in the environment appears.
 - `pixi run --platform NAME` / `pixi install --platform NAME` pick a declared
   platform and skip host checks; success does not mean it runs locally.
 
@@ -96,7 +104,7 @@ Details that are easy to get wrong:
 
 ## Cleaning (ask first)
 
-- Bare `pixi clean` removes workspace and solve-group environments in `.pixi/` and the effective detached location, if configured, plus task, activation, and workspace build caches. It also drops registry entries whose paths are missing.
+- Bare `pixi clean` removes workspace and solve-group environments in `.pixi/` and the effective detached location, if configured, plus task, activation, and workspace build caches. It leaves the manifest and lock file unchanged (all removed parts can be regenerated) and drops registry entries whose paths are missing.
 - `pixi clean -e env` removes that environment's effective directory and activation cache file. Add `--activation-cache` to remove only that file.
 - Use `--activation-cache`, `--build`, or `--workspaces-registry` without `-e` to target the workspace activation cache, workspace build caches, or stale workspace registry entries, respectively.
 - `pixi clean cache [--pypi|--conda|--mapping|--exec|--repodata|--build ...]`
@@ -135,19 +143,25 @@ Official source references:
 - Local: `sources/pixi/docs/reference/cli/pixi/upgrade.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upgrade/
 - Local: `sources/pixi/crates/pixi_cli/src/upgrade.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/upgrade.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/upgrade.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/remove.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/remove/
 - Local: `sources/pixi/crates/pixi_manifest/src/manifests/document.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_manifest/src/manifests/document.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_manifest/src/manifests/document.rs
+- Local: `sources/pixi/docs/reference/cli/pixi/list.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/list/
+- Local: `sources/pixi/docs/reference/cli/pixi/list_extender`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/list/
+- Local: `sources/pixi/docs/reference/cli/pixi/tree_extender`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/tree/
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/cache.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/cache/
 - Local: `sources/pixi/crates/pixi_cli/src/clean.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/clean.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/clean.rs
 - Local: `sources/pixi/crates/pixi_core/src/workspace/registry.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_core/src/workspace/registry.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_core/src/workspace/registry.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/import.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/import/
 -->

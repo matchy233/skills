@@ -36,10 +36,17 @@ pixi global expose add|remove ...      pixi global shortcut add|remove ...
 - Default channel is `conda-forge` only; pass `-c` or set `default-channels`.
 - Never `pixi global install pip`: it creates an isolated environment you
   cannot use to install into other tools.
-- Packages with GUI shortcuts add start-menu entries (`--no-shortcuts` to
-  skip). Completions land in `$PIXI_HOME/completions/<shell>`; they are
-  installed only when the executable is exposed under the same name; sourcing
-  them in a shell rc is up to the user.
+- Packages with `menuinst` shortcut definitions add platform shortcuts
+  (Windows Start Menu and default Desktop shortcut, macOS `.app` bundle in
+  `~/Applications`, Linux `.desktop` entry) and can register file type
+  associations; packages without definitions cannot get shortcuts
+  (`--no-shortcuts` skips them). Completions land in
+  `$PIXI_HOME/completions/<shell>`; they are installed only when the executable
+  is exposed under the same name; sourcing them in a shell rc is up to the
+  user.
+- `pixi global update` without environment names updates all global
+  environments and also removes installed environments that are no longer
+  listed in the global manifest.
 - `PIXI_BASE_PATH` can pin the base `PATH` the trampolines see. In a POSIX shell startup script, use `export PIXI_BASE_PATH=$PATH` at the point you want to capture it.
 
 ## The global manifest
@@ -109,12 +116,18 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/install/
 - Local: `sources/pixi/docs/reference/cli/pixi/global/sync.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/sync/
+- Local: `sources/pixi/docs/reference/cli/pixi/global/update.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/update/
+- Local: `sources/pixi/docs/reference/cli/pixi/global/shortcut/index.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/shortcut/
+- Local: `sources/pixi/docs/reference/cli/pixi/global/shortcut_extender`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/global/shortcut/
 - Local: `sources/pixi/crates/pixi_cli/src/global/sync.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/global/sync.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/global/sync.rs
 - Local: `sources/pixi/crates/pixi_global/src/project/mod.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_global/src/project/mod.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_global/src/project/mod.rs
 - Local: `sources/pixi/crates/pixi_global/src/completions.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_global/src/completions.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_global/src/completions.rs
 - Local: `sources/pixi/docs/switching_from/conda.md`
   Web: https://pixi.prefix.dev/latest/switching_from/conda/
 -->

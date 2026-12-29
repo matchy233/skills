@@ -52,6 +52,24 @@ rich = "*"
   (recipe.yaml), `-ros`, `-r`, `-mojo`. Pick by language/build tool. Override
   with `PIXI_BUILD_BACKEND_OVERRIDE=name=/path` or
   `PIXI_BUILD_BACKEND_OVERRIDE_ALL=1`.
+- In `pixi-build-cmake`, `-python`, `-r`, `-rust`, and `-mojo`, each entry in
+  `extra-args` is quoted and passed as a single argument, so put each flag in
+  its own entry; environment variables such as `$PREFIX` (or `%PREFIX%` on
+  Windows) are still expanded.
+- `pixi-build-mojo`: libraries ship as source by default (`pkg.format =
+  "source"`, `noarch` for libraries without executables, and no build compiler
+  needed). `"platform-source"` keeps the target subdir (use it when target
+  overrides change sources or runtime requirements); `"precompiled"` builds
+  `.mojoc`/`.mojopkg` and requires `mojo-compiler`. Both source formats install
+  `.mojo` and `.🔥` files recursively under `$PREFIX/lib/mojo/<pkg.name>/`.
+  Nonempty `pkg.extra-args` requires `format = "precompiled"`.
+- `pixi-build-ros`: `package-name-mode` (`"both"` default, `"new"`, `"legacy"`)
+  controls ROS 2 naming. `"both"` builds `ros2-<name>` and
+  `ros-<distro>-<name>` with the same files, so an environment can hold only
+  one; prefer `ros2-<name>` for new entries. On macOS, declare `macos = "14.0"`
+  on the platform entry. The backend sets the `ros_distro` default variant on
+  every platform so builds for different distros get distinct hashes and can
+  share a channel.
 - `package.build.source` (`path`, or `git` + `rev`/`branch`/`tag`/`subdirectory`)
   sets where code lives (default: manifest directory). Inline packages
   (`dep = { git = "...", package.build.backend.name = "pixi-build-rust" }`) are
@@ -95,6 +113,8 @@ pixi upload prefix --channel <channel> ./output/pkg.conda    # upload a built fi
   `--variant KEY=VALUES`, `--package-format conda|tar-bz2[:level]`,
   `--generate-attestation` (prefix.dev).
 - `pixi upload` servers: prefix, anaconda, quetz, artifactory, cloudsmith, s3.
+  All six accept `--skip-existing` (`-s`); `anaconda`, `artifactory`,
+  `cloudsmith`, `quetz`, and `s3` also read `<SERVER>_SKIP_EXISTING`.
 - `pixi upload` can use stored credentials or `--api-key` on supported server subcommands such as `pixi upload prefix`.
 - `pixi publish` uses `pixi auth login`, provider env vars such as `PREFIX_API_KEY` or `CLOUDSMITH_API_KEY`, or prefix.dev OIDC on GitHub Actions, GitLab, or Google Cloud.
   Use CI secrets and keep tokens out of manifests and CI files. See [advanced-config-auth](advanced-config-auth.md).
@@ -122,6 +142,18 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/build/getting_started/
 - Local: `sources/pixi/docs/build/backends.md`
   Web: https://pixi.prefix.dev/latest/build/backends/
+- Local: `sources/pixi/docs/build/backends/pixi-build-cmake.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-cmake/
+- Local: `sources/pixi/docs/build/backends/pixi-build-mojo.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-mojo/
+- Local: `sources/pixi/docs/build/backends/pixi-build-python.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-python/
+- Local: `sources/pixi/docs/build/backends/pixi-build-r.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-r/
+- Local: `sources/pixi/docs/build/backends/pixi-build-ros.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-ros/
+- Local: `sources/pixi/docs/build/backends/pixi-build-rust.md`
+  Web: https://pixi.prefix.dev/latest/build/backends/pixi-build-rust/
 - Local: `sources/pixi/docs/build/dev.md`
   Web: https://pixi.prefix.dev/latest/build/dev/
 - Local: `sources/pixi/docs/build/workspace.md`
@@ -146,10 +178,20 @@ Official source references:
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/
 - Local: `sources/pixi/docs/reference/cli/pixi/upload/prefix.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/prefix/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/anaconda.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/anaconda/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/artifactory.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/artifactory/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/cloudsmith.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/cloudsmith/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/quetz.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/quetz/
+- Local: `sources/pixi/docs/reference/cli/pixi/upload/s3.md`
+  Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upload/s3/
 - Local: `sources/pixi/docs/reference/pixi_configuration.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/#offline
 - Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/3ca771fd10a80608a2e7599dc75939f604f143f7/crates/pixi_cli/src/publish/mod.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/deployment/prefix.md`
   Web: https://pixi.prefix.dev/latest/deployment/prefix/
 - Local: `sources/pixi/docs/deployment/s3.md`

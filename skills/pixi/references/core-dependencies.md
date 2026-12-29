@@ -96,6 +96,10 @@ internal = false                                           # no derivation
   mapping host is unreachable).
 - A bare string location (`channel = "map.json"`) is additive (`overlay`).
   `{}` keeps legacy behavior and is deprecated.
+- The same-name fallback heuristic is enabled by default for `conda-forge` and
+  the `conda-pypi` channel. Packages from `conda-pypi` are PyPI wheels, so Pixi
+  derives their PURL directly from the package name without consulting the
+  default mapping.
 - Typical failure: "failed to solve the pypi requirements ... PyPI packages
   have been pinned by the conda solve". The conda solve already chose a version
   the PyPI side cannot accept. Fix by adding a matching conda `[constraints]`
@@ -129,6 +133,12 @@ fields conflicting between features in one environment are a parse error.
   `strict`, order channels carefully, and pin a channel per dependency when a
   package lives elsewhere.
 - Do not mix `conda-forge` with `main`/`defaults`.
+- For pure Python packages missing from `conda-forge` that you want to manage
+  under `[dependencies]`, add `conda-pypi` after `conda-forge`
+  (`channels = ["conda-forge", "conda-pypi"]`, `requires-pixi = ">=0.84.1"`).
+  Keeping `conda-forge` first ensures strict priority uses `conda-pypi` only
+  when `conda-forge` lacks the package. `conda-pypi` serves only pure Python
+  wheels; use `[pypi-dependencies]` for compiled wheels or source distributions.
 
 ## `exclude-newer` (release cutoff)
 
