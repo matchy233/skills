@@ -143,11 +143,11 @@ Official source references:
 - Local: `sources/pixi/docs/reference/cli/pixi/upgrade.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/upgrade/
 - Local: `sources/pixi/crates/pixi_cli/src/upgrade.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/upgrade.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/upgrade.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/remove.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/remove/
 - Local: `sources/pixi/crates/pixi_manifest/src/manifests/document.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_manifest/src/manifests/document.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_manifest/src/manifests/document.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/list.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/list/
 - Local: `sources/pixi/docs/reference/cli/pixi/list_extender`
@@ -159,9 +159,9 @@ Official source references:
 - Local: `sources/pixi/docs/reference/cli/pixi/clean/cache.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/clean/cache/
 - Local: `sources/pixi/crates/pixi_cli/src/clean.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/clean.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/clean.rs
 - Local: `sources/pixi/crates/pixi_core/src/workspace/registry.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_core/src/workspace/registry.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_core/src/workspace/registry.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/import.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/import/
 -->

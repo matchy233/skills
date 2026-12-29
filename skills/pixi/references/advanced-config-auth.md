@@ -122,7 +122,7 @@ Official source references:
 - Local: `sources/pixi/docs/advanced/distributed_clusters.md`
   Web: https://pixi.prefix.dev/latest/advanced/distributed_clusters/
 - Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/publish/mod.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/reference/environment_variables.md`
   Web: https://pixi.prefix.dev/latest/reference/environment_variables/
 - Local: `sources/pixi/docs/deployment/authentication.md`
@@ -140,7 +140,7 @@ Official source references:
 - Local: `sources/pixi/docs/reference/cli/pixi/config/set.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/config/set/
 - Local: `sources/pixi/crates/pixi_cli/src/config.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/config.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/config.rs
 - Local: `sources/pixi/docs/reference/cli/pixi/auth/index.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/auth/
 -->

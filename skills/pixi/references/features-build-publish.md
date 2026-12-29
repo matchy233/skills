@@ -191,7 +191,7 @@ Official source references:
 - Local: `sources/pixi/docs/reference/pixi_configuration.md`
   Web: https://pixi.prefix.dev/latest/reference/pixi_configuration/#offline
 - Local: `sources/pixi/crates/pixi_cli/src/publish/mod.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_cli/src/publish/mod.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_cli/src/publish/mod.rs
 - Local: `sources/pixi/docs/deployment/prefix.md`
   Web: https://pixi.prefix.dev/latest/deployment/prefix/
 - Local: `sources/pixi/docs/deployment/s3.md`

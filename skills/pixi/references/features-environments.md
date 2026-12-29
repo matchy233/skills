@@ -92,9 +92,9 @@ Official source references:
 - Local: `sources/pixi/docs/reference/cli/pixi/workspace/environment/add.md`
   Web: https://pixi.prefix.dev/latest/reference/cli/pixi/workspace/environment/add/
 - Local: `sources/pixi/crates/pixi_core/src/workspace/environment.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_core/src/workspace/environment.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_core/src/workspace/environment.rs
 - Local: `sources/pixi/crates/pixi_core/src/workspace/solve_group.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_core/src/workspace/solve_group.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_core/src/workspace/solve_group.rs
 - Local: `sources/pixi/crates/pixi_task_resolve/src/search.rs`
-  Web: https://github.com/prefix-dev/pixi/blob/369d88956fac25582b62d0e9d69c62b03e726bfc/crates/pixi_task_resolve/src/search.rs
+  Web: https://github.com/prefix-dev/pixi/blob/95b7e60d705f6c5bb9cd2c69c000f2dc1317e89f/crates/pixi_task_resolve/src/search.rs
 -->
