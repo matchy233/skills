@@ -26,6 +26,7 @@ export const manual: string[] = [
   'correct',
   'inline-genui',
   'macos',
+  'matchy-patch',
   'paseo-routing',
   'pr-workflow',
   'reflect',
